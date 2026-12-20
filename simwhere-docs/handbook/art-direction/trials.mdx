@@ -1,0 +1,44 @@
+---
+title: Art direction trials
+description: "Three independent visual treatments of one neighborhood. Awaiting director approval."
+---
+
+This page summarizes `experiments/art-trials/`. The independent review, studio READMEs, and screenshots remain with the experiment. **No production renderer change is approved by this page.**
+
+## Question
+
+Which visual philosophy can give Simwhere a distinctive, legible, warm, scalable identity from hamlet to metropolis, without the prototype "3D board game" look of the M1 diorama?
+
+## Method
+
+One controlled neighborhood fixture, Mill Road & Orchard Lane, was given to three isolated studios:
+
+| Studio | Approach |
+| --- | --- |
+| A | Illustrated isometric 3D hybrid |
+| B | Living architectural model on a walnut plinth |
+| C | Contemporary 2:1 dimetric pixel art |
+
+An independent reviewer captured screenshots, ran squint tests, probed interaction, and scored the specimens against [Art direction](/art-direction/) §10.
+
+![Squint-test grid](/media/screenshots/art-trials-squint-grid.png)
+
+## Result
+
+| Rank | Specimen | Weighted summary | Far FPS (M1 Max) |
+| ---: | --- | ---: | ---: |
+| 1 | Studio B — Living Architectural Model | 7.74 / 10 | 40.8 |
+| 2 | Studio C — Pixel Art Without Nostalgia | 7.66 / 10 | 230.0 |
+| 3 | Studio A — Lost Future of SimCity | 7.14 / 10 | 45.0 |
+| 4 | Baseline — M1 Diorama | 6.14 / 10 | 294.0 |
+
+The reviewer's strategic recommendation was Studio B's architectural-model chassis, with selected craft from A and C. Studio B and Studio A missed the 50 fps far-view target on M1 Max because of unbatched draw calls. Studio C was fastest, with noon-window lighting defects and a higher long-term asset burden.
+
+## What this does not prove
+
+- Integrated-GPU, Safari, Firefox, Windows, Linux, or Tauri performance
+- Optimized draw-call counts after mesh merging
+- Curved arterials, multi-storey districts, seasons, or slope-aware construction
+- Director acceptance of a production direction
+
+The M1 visual-study selection of Museum Architectural Miniature remains the recorded finding in [Art direction](/art-direction/) until the director adopts a trials outcome.

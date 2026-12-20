@@ -1,0 +1,62 @@
+---
+title: Roadmap
+description: "Milestones with observable acceptance criteria."
+---
+
+<DesignStatus value="decided" />
+
+> Each milestone ends with a **demonstration**, not a checklist: a build someone can play, a recording, and/or a headless run whose output proves the claim. A milestone is complete only when the director (and periodic GPT review) accepts the demonstration. Dates are deliberately absent; scope is the commitment.
+
+## M0 — Foundations ✅
+Authoritative docs: vision, game design, model, architecture, art direction, roadmap, agent guide.
+**Accepted when:** reviewed and approved by the project owners.
+
+## M1 — The Diorama + The Headless Hamlet (two parallel tracks)
+
+**Track V: visual (render/ui/input, `web/`, `desktop/`).** The valley as a beautiful, touchable miniature, driven by a scripted stub instead of the real sim.
+- 48×48 valley on a plinth: terrain, river, stone bridge, forest edge, country road, the Old Mill.
+- Road tool (click-drag, preview, cost) and Homes/Work/Green painting with toy-like feedback.
+- Two building grammars (cottage, workshop) with three accretion stages. Construction-site animation.
+- Day/night cycle with lit windows. A handful of walkers following scripted paths.
+- Camera: four rotations, zoom, pan.
+- **Acceptance:** screenshot set (dawn/noon/dusk/night × near/far) passes the Screenshot, Squint and Night tests ([Art direction](/art-direction/) §10). A 60-second recording of building a road and painting homes. A measured FPS report on the integrated-GPU baseline in Chrome, Firefox, Safari, and Tauri on macOS, Windows and Linux. A recommendation of Tauri vs. Electron based on the measurements.
+
+**Track S: simulation (`crates/sim`, `crates/sim-cli`).**
+- World/tile grid, roads, designations, lots, households arriving from the gateway, homes developing, job matching (local + off-map), departures with Decision records.
+- Command log, seeded RNG, state hash, versioned save/load.
+- **Acceptance:** `sim-cli run valley --seed 1 --commands tests/replays/first_road.json --days 20` prints a readable timeline (arrivals, jobs, departures *with reasons*). The golden replay produces identical hashes natively and under WASM. Property tests for I1–I15 pass. A scenario assertion shows that without Work land, adults commute off-map, and with it, they work locally.
+
+## M2 — First Family (integration)
+Connect the real sim to the renderer through the worker contract.
+- Arrivals by cart, real trips as walkers, inspector cards with real factors, the Old Mill reopening, lit windows tied to real occupancy.
+- Undo window, pause/1×/3×, autosave and load (IndexedDB + Tauri file).
+- First pass on ambient sound.
+- **Acceptance:** a recorded session from a fresh valley in which every visible walker and lit window can be clicked and traced to sim state. Save → reload → identical state hash. Main-thread bridge cost &lt; 2 ms/frame with 500 trips.
+
+## M3 — The Valley (first playable)
+The complete first ten minutes from [Game design](/experience/game-design/) §5.
+- Emergent shops, nuisance and departures, the Schoolhouse as a situational tool, wishes, naming request, Chronicle, Bridge hook.
+- Polish pass on the six exceptional moments.
+- Developer sandbox panel (same command path, sets `sandbox_used`).
+- **Acceptance:** playtest with ≥ 5 people unfamiliar with the project, no instructions given:
+  - ≥ 4 of 5 build a road and get a family within 2 minutes.
+  - ≥ 4 of 5 can explain, unprompted, why a family left or why a shop appeared.
+  - ≥ 3 of 5 choose to keep playing past 10 minutes.
+  - ≥ 3 of 5 recall a specific family or building by name afterwards.
+  - Recordings and notes committed under `simwhere-docs/handbook/evidence/`.
+
+## M4 — Seasons and Years
+Long horizon: aging, births, households forming and leaving, building aging and renovation, abandonment and reuse (the mill → artists → apartments arc becomes possible), the Bridge and the meadow, the first overlays.
+- **Acceptance:** a 2-hour unattended run (headless and rendered) produces a Chronicle with at least one full building life-cycle and one multigenerational household, with no invariant violations. A playtester session of 30+ minutes.
+
+## M5 — Town
+~2–5k people. Visible utilities (water, later power) as networks, services with real coverage, land value, levies and budget, first deputy (delegation), neighbourhood identities emerging, scaling plan step 1 ([simulation model](/world/model/) §7).
+- **Acceptance:** sim-cli performance targets met. A playtester delegates one domain and can explain what their deputy does. The squint test still passes at town scale.
+
+## Later horizons (direction only)
+City scale and transit · regional play and neighbouring places · centuries of history and heritage · player-facing Sandbox · accessibility and localisation · distribution (web host, desktop stores). Multiplayer and modding are explicitly out of scope until the single-player game is proven.
+
+## Standing acceptance rules (every milestone)
+- Deterministic replay tests pass natively and under WASM.
+- No new UI chrome unless it passes the "city is the interface" review in the repository-root `AGENTS.md`.
+- Performance baseline is re-measured and recorded in the milestone demo notes.

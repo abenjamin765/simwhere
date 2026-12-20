@@ -1,0 +1,44 @@
+---
+title: Decision register
+description: "Accepted decisions from the canonical docs, plus later proposals that are not yet adopted."
+---
+
+Accepted items below are taken from the canonical design docs. Proposed items came from later handbook discussion and are **not** adopted until the director records them in the owning doc.
+
+## Accepted
+
+| ID | Decision | Source |
+| --- | --- | --- |
+| D-001 | The player is an enduring, unseen steward of the public realm. | [Vision](/vision/) |
+| D-002 | Inhabitants make their own choices. Core tools change conditions, not lives. | [Vision](/vision/), [Game design](/experience/game-design/) |
+| D-003 | Progression is driven by situation, not unlocks. | [Game design](/experience/game-design/) |
+| D-004 | The first playable is The Valley, a living hamlet sandbox. | [Game design](/experience/game-design/) |
+| D-005 | Sandbox tools are optional, labelled, and never quietly overwrite inhabitant choices. | [Vision](/vision/), [Simulation model](/world/model/) |
+| D-006 | Persistent identity, honest presentation, and stored decision reasons. | [Simulation model](/world/model/) |
+| D-007 | State ownership: steward, world, inhabitants, derived, record. | [Simulation model](/world/model/) §5 |
+| D-008 | Invariants I1–I15 must hold and be tested. | [Simulation model](/world/model/) §6 |
+| D-009 | Rust sim → WASM worker, TypeScript/Three.js/Vue presentation, Tauri desktop with Electron as fallback. | [Architecture](/architecture/) |
+| D-010 | Orthographic miniature camera; buildings from parametric grammars that accrete. | [Art direction](/art-direction/) |
+| D-011 | Museum Architectural Miniature is the M1 visual-study selection. | [Art direction](/art-direction/) §11, [Visual studies](/art-direction/visual-studies/) |
+| D-012 | The Chronicle records real events from the place's history. | [Vision](/vision/), [Game design](/experience/game-design/) |
+| D-013 | The core game is offline, with no LLM making simulation decisions. | [Vision](/vision/) |
+
+## Proposed, not adopted
+
+These handbook proposals remain open. They do not replace Chronicle, the M1 art-direction findings, or the first-playable scope.
+
+| ID | Proposal | Status |
+| --- | --- | --- |
+| P-001 | Organizations as the common actor for businesses, utilities, and civic services | Proposed later horizon |
+| P-002 | Regional outsourcing as a permanent alternative to local fixed investment | Proposed later horizon |
+| P-003 | Standing policy and deputies for routine public-realm work | Direction in Vision/Game design; detailed mechanisms still proposed |
+| P-004 | Gazette as a newspaper-style narrative layer | Proposed; Chronicle remains the decided first-playable history |
+| P-005 | Town Hall as a place for consequential steward decisions | Proposed; do not commit to a separate screen yet |
+| P-006 | Flat buildable terrain as a prototype constraint | Prototype constraint from handbook discussion |
+| P-007 | Art-direction trials winner / hybrid | Evidence collected; awaiting director approval |
+
+## How to record a change
+
+To change a **Decided** item, write a short proposal under `simwhere-docs/handbook/decisions/proposals/` and get director approval before implementing. Update this register and the owning topic in the same change.
+
+See also [proposals](/decisions/proposals/) and [reviews](/decisions/reviews/).

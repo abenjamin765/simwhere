@@ -1,0 +1,138 @@
+---
+title: Simulation model
+description: "Objects, behaviours, state ownership, and invariants."
+---
+
+<DesignStatus value="decided" />
+
+> Scope: the model for the first playable ("The Valley"), plus the invariants that every later system must respect. Status markers: **Decided** · *Hypothesis* · *Open*.
+
+## 1. Principles
+
+- **People first.** Households are the primary agents. Buildings, businesses and roads exist to serve them.
+- **Persistent identity.** Every meaningful object has a stable ID, a name where it makes sense, and a history log. IDs are never reused.
+- **Decisions carry reasons.** Every agent decision (arrive, choose a home, take a job, open a shop, leave) records its top contributing factors with signed weights. Inspection reads these records. It never makes up an explanation after the fact.
+- **Honest presentation.** Everything rendered corresponds to sim state. Walkers are scheduled trips. Lit windows are households at home.
+- **Conditions vs. choices.** The player (steward) owns the public realm and sets conditions. Inhabitants own their lives and make choices. The model enforces this split through state ownership (§5).
+- **Cheap by construction.** Most work happens on daily or seasonal cadences, not every tick. Fields (desirability, foot traffic) update incrementally or on a slower cadence.
+
+## 2. Time
+
+| Unit | Value | Status |
+|---|---|---|
+| Tick | 10 game minutes (144 per day) | *Hypothesis* |
+| Day | ~30 s real time at 1× | *Hypothesis* |
+| Season | 10 days | *Hypothesis* |
+| Year | 4 seasons | *Hypothesis* |
+
+Cadences: **tick** (advance trips, construction progress) → **daily** (job search, shop demand, departures check, field refresh) → **seasonal** (levies, aging, chronicle summary).
+
+## 3. Objects
+
+```text
+World contains tiles, road segments, treasury, and chronicle entries.
+Tiles may belong to lots. Lots host buildings.
+Buildings home households and house businesses.
+Households contain people. People work at businesses, attend civics, and make trips.
+Businesses offer jobs.
+```
+
+| Object | Key state | Notes |
+|---|---|---|
+| **World** | seed, tick, RNG state, map size, scenario id, settlement name, open requests (e.g. naming), `sandbox_used` | Root of all state. |
+| **Tile** | terrain (grass, forest, water, rock), height, designation (none/homes/work/green), lot id | Dense grid arrays, not entities. |
+| **RoadSegment / Node** | grid cells, node graph, kind (country/lane), age | Road graph for pathfinding. Country road edges connect to off-map **Gateways**. |
+| **Gateway** | position, destination name (e.g. "Holloway") | Off-map source of migrants and remote jobs. |
+| **Lot** | tiles, designation, frontage road, desirability cache | Created when designated land has road access. |
+| **Building** | id, name (optional), lot, form (footprint, storeys, additions[]), condition, state (site/occupied/vacant/abandoned), built tick, history[] | Form grows by **accretion**: additions are appended and never swapped wholesale. |
+| **Household** | id, surname, members[], home, savings, monthly-ish income, satisfaction factors, wishes[], history[] | Primary agent. |
+| **Person** | id, given name, household, age band (child/adult/elder), job, school, schedule | Lightweight. Individually simulated at prototype scale. |
+| **Business** | id, name, kind (workshop, mill, bakery, grocer, tavern...), building, jobs[], customers/day, owner household, history[] | Shops come from emergent conversion. Workshops come from Work lots. |
+| **Civic** | id, kind (schoolhouse), building, capacity, upkeep | Player-placed. |
+| **Trip** | person, purpose (work/school/shop/leisure/arrive/leave), path, depart tick, arrive tick | Deterministic. The renderer interpolates position from path plus time. |
+| **Treasury** | balance, ledger[] (every credit/debit with cause) | All money moves through the ledger. |
+| **Decision** | subject, kind, tick, outcome, factors[(factor, weight, evidence ref)] | Stored compactly. Last N per subject, plus all chronicle-worthy ones. |
+| **ChronicleEntry** | tick, kind, subjects[], template id, parameters | Rendered to text in the presentation layer, so it's localizable. |
+
+Name generation: seeded, from original syllable and name lists with cultural variety. No external services.
+
+## 4. Behaviours (first playable)
+
+Every behaviour is a pure function of state plus the RNG drawn from world state, run in a fixed order.
+
+1. **Commands** (queued by the player) are applied at the start of a tick, in submission order.
+2. **Lot formation:** designated tiles within 1 tile of a road become lots (fixed lot sizes for the first playable: 1×1 and 2×1).
+3. **Demand (daily):**
+   - *Housing demand* = attractiveness at gateways (jobs available locally or remotely, reputation) minus vacancy.
+   - *Work demand* = working-age residents without local jobs, plus the mill's latent demand.
+4. **Development (daily):** pick the highest-desirability eligible lot for each kind with unmet demand → construction site → building after N ticks. Rate is capped so growth stays readable.
+5. **Arrival:** when a home is ready and housing demand > 0, a household is generated at a gateway, travels by cart (an *arrive* trip) and moves in. Home choice is scored (affordability, commute, amenities, nuisance, greenery) and the reasons are stored.
+6. **Job matching (daily):** unemployed adults choose the best job by commute plus wage. Local jobs beat off-map gateway jobs. Off-map commutes add a satisfaction penalty.
+7. **Schedules → trips (daily):** each person gets the day's trips (work, school, shop, home) with deterministic departure jitter.
+8. **Foot traffic field:** counts trips per road cell per day (exponential moving average).
+9. **Emergent shops (daily):** a home building on a cell with high foot traffic, unmet resident demand for a good, and no competitor within radius R may convert its ground floor. A resident household becomes the owner. The decision records its factors.
+10. **Satisfaction & departure (daily):** satisfaction = weighted factor sum. If it stays below threshold for K days the household leaves (a *leave* trip with a cart) and the reasons are recorded.
+11. **Accretion (seasonal):** occupied buildings with high desirability and demand may gain an addition (porch, extension, storey).
+12. **Wishes:** households expose up to 2 unmet wishes (school, work nearby, room to grow). Situational tools key off aggregated wishes.
+13. **Levies (seasonal):** households and businesses pay into the treasury. Upkeep is paid out. Everything goes through the ledger.
+14. **Milestones:** first arrival, mill reopened, first shop, first departure, naming request (~15 households), and so on, become ChronicleEntries.
+
+## 5. Agency: player commands vs. autonomous behaviour
+
+**Decided.** All state has exactly one owner category, and only that owner may write it.
+
+| Owner | State it writes | Written by |
+|---|---|---|
+| **Public realm** (steward) | Roads, bridges, designations, civic buildings, policies, levy rates, treasury allocations, settlement name (only when a naming request is open) | **Steward commands** |
+| **World** (nature & outside) | Terrain, water, weather, season, gateway conditions, migrant pool | Sim step. **Sandbox commands** (marked) |
+| **Inhabitants** (autonomous) | Household, Person, Business state: home, job, savings, satisfaction, wishes, shop openings, building additions on private lots, departures | **Sim step only** (agent decisions) |
+| **Derived** | Fields (desirability, foot traffic), demand, caches | Recomputed by sim; never commanded |
+| **Record** | Decisions, history, Chronicle, ledger | Appended by sim; append-only |
+
+Command classes:
+- **Steward commands** (core game): `BuildRoad`, `Designate`, `PlaceCivic`, `Clear`, `SetPolicy` (later), `NameSettlement` (only valid while a naming request is open), plus `SetSpeed`/`Pause`. They change conditions. Agents respond on their own cadence.
+- **Sandbox commands** (optional): `Terraform`, `GrantFunds`, `InstantBuild` (completes public or private construction already underway), `SummonNewcomers` (adds households to the gateway pool, and they still choose homes), `TriggerEvent` (weather, fire), `SetSeason`. They act on World or public-realm state, never directly on agent decisions.
+- **Interventions** (sandbox, rare): commands that *do* touch inhabitant state (e.g. `RelocateHousehold`). Allowed only in the Sandbox. They are executed by the sim as a forced decision whose factor list is exactly `[StewardIntervention]`, and the Chronicle records them as such.
+
+Consequences for clearing and demolition: `Clear` on an occupied private building isn't an eviction command. It sets the lot's condition to *condemned*, and the occupants then decide (move elsewhere in town or leave) through normal decisions with a `Displaced` factor. The player sees the human consequence.
+
+## 6. Invariants (must always hold; enforced by tests)
+
+**Determinism**
+- I1. Same scenario + seed + command log ⇒ identical state hash at every tick, on every platform.
+- I2. The sim never reads wall-clock time, OS randomness, locale or environment. All randomness comes from the RNG stored in World state.
+- I3. Sim arithmetic uses integers or fixed-point. No floating point in state or decisions (*Decided*. Floats are allowed only in presentation).
+- I4. Iteration order is defined: entity storage is ordered by ID. Hash-map iteration order never affects outcomes.
+
+**Integrity**
+- I5. Every person belongs to exactly one household. A household has at most one home. A building's occupants never exceed its capacity.
+- I6. A job is held by at most one person. A person holds at most one job.
+- I7. Every lot has road access when created. If access is lost, its building becomes "unreachable" (visible state), and it is never silently deleted.
+- I8. IDs are never reused. A deleted entity leaves a tombstone so history references still resolve.
+- I9. Treasury balance == sum of ledger entries.
+
+**Explainability & honesty**
+- I10. Every arrival, departure, job change, shop opening and building change has a Decision record with ≥1 factor.
+- I11. Every rendered walker/cart corresponds to a live Trip. Every lit window corresponds to a household at home.
+
+**Boundaries & agency**
+- I12. State changes only through Commands (player) or the sim's own step. Presentation never mutates sim state.
+- I13. No steward command writes inhabitant-owned state (§5). Tests assert this per command type.
+- I14. Sandbox commands and interventions go through the same command log and preserve I1–I13. Every intervention yields a Decision with the `StewardIntervention` factor.
+- I15. `World.sandbox_used` is set permanently once any sandbox command is applied, and is serialized in the save header.
+
+## 7. Scaling plan (*Hypothesis*)
+
+- Prototype: ≤ 100 households, ≤ 500 people, all individual.
+- Town (~5k people): individual households, trips computed for a sampled subset per day, aggregates for the rest.
+- City (50k+): households individual, persons aggregated into household-level schedules, trips sampled for presentation and flows computed in aggregate. Inspecting a sampled walker resolves to a real household.
+
+## 8. Open questions
+
+- *Open:* Exact factor weights and thresholds. These are tuning values in a data file, not code.
+- *Open:* Whether households have explicit income/rent in the first playable or a coarser "affordability" score. (Leaning: coarse score now, real money later.)
+- *Open:* Fixed lot sizes vs. organic lot subdivision. (Fixed for now.)
+- *Open:* Whether demolishing an occupied building should require a grace period (households given notice) or be immediate with displacement. (Leaning: notice period, visible on the building.)
+- *Open:* Storage strategy at scale (struct-of-arrays vs. ECS crate). Plain `Vec`s indexed by ID until profiling says otherwise.
+
+<RelatedDecisions ids={["D-006", "D-007", "D-008"]} />

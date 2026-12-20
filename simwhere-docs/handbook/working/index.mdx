@@ -1,0 +1,38 @@
+---
+title: Working with agents
+description: "Where the docs live, how to change them, and what counts as done."
+---
+
+Project docs live in this Astro site (`simwhere-docs`). Agents should read the MDX sources in `simwhere-docs/handbook/`. The repository-root `AGENTS.md` remains the binding workflow, ownership, and boundary guide.
+
+## Read before you work
+
+1. [Vision](/vision/)
+2. The doc for your area: [Game design](/experience/game-design/), [Simulation model](/world/model/), [Architecture](/architecture/), [Art direction](/art-direction/)
+3. [Roadmap](/roadmap/)
+
+If a task conflicts with a doc, stop and raise it. Do not resolve it silently in code.
+
+## Source of truth
+
+- Canonical pages in Foundations, Design, The world, Creative direction, and Development are authoritative.
+- Later-horizon pages keep useful handbook material that is not yet first-playable scope. Treat them as proposed unless a canonical doc already decided the point.
+- Evidence pages record demonstrations. They do not change a Decided item by themselves.
+- Experiment READMEs under `experiments/` stay with the spike they describe.
+
+## Changing decisions
+
+Docs mark statements as **Decided**, *Hypothesis*, or *Open*.
+
+- To change a **Decided** item: write a short proposal and get director approval before implementing.
+- Validating a *Hypothesis* with evidence, or proposing an answer to an *Open* question, is welcome. Update the owning doc and the [decision register](/decisions/) in the same change.
+
+## Local preview
+
+```sh
+cd simwhere-docs
+npm install
+npm run dev
+```
+
+Build with `npm run build`. The static output is `simwhere-docs/dist/`.

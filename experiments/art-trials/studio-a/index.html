@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232d608e'/%3E%3Cpath d='M3 9L8 4l5 5v4H3z' fill='%23ede3cf'/%3E%3C/svg%3E" />
+    <title>Studio A — Mill Road &amp; Orchard Lane</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+        background: #a4b9c8;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        user-select: none;
+      }
+      canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+      canvas:active { cursor: grabbing; }
+      #hud {
+        position: fixed; top: 14px; right: 16px; display: flex; align-items: center; gap: 9px;
+        padding: 6px 11px; background: rgba(246, 243, 235, 0.9);
+        border: 1px solid rgba(52, 58, 66, 0.24); border-radius: 5px;
+        box-shadow: 0 3px 12px rgba(18, 26, 36, 0.16); backdrop-filter: blur(8px);
+        color: #24292e; font-size: 12px; font-variant-numeric: tabular-nums;
+      }
+      #timeSlider { width: 108px; accent-color: #2d608e; cursor: pointer; margin: 0; }
+      #timeLabel { font-weight: 600; min-width: 36px; text-align: right; }
+      #sel {
+        position: fixed; bottom: 16px; left: 16px; max-width: 300px; padding: 10px 13px;
+        background: rgba(248, 245, 238, 0.95); border: 1px solid rgba(45, 52, 60, 0.28);
+        border-left: 3px solid #2d608e; border-radius: 4px;
+        box-shadow: 0 6px 22px rgba(16, 24, 34, 0.22); backdrop-filter: blur(8px);
+        color: #1f242a; font-size: 12px; line-height: 1.42; display: none;
+      }
+      #sel .title { font-family: Georgia, serif; font-size: 14px; font-weight: 700; color: #1c2228; margin-bottom: 2px; }
+      #sel .meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #4f5963; margin-bottom: 4px; }
+      #sel .sig { color: #48423a; font-style: italic; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="hud" title="Drag to pan · Wheel to zoom · Q/E rotate · Click building · N toggle night">
+      <input id="timeSlider" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Time of day" />
+      <span id="timeLabel">12:00</span>
+    </div>
+    <div id="sel" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

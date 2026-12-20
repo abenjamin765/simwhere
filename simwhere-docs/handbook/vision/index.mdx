@@ -1,0 +1,87 @@
+---
+title: Vision
+description: "You make room, and a place grows into it."
+---
+
+<DesignStatus value="established" />
+
+> Status: **Established** unless marked *Hypothesis* or *Open*. Changes need director sign-off (see the repository-root `AGENTS.md`).
+
+## The premise
+
+Thirty years ago, city builders got a choice. They could chase realism, more tools and more features, or they could keep making the *experience* better. We are building the game that would exist if they had picked the second option.
+
+**A living architectural miniature.** The player builds the conditions for a place to emerge, and then watches it come alive. People arrive, homes grow, shops open on busy corners, and over the decades the place collects a history.
+
+One sentence: **You make room, and a place grows into it.**
+
+## The player's role: an unseen steward
+
+**Decided.** The player is an **enduring, unseen steward of a living place**. Not a literal mayor, not a citizen, not a god.
+
+- **Enduring:** the steward outlasts every inhabitant. The player is the continuity across generations, the one who remembers what the mill used to be.
+- **Unseen:** the player has no avatar, office, election or portrait. Inhabitants talk *about* the place, not *to* the player. When they ask for something (a school, a name for their village), they ask the place.
+- **Steward:** the player looks after the **public realm**: roads, land designations, civic buildings, public works, policies and the conditions for development. They shape *conditions*. They never control *lives*.
+
+**The city belongs to its inhabitants.** Households choose where to live, whether to stay, where to work and what to open. The player can make a corner attractive for a bakery, but only a resident decides to open one. This is the source of the game's surprise, and the reason its people can be cared about. You can't love a puppet.
+
+**The relationship evolves without ceremony.** Founder (laying the first road) → mayor (balancing a treasury, answering wishes) → planner (shaping districts and networks) → guardian (protecting what the place has become across centuries). These are descriptions of what the player naturally ends up doing as the city grows. There are no titles, promotions or role screens.
+
+**God-like freedom is available as an explicit sandbox.** Players who want to sculpt mountains, conjure a fortune or summon a storm can do so with optional sandbox tools. These tools are honest about what they are. They act on the world through the same rules, they are recorded in the place's history, and they never quietly overwrite an inhabitant's choices (see the [simulation model](/world/model/) §5).
+
+## Who it is for
+
+| Player | What they get |
+|---|---|
+| A seven-year-old | Drag a road and paint some homes. A family rolls in on a cart and their window lights up at dusk. No reading needed. |
+| Someone who doesn't care about cities | A small world they feel responsible for, full of people with names, and nice to look at when nothing is happening. |
+| An urban planner | A clear, honest simulation of land, access, work, housing and time. Every outcome can be inspected down to its causes. |
+
+All three play the **same game**. There are no modes, and no difficulty screen at the start.
+
+## Design principles (non-negotiable)
+
+1. **Simple on the surface, sophisticated underneath.** The first five tools should make sense without explanation. The simulation under them should reward hundreds of hours.
+2. **Complexity grows with the city.** A hamlet doesn't have traffic engineering, so the game doesn't show it any. New systems show up when the city produces the situation that calls for them.
+3. **Discovery through relevance, not unlocks.** A tool appears because the world needs it (children → schoolhouse), never because a counter reached a threshold.
+4. **The city is the interface.** You click a house, not a menu. Information is painted onto the miniature (light, mist, motion, signage) before it ever goes into a panel.
+5. **Every meaningful outcome is observable and explainable.** If a family leaves, you see the cart go. Asking *why* gets you the real reasons the simulation used, not flavor text.
+6. **Watching is as good as building.** Day and night, seasons, commutes and small rituals. Leaving the game running should be a pleasure.
+7. **Complexity is available, never mandatory.** Deep tools exist for players who go looking for them. Nobody is forced to use them.
+8. **Delegate what you don't enjoy.** Over time, players can hand whole domains (budget, utilities, transit) to *deputies* whose behaviour they can read and adjust.
+9. **Respect the player's attention.** No nagging, no notification spam, no artificial timers, no punishment for walking away. Alerts are rare and always matter.
+10. **People are the purpose.** Households are not population points. They have names, homes, jobs, histories and reasons. The score is whether people can live good lives in the place you made.
+11. **Influence, not control.** The player governs the public realm. Inhabitants govern their own lives. No core tool picks a household's choices for it.
+
+## What makes us different
+
+- **Persistent identity.** Buildings, households, businesses and streets keep their identity and history. The old mill really is the *same* mill, whether it is abandoned, occupied by artists or turned into apartments.
+- **Honest emergence.** Nothing you see is fake. Every walker is a real person on a real trip, and every lit window is a real household at home. (At metropolis scale we sample, but we never invent.)
+- **Explanation as gameplay.** Diagnosing your city is half the fun. The *Why?* answer on any object is a core feature, not a debug tool.
+- **Accretion, not replacement.** Places grow the way real ones do: a porch, then a second storey, then a shopfront on the ground floor. Buildings don't pop from level 1 to level 3.
+- **A chronicle.** The game writes the story of your place from real events, and you can read it back years later.
+
+## What we are not
+
+- Not a realism or graphics race. Charm and legibility win over fidelity.
+- Not a construction-tool simulator. Road tools stay simple, and we skip intricate curve and junction editors.
+- Not a dashboard. If a screenshot with the UI hidden is boring, we got it wrong.
+- Not a clone. We admire SimCity 2000/4, Townscaper, The Sims and Civilization, but all code, art, names and expression are original.
+- Not online. The core game is fully offline with no server, no account and no LLM making simulation decisions.
+
+## Success, stated plainly
+
+Someone plays for ten minutes without instruction, names their village, and wants to see what it looks like in spring. That is the first bar. The long bar is a player who still remembers, years later, the town they built and the family that ran the bakery on the corner.
+
+## Open questions
+
+- *Open:* Final title. "Simwhere" is a working title only and is probably too close to existing "Sim-" trademarks to ship.
+- *Open:* How much authored scenario content (vs. pure sandbox) the full game should have.
+- *Hypothesis:* A soft "flourishing" measure (how well people are living) can serve as the long-term goal instead of a population count.
+
+<DesignPrinciple ref="people-are-purpose" />
+
+<DesignPrinciple ref="influence-not-control" />
+
+
+<RelatedDecisions ids={["D-001", "D-002", "D-005", "D-012", "D-013"]} />

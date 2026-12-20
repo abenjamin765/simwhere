@@ -1,0 +1,60 @@
+{
+  "target": "a",
+  "url": "http://127.0.0.1:5190/studio-a",
+  "environment": "Apple M1 Max, headless Chrome/Metal (1920x1080, vsync disabled)",
+  "measuredAt": "2026-12-20T21:48:59.556Z",
+  "views": {
+    "far": {
+      "framesMeasured": 300,
+      "avgFps": 45,
+      "avgFrameMs": 22.22,
+      "p50FrameMs": 21.5,
+      "p95FrameMs": 37,
+      "heapUsedMB": 43.19,
+      "transferKB": 164,
+      "decodedKB": 607.6,
+      "stats": {
+        "renderMs": 20.1,
+        "drawCalls": 2841,
+        "triangles": 113054,
+        "textureMB": 40.23,
+        "notes": "Hybrid ortho 3D + baked PBR/sprig atlases"
+      }
+    },
+    "near": {
+      "framesMeasured": 300,
+      "avgFps": 71,
+      "avgFrameMs": 14.09,
+      "p50FrameMs": 13.4,
+      "p95FrameMs": 29.3,
+      "heapUsedMB": 52.91,
+      "transferKB": 164,
+      "decodedKB": 607.6,
+      "stats": {
+        "renderMs": 11.8,
+        "drawCalls": 1161,
+        "triangles": 84550,
+        "textureMB": 40.23,
+        "notes": "Hybrid ortho 3D + baked PBR/sprig atlases"
+      }
+    },
+    "tile4": {
+      "framesMeasured": 300,
+      "avgFps": 166.5,
+      "avgFrameMs": 6,
+      "p50FrameMs": 5.7,
+      "p95FrameMs": 10.7,
+      "heapUsedMB": 70.59,
+      "transferKB": 2.5,
+      "decodedKB": 607.6,
+      "stats": {
+        "renderMs": 4.5,
+        "drawCalls": 762,
+        "triangles": 103444,
+        "textureMB": 40.23,
+        "notes": "Hybrid ortho 3D + instanced tile=4"
+      }
+    }
+  },
+  "consoleErrors": []
+}

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-20T21:08:17.609Z",
+  "viewport": "1920x1080",
+  "browser": "Google Chrome (Headless Metal WebGL2)",
+  "hardware": "Apple M1 Max (macOS)",
+  "results": [
+    {
+      "view": "far-overview-1080p",
+      "framesMeasured": 180,
+      "avgFps": 60.3,
+      "avgFrameMs": 16.6,
+      "p95FrameMs": 16.8,
+      "p99FrameMs": 16.8,
+      "renderCpuMs": 1.3,
+      "drawCalls": 531,
+      "triangles": 369030,
+      "geometries": 136,
+      "textures": 11,
+      "buildings": 11,
+      "activeTrips": 2
+    },
+    {
+      "view": "near-village-1080p",
+      "framesMeasured": 180,
+      "avgFps": 60.2,
+      "avgFrameMs": 16.61,
+      "p95FrameMs": 16.8,
+      "p99FrameMs": 16.8,
+      "renderCpuMs": 1.2,
+      "drawCalls": 532,
+      "triangles": 369146,
+      "geometries": 136,
+      "textures": 11,
+      "buildings": 11,
+      "activeTrips": 3
+    }
+  ]
+}

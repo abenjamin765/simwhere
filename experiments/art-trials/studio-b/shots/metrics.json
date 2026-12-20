@@ -1,0 +1,60 @@
+{
+  "target": "b",
+  "url": "http://127.0.0.1:5182/studio-b",
+  "environment": "Apple M1 Max, headless Chrome/Metal (1920x1080, vsync disabled)",
+  "measuredAt": "2026-12-20T21:42:38.341Z",
+  "views": {
+    "far": {
+      "framesMeasured": 300,
+      "avgFps": 43.5,
+      "avgFrameMs": 23,
+      "p50FrameMs": 23.1,
+      "p95FrameMs": 27.9,
+      "heapUsedMB": 39.94,
+      "transferKB": 1971,
+      "decodedKB": 1966.3,
+      "stats": {
+        "renderMs": 21.3,
+        "drawCalls": 3628,
+        "triangles": 182952,
+        "textureMB": 12.14,
+        "notes": "Studio B architectural miniature (state=established, time=0.50)"
+      }
+    },
+    "near": {
+      "framesMeasured": 300,
+      "avgFps": 73.2,
+      "avgFrameMs": 13.66,
+      "p50FrameMs": 13.9,
+      "p95FrameMs": 15.2,
+      "heapUsedMB": 41.63,
+      "transferKB": 1971,
+      "decodedKB": 1966.3,
+      "stats": {
+        "renderMs": 10.4,
+        "drawCalls": 1388,
+        "triangles": 122140,
+        "textureMB": 12.14,
+        "notes": "Studio B architectural miniature (state=established, time=0.50)"
+      }
+    },
+    "tile4": {
+      "framesMeasured": 300,
+      "avgFps": 117.8,
+      "avgFrameMs": 8.49,
+      "p50FrameMs": 8.5,
+      "p95FrameMs": 9.7,
+      "heapUsedMB": 86.16,
+      "transferKB": 10.1,
+      "decodedKB": 1966.3,
+      "stats": {
+        "renderMs": 7.3,
+        "drawCalls": 1184,
+        "triangles": 18696,
+        "textureMB": 12.14,
+        "notes": "Studio B tile=4x4 benchmark"
+      }
+    }
+  },
+  "consoleErrors": []
+}

@@ -1,0 +1,22 @@
+---
+title: Property
+description: Persistent lots and buildings that keep identity as they change.
+---
+
+The [simulation model](/world/model/) already keeps persistent building identity and accretion.
+
+<DesignStatus value="decided" />
+
+<ObjectRelationships object="property" />
+
+<Lifecycle object="property" />
+
+Handbook notes that remain useful:
+
+- Designating land creates an opportunity, not an immediate building or guaranteed occupant.
+- If a building is actually replaced, keep the old history and give the new structure its own identity.
+- Demolition does not erase history or silently remove occupants. `Clear` on an occupied private building follows condemnation and displacement in the model.
+
+*Prototype constraint:* flat development land and simple grid access reduce risk. Curved streets, grading, and detailed land law stay later.
+
+<RelatedDecisions ids={["D-006", "D-010"]} />

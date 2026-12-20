@@ -1,0 +1,26 @@
+---
+import { getDecision } from './data/catalog';
+
+interface Props {
+	ids: string[];
+}
+
+const records = Astro.props.ids.map((id) => getDecision(id));
+---
+
+<section class="handbook-card">
+	<p class="handbook-card__label">Related decisions</p>
+	<ul class="decision-list">
+		{
+			records.map((decision) => (
+				<li>
+					<a href={decision.href}>
+						<strong>{decision.id}</strong>
+						<span>{decision.title}</span>
+					</a>
+					<em>{decision.status}</em>
+				</li>
+			))
+		}
+	</ul>
+</section>

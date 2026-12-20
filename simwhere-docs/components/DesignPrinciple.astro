@@ -1,0 +1,16 @@
+---
+import { getPrinciple } from './data/catalog';
+
+interface Props {
+	ref: string;
+}
+
+const principle = getPrinciple(Astro.props.ref);
+---
+
+<aside class="principle-callout">
+	<p class="handbook-card__label">Design principle</p>
+	<strong>{principle.title}</strong>
+	<p>{principle.statement}</p>
+	<a href="/principles/">Read the principles</a>
+</aside>

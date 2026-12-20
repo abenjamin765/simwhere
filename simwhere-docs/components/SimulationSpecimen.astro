@@ -1,0 +1,17 @@
+---
+import UtilityExpansion from '@specimens/utility-expansion.astro';
+
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+---
+
+{
+	id === 'utility-expansion' ? (
+		<UtilityExpansion />
+	) : (
+		<p class="specimen-missing">Unknown specimen: {id}</p>
+	)
+}

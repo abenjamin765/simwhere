@@ -1,0 +1,24 @@
+---
+import { getObject } from './data/catalog';
+
+interface Props {
+	object: string;
+}
+
+const record = getObject(Astro.props.object);
+---
+
+<section class="handbook-card">
+	<p class="handbook-card__label">Relationships</p>
+	<ul class="relationship-list">
+		{
+			record.relationships.map((item) => (
+				<li>
+					<span>{record.title}</span>
+					<em>{item.label}</em>
+					<a href={item.href}>{item.target}</a>
+				</li>
+			))
+		}
+	</ul>
+</section>

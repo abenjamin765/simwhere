@@ -1,0 +1,47 @@
+---
+---
+
+<section class="specimen" data-specimen="utility-expansion">
+	<p class="handbook-card__label">Simulation specimen · illustrative, not live game data</p>
+	<h3>Utility expansion capacity</h3>
+	<p>
+		A provider’s ability to extend its network depends on labour, funding, and
+		materials. This specimen is a teaching model, not a running simulation.
+	</p>
+	<label>
+		Available workers
+		<input id="utility-workers" type="range" min="0" max="12" step="1" value="6" />
+		<output id="utility-workers-value">6</output>
+	</label>
+	<label>
+		Weekly expansion budget
+		<input id="utility-budget" type="range" min="0" max="2400" step="100" value="1200" />
+		<output id="utility-budget-value">$1,200</output>
+	</label>
+	<p id="utility-result" class="specimen-result" aria-live="polite"></p>
+	<p class="specimen-note">32 requests; each worker can fulfill 4 per week; each connection requires $50.</p>
+</section>
+
+<script>
+	const workers = document.querySelector<HTMLInputElement>('#utility-workers');
+	const budget = document.querySelector<HTMLInputElement>('#utility-budget');
+	const workersValue = document.querySelector('#utility-workers-value');
+	const budgetValue = document.querySelector('#utility-budget-value');
+	const result = document.querySelector('#utility-result');
+
+	function render() {
+		if (!workers || !budget || !workersValue || !budgetValue || !result) return;
+		const workerCount = Number(workers.value);
+		const weeklyBudget = Number(budget.value);
+		const byLabour = workerCount * 4;
+		const byBudget = Math.floor(weeklyBudget / 50);
+		const fulfilled = Math.min(32, byLabour, byBudget);
+		workersValue.textContent = String(workerCount);
+		budgetValue.textContent = `$${weeklyBudget.toLocaleString()}`;
+		result.textContent = `${fulfilled} of 32 connections can be fulfilled this week. ${32 - fulfilled} remain pending.`;
+	}
+
+	workers?.addEventListener('input', render);
+	budget?.addEventListener('input', render);
+	render();
+</script>

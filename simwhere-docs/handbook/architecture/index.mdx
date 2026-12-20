@@ -1,0 +1,119 @@
+---
+title: Architecture
+description: "One deterministic simulation, four platforms."
+---
+
+<DesignStatus value="decided" />
+
+> Status markers: **Decided** · *Hypothesis* (needs validation) · *Open*.
+
+## 1. Requirements that drive the architecture
+
+| Requirement | Consequence |
+|---|---|
+| Runs in browser, macOS, Windows, Linux | One web build is the product. Desktop wraps it. |
+| Ordinary hardware | WebGL2 baseline, modest draw calls, instancing, no heavy post-processing by default. |
+| Deterministic, headless, testable sim | Sim is a pure library with no rendering, IO or clock dependencies. |
+| Clear sim / presentation / command separation | A single narrow contract between them. |
+| Local persistence, versioned saves | Sim owns serialization. The platform layer only stores bytes. |
+| No server, offline, no LLM in sim | Everything ships in the bundle. |
+| Small team plus multiple AI agents | Few languages, strong boundaries, fast feedback, minimal custom framework. |
+| Long-lived game (city scale later) | Sim must have performance headroom well beyond the prototype. |
+
+## 2. Recommended architecture (Decided for M1–M3)
+
+```text
+Web Worker: sim (Rust → WASM)
+Main thread: input → bridge → render / ui / platform
+bridge ↔ sim via postMessage and transferable buffers
+sim-cli (native, headless) uses the same sim library
+```
+
+- **`crates/sim`**: pure Rust library. Game rules, state, RNG, save/load. No `wasm-bindgen`, no IO, no threads, no floats in state.
+- **`crates/sim-wasm`**: a thin `wasm-bindgen` wrapper exposing the contract in §4.
+- **`crates/sim-cli`**: native headless runner: run a scenario with a command log for N days, print metrics and state hashes, replay saves. Used by tests, CI and agents to *demonstrate* sim behaviour without a renderer.
+- **`web/`**: Vite + TypeScript. `render/` (Three.js), `ui/` (Vue 3, small DOM overlays only), `input/`, `bridge/`, `platform/`.
+- **`desktop/`**: Tauri v2 shell loading the same `web/` build. The only native code is file-system persistence and window chrome. **The sim runs as WASM in desktop too**, so there's one code path everywhere.
+
+## 3. Alternatives evaluated
+
+| Option | Strengths | Weaknesses | Verdict |
+|---|---|---|---|
+| **Rust sim → WASM, TS/Three.js/Vue, Tauri** (proposed) | Deterministic integer sim, native headless testing, performance headroom for city scale, strong type boundary, tiny desktop bundle | Two languages, WASM boundary design, longer build loop, Tauri uses different webviews per OS | **Chosen**, with mitigations below |
+| **All TypeScript** (sim in a Worker) | One language, fastest iteration, simplest tooling | Hard to guarantee bit-exact determinism (float math, `Math.*` across engines), GC pauses at scale, weaker invariant enforcement, no native headless perf | Strong runner-up. Fine for the prototype but risky for city scale and long-term determinism |
+| **Bevy (all Rust, incl. render)** | One language, ECS, native + WASM | Immature web story (large WASM, WebGL2 limits), weak UI, engine churn; art pipeline less flexible than Three.js | Rejected for now |
+| **Godot 4** | Editor, mature 2.5D/3D, desktop exports | Web export heavy and C# unsupported on web; sim determinism and headless testing are awkward in GDScript; harder for AI agents to work text-only | Rejected |
+| **Unity** | Mature tooling | Licensing risk, heavy web builds, closed source, poor fit for text-based agent workflows | Rejected |
+| **Electron instead of Tauri** | Identical Chromium everywhere, which removes WebKitGTK/Safari rendering variance | ~100 MB+ bundle, higher memory | **Fallback** if Tauri webview validation fails (see §7) |
+| **WebGPU renderer** | Future-proof, compute | Not universal (Linux webviews, older Safari) | Later, behind Three.js's renderer abstraction. WebGL2 is the baseline |
+| **Vue vs. none/other** | Vue is productive for inspector cards, chronicle and settings | The UI surface is intentionally small | Keep Vue, scoped to DOM overlays. Rendering and input never depend on it |
+
+**Why Rust despite the cost:** determinism and a headless, fast, strongly-typed sim are central to the game (explanations, replays, testing, agents verifying outcomes). Rust's integer/fixed-point discipline, ordered collections and native test speed protect them. The cost is concentrated in one narrow boundary.
+
+## 4. The contract (sim ⇄ presentation)
+
+**Decided shape. Exact types live in `crates/sim-wasm` and `web/src/bridge`, and must change together in one work package.**
+
+```text
+create(scenario_id, seed) / load(bytes)
+apply(command) -> Accepted { id } | Rejected { reason }   // applied at next tick start
+step(ticks)                                              // driven by the worker's clock
+view_frame() -> ViewFrame          // changed tiles/buildings + active trips (typed arrays)
+events_since(cursor) -> [Event]    // arrivals, departures, openings, milestones, chronicle
+inspect(entity_ref) -> Inspection  // facts + Decision factors + history
+save() -> bytes
+state_hash() -> u64
+```
+
+- **Commands** are plain serializable data in two enums: `StewardCommand` (`BuildRoad { path }`, `Designate { tiles, kind }`, `PlaceCivic {...}`, `Clear {...}`, `NameSettlement {...}`, `SetSpeed`) and `SandboxCommand` (`Terraform`, `GrantFunds`, `SummonNewcomers`, interventions...). They are the *only* way the player changes the world. A command log plus seed reproduces a session exactly. The type split enforces the agency rules in the [simulation model](/world/model/) §5: no steward command can address inhabitant-owned state.
+- **ViewFrame** carries data, not instructions. The renderer decides how things look. Trips are sent once (path, depart/arrive tick) and interpolated locally, so we don't stream positions.
+- **Inspection** returns structured facts and factor lists. Text is composed in the UI from templates, which keeps it localizable and keeps prose out of the sim.
+- **Serialization across the boundary:** start with `serde-wasm-bindgen` for commands, events and inspections, and transferable typed arrays for bulk view data. Optimise only when profiled.
+
+## 5. Determinism and testing
+
+- Integer/fixed-point state; seeded PCG-family RNG stored in World; `Vec`/`BTreeMap` storage ordered by ID; fixed system order (see the [simulation model](/world/model/) §4).
+- **Golden replays:** `tests/replays/*.ron|json` (scenario, seed, commands, expected hashes at checkpoints). Run natively *and* under WASM (`wasm-pack test --node`) to prove cross-target equality.
+- **Property tests** for invariants I1–I15 over random command sequences (including "no steward command touches inhabitant-owned state").
+- **Scenario assertions** (via `sim-cli`): e.g. "with no Work land, ≥50% of employed adults commute off-map by day 5"; "a home adjacent to a workshop has lower desirability than an identical one 4 tiles away".
+- Presentation testing: Playwright screenshot checks of a fixed seed at fixed times (visual regression for the "exceptional moments"), plus an FPS probe.
+
+## 6. Persistence
+
+- **Save = versioned snapshot**: header `{ magic, format_version, sim_version, scenario, seed, tick, sandbox_used }` + body (`postcard`/serde binary) + optional command log since last snapshot (for debugging and replays).
+- **Migrations:** `format_version` N → N+1 functions in `crates/sim/src/save/migrate.rs`. Every released format keeps a fixture save under test.
+- **Storage:** browser → IndexedDB with export/import as a file; desktop → app data directory via Tauri. Same bytes on both.
+- Autosave each season and on visibility loss. Never block the frame.
+
+## 7. Validation required (before we commit past M1)
+
+| Risk | Experiment | Pass criterion |
+|---|---|---|
+| Tauri webviews (WebKitGTK on Linux, WKWebView on macOS) render WebGL2 inconsistently or slowly | M1 diorama scene running in Chrome, Firefox, Safari, and Tauri on all three OSs | ≥ 50 fps at 1080p on an integrated-GPU baseline (Intel UHD 620-class / Apple M1) in every target, no visual defects. **Otherwise switch desktop to Electron.** |
+| Cross-target determinism | Golden replay native vs. WASM | Identical hashes at all checkpoints |
+| Worker boundary cost | Prototype ViewFrame with 500 trips + 2k buildings | &lt; 2 ms/frame main-thread cost |
+| Sim headroom | `sim-cli` synthetic 50k households, 1 game year | &lt; 5 ms average per tick (native), dailies amortised |
+
+**No experiments were run in this foundational pass** (no Rust toolchain was available in the authoring environment, and none of the risks above can be tested meaningfully without the M1 scene). They are the first work of M1.
+
+## 8. Repository layout (target)
+
+```
+crates/sim/          pure simulation library
+crates/sim-wasm/     wasm-bindgen wrapper (the contract)
+crates/sim-cli/      headless runner, replays, metrics
+web/                 Vite + TS app: render/, ui/, input/, bridge/, platform/, assets/
+desktop/             Tauri shell (src-tauri/)
+tests/replays/       golden replays shared by native + wasm tests
+experiments/         isolated spikes, each with a README stating what it proves
+simwhere-docs/        Astro documentation site (authoritative design docs)
+```
+
+## 9. Open questions
+
+- *Open:* Fixed-point library vs. hand-rolled `i32`/`i64` scaled integers. (Leaning: hand-rolled newtypes, small surface.)
+- *Open:* Whether to share TypeScript types generated from Rust (`ts-rs`/`specta`) or hand-maintain them. (Leaning: generate.)
+- *Hypothesis:* The sim never needs multithreading for M1–M5. Revisit at city scale.
+- *Open:* Audio stack (Web Audio directly vs. a small library). Needed by M2.
+
+<RelatedDecisions ids={["D-009", "D-013"]} />

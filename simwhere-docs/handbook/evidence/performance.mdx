@@ -1,0 +1,65 @@
+---
+title: M1 diorama performance
+description: "Measured FPS for the M1 visual track on Apple M1 Max / Chrome."
+---
+
+## 1. Measured Environment
+
+| Property | Value |
+|---|---|
+| **Hardware** | Apple M1 Max (macOS) |
+| **Browser** | Google Chrome (Headless Metal WebGL2 via Playwright) |
+| **Viewport** | 1920 × 1080 (DPR capped at ≤ 2) |
+| **Visual Study** | Treatment A — Museum Architectural Miniature |
+| **Scene Conditions** | 48×48 valley on walnut plinth, 2048×2048 PCFSoft shadow map, 11 buildings (cottages at stages 1–3, workshops, Old Mill), 2–3 active trips (walkers & carts), animated water ripples, chimney smoke, swaying instanced woodland |
+| **Measurement Method** | 180 consecutive `requestAnimationFrame` deltas after 500 ms settle (`web/scripts/capture_deliverables.mjs`), raw output in [chrome-m1max-raw.json](/media/benchmarks/chrome-m1max-raw.json) |
+
+## 2. Results (1920 × 1080)
+
+| View | Avg FPS | Avg Frame (ms) | P95 (ms) | P99 (ms) | Render CPU (ms) | Draw Calls | Triangles | Geometries | Textures |
+|---|---|---|---|---|---|---|---|---|---|
+| **Far Overview** (full plinth) | **60.3** | 16.60 | 16.80 | 16.80 | 1.30 | 531 | 369,030 | 136 | 11 |
+| **Near Village** (close-up) | **60.2** | 16.61 | 16.80 | 16.80 | 1.20 | 532 | 369,146 | 136 | 11 |
+
+- **Pass criterion ([Architecture](/architecture/) §7: ≥ 50 fps at 1080p):** **Passed** on Apple M1 Max / Chrome WebGL2 (locked at 60 Hz vsync with ~1.2–1.3 ms CPU render cost and flat 16.8 ms P99).
+- **Bottleneck spotted for future scaling:** Road segments and lot outlines currently create individual meshes (`~450` of the `531` draw calls). Converting roads and lot stakes to `InstancedMesh` or merged buffer geometry will reduce draw calls below ~70, giving large headroom for integrated Intel UHD 620 GPUs and M5 town scale.
+
+## 3. Untested Environments (Explicitly Marked)
+
+The following target environments were **not available** for automated benchmarking in this environment and remain **untested**:
+
+| Environment | Status |
+|---|---|
+| macOS · Safari (WebKit WebGL2) | Untested |
+| macOS · Firefox | Untested |
+| macOS · Tauri v2 (WKWebView) | Untested |
+| Windows · Chrome / Firefox / Tauri (WebView2) on Intel UHD 620 | Untested |
+| Linux · Chrome / Firefox / Tauri (WebKitGTK) | Untested |
+
+**Tauri vs. Electron recommendation:** Cannot be finalized until Tauri v2 webviews (especially Linux WebKitGTK and macOS WKWebView) are measured using the procedure below. Keep Tauri as the proposed wrapper and Electron as the documented fallback ([Architecture](/architecture/) §3 & §7).
+
+## 4. Reproducible Benchmark Procedure
+
+1. Build and serve the production bundle locally:
+   ```bash
+   cd web
+   npm install
+   npm run build
+   npx vite preview --host 127.0.0.1 --port 5179 --strictPort
+   ```
+2. **Automated Chrome run (1920×1080):**
+   ```bash
+   DIORAMA_URL=http://127.0.0.1:5179 node web/scripts/capture_deliverables.mjs
+   ```
+   Inspect [`/media/benchmarks/chrome-m1max-raw.json`](/media/benchmarks/chrome-m1max-raw.json).
+3. **Manual run in Safari, Firefox, or Tauri WebView:**
+   - Open `http://127.0.0.1:5179/?study=miniature` at a 1920×1080 window.
+   - Open DevTools Console and run:
+     ```js
+     window.__DIORAMA__.applyCommand({ type: 'BuildRoad', path: [{ x: 18, z: 24 }, { x: 18, z: 19 }] });
+     window.__DIORAMA__.applyCommand({ type: 'BuildRoad', path: [{ x: 18, z: 19 }, { x: 26, z: 19 }] });
+     window.__DIORAMA__.applyCommand({ type: 'Designate', kind: 'homes', tiles: [{ x: 17, z: 22 }, { x: 17, z: 20 }, { x: 19, z: 21 }] });
+     window.__DIORAMA__.stepSeconds(120);
+     setTimeout(() => console.table([window.__DIORAMA__.getStats()]), 2000);
+     ```
+   - Record `fps`, `frameTimeMs`, `drawCalls`, and `triangles`, plus any shadow/shader visual defects.

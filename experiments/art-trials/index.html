@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232c2822'/><path d='M3 10L8 5l5 5v3H3z' fill='%23c46b47'/></svg>" />
+    <title>The Art Direction Trials — Simwhere</title>
+    <style>
+      :root {
+        --bg: #161512;
+        --surface: #1f1d18;
+        --surface-2: #28251e;
+        --border: #3a352b;
+        --text: #f0ebe0;
+        --muted: #b0a897;
+        --accent: #d4894a;
+        --accent-soft: rgba(212, 137, 74, 0.14);
+        --ok: #78b37a;
+        --warn: #d8a64d;
+        --bad: #c96a5d;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: #f3d7b3; }
+      pre {
+        background: #12110e;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        overflow-x: auto;
+        margin: 8px 0 0;
+        color: #dfd6c3;
+      }
+      .wrap { max-width: 1520px; margin: 0 auto; padding: 28px 24px 64px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 22px;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 36px;
+        font-weight: 600;
+        margin: 6px 0 10px;
+        letter-spacing: -0.01em;
+      }
+      .subtitle { color: var(--muted); max-width: 820px; margin: 0; font-size: 15px; }
+      nav.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      nav.pills a {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+      nav.pills a:hover { border-color: var(--accent); text-decoration: none; }
+      section { margin-bottom: 44px; }
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 23px;
+        font-weight: 600;
+        margin: 0 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      h3 { font-size: 15px; margin: 18px 0 8px; color: #f6e7d2; }
+      p.lead { color: var(--muted); margin: 0 0 14px; max-width: 920px; }
+      .specimen-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .card.highlight { border-color: var(--accent); background: linear-gradient(180deg, rgba(212,137,74,0.10), var(--surface)); }
+      .card-title { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .badge.rank1 { background: var(--accent-soft); color: var(--accent); }
+      .badge.ok { background: rgba(120,179,122,0.16); color: var(--ok); }
+      .badge.warn { background: rgba(216,166,77,0.16); color: var(--warn); }
+      .badge.bad { background: rgba(201,106,93,0.18); color: var(--bad); }
+      .card p { margin: 6px 0 10px; color: var(--muted); font-size: 12.5px; }
+      .card-links { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .grid-6 {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 1100px) {
+        .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      figure {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        cursor: zoom-in;
+        background: #0e0d0b;
+      }
+      figcaption {
+        padding: 6px 8px;
+        font-size: 11.5px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        border-top: 1px solid var(--border);
+      }
+      figcaption strong { color: var(--text); font-weight: 600; }
+      .na-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        aspect-ratio: 16 / 10;
+        padding: 12px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #191713,
+          #191713 10px,
+          #211f1a 10px,
+          #211f1a 20px
+        );
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .na-card strong { color: var(--text); margin-bottom: 4px; font-size: 13px; }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); color: #efe4cf; font-weight: 600; white-space: nowrap; }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .note {
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12.5px;
+        border-radius: 0 6px 6px 0;
+      }
+      .rec-box {
+        border: 1px dashed var(--accent);
+        background: rgba(212, 137, 74, 0.06);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .rec-box strong { color: var(--accent); }
+      .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+      .wide-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: zoom-in;
+        background: #100f0c;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 7, 6, 0.92);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 999;
+        cursor: zoom-out;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 6px; border: 1px solid var(--border); }
+      .lightbox-cap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: rgba(20,18,15,0.9); color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 12.5px; border: 1px solid var(--border); }
+      .row-label { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 0 8px; }
+      .row-label h3 { margin: 0; }
+      .row-label span { color: var(--muted); font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Simwhere · Visual Direction Spike</div>
+        <h1>The Art Direction Trials</h1>
+        <p class="subtitle">
+          Controlled side-by-side comparison of three independent visual philosophies against the original M1 Diorama baseline, all rendering the identical <strong>Mill Road &amp; Orchard Lane</strong> neighborhood fixture (15 buildings, 8 inhabitants, 1 handcart, river bridge, watermill, Village Green, and 4 lifecycle states on R05 Moreau Cottage).
+        </p>
+        <nav class="pills">
+          <a href="#run">Run Locally</a>
+          <a href="#specimens">Interactive Specimens</a>
+          <a href="#side-by-side">Side-by-Side Views</a>
+          <a href="#squint">25% Squint Test</a>
+          <a href="#lifecycle">R05 Lifecycle</a>
+          <a href="#performance">Measured Performance</a>
+          <a href="#tradeoffs">Assets &amp; Tradeoffs</a>
+          <a href="#review">Independent Review</a>
+          <a href="#recommendation">Recommendation</a>
+          <a href="#hybrid">Hybrid Opportunities</a>
+          <a href="#siteplan">Site Plan</a>
+        </nav>
+      </header>
+
+      <section id="run">
+        <h2>1. How to Run</h2>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-title">Comparison Page + Interactive Specimens (Dev: 5180)</div>
+            <pre>cd experiments/art-trials
+TRIAL_ID=main ../../web/node_modules/.bin/vite --port 5180 --strictPort
+# Open http://127.0.0.1:5180/</pre>
+          </div>
+          <div class="card">
+            <div class="card-title">Built Preview (5190) &amp; Baseline Diorama (5179)</div>
+            <pre>cd experiments/art-trials
+../../web/node_modules/.bin/vite build --config review/vite.review.config.ts
+../../web/node_modules/.bin/vite preview --outDir dist --host 127.0.0.1 --port 5190 --strictPort
+# Baseline (from web/):
+../web/node_modules/.bin/vite preview --outDir ../experiments/art-trials/.baseline-dist --host 127.0.0.1 --port 5179 --strictPort</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="specimens">
+        <h2>2. Interactive Specimens</h2>
+        <p class="lead">Click any card link to open the live interactive specimen (pan, zoom, click-select buildings, day/night slider or <code>N</code> key). All studio paths are relative to the active server on 5180/5190; baseline runs on 5179.</p>
+        <div class="specimen-cards">
+          <div class="card">
+            <div class="card-title">Baseline — M1 Diorama <span class="badge">Rank 4 · 6.14</span></div>
+            <p>Original 48×48 tile valley prototype preserved unchanged for comparison. No vacant state or parcel gardens.</p>
+            <div class="card-links">
+              <a href="http://127.0.0.1:5179/?study=miniature" target="_blank" rel="noreferrer">Open baseline (5179) ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Studio A — Lost Future of SimCity <span class="badge">Rank 3 · 7.14</span></div>
+            <p>Modern illustrated isometric 3D hybrid: quoins, louvered shutters, striped lawns, asphalt lamp sheen, instanced metropolis LOD.</p>
+            <div class="card-links">
+              <a href="/studio-a/?view=near" target="_blank" rel="noreferrer">Near ↗</a>
+              <a href="/studio-a/?view=far" target="_blank" rel="noreferrer">Far ↗</a>
+              <a href="/studio-a/?view=lifecycle&state=expanded" target="_blank" rel="noreferrer">R05 ↗</a>
+              <a href="studio-a/README.md" target="_blank" rel="noreferrer">README</a>
+            </div>
+          </div>
+          <div class="card highlight">
+            <div class="card-title">Studio B — Living Architectural Model <span class="badge rank1">Rank 1 · 7.74</span></div>
+            <p>Handcrafted walnut strata plinth, terracotta vs. slate hierarchy, brick chimneys, copper downpipes, lean 12.14 MB PBR.</p>
+            <div class="card-links">
+              <a href="/studio-b/?view=near" target="_blank" rel="noreferrer">Near ↗</a>
+              <a href="/studio-b/?view=far" target="_blank" rel="noreferrer">Far ↗</a>
+              <a href="/studio-b/?view=lifecycle&state=expanded" target="_blank" rel="noreferrer">R05 ↗</a>
+              <a href="studio-b/README.md" target="_blank" rel="noreferrer">README</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Studio C — Pixel Art Without Nostalgia <span class="badge">Rank 2 · 7.66</span></div>
+            <p>Genuine 2:1 dimetric software pixel renderer, 5-step hue-shifted ramps, Bayer lighting, 1 draw call, clearest R05 framing.</p>
+            <div class="card-links">
+              <a href="/studio-c/?view=near" target="_blank" rel="noreferrer">Near ↗</a>
+              <a href="/studio-c/?view=far" target="_blank" rel="noreferrer">Far ↗</a>
+              <a href="/studio-c/?view=lifecycle&state=expanded" target="_blank" rel="noreferrer">R05 ↗</a>
+              <a href="studio-c/README.md" target="_blank" rel="noreferrer">README</a>
+            </div>
+          </div>
+        </div>
+        <div class="note">Also available: <a href="/reference/?view=far" target="_blank" rel="noreferrer">Canvas2D Reference Fixture Viewer ↗</a> (pure top-down sanity check of <code>fixture/neighborhood.json</code>).</div>
+      </section>
+
+      <section id="side-by-side">
+        <h2>3. Side-by-Side Comparison (Fresh Review Captures, 1440×900)</h2>
+        <p class="lead">All images captured independently from the production build during review (<code>review/shots/</code>). Click any frame to inspect full size.</p>
+
+        <div class="row-label"><h3>Far — Day (<code>time = 0.5</code>)</h3><span>Overview legibility, terrain framing, road network, river flow</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/far-day.png" alt="Baseline far day" /><figcaption><strong>Baseline</strong><span>far-day</span></figcaption></figure>
+          <figure><img src="review/shots/a/far-day.png" alt="Studio A far day" /><figcaption><strong>Studio A</strong><span>far-day</span></figcaption></figure>
+          <figure><img src="review/shots/b/far-day.png" alt="Studio B far day" /><figcaption><strong>Studio B</strong><span>far-day</span></figcaption></figure>
+          <figure><img src="review/shots/c/far-day.png" alt="Studio C far day" /><figcaption><strong>Studio C</strong><span>far-day</span></figcaption></figure>
+        </div>
+
+        <div class="row-label"><h3>Far — Golden Hour (<code>time = 0.72</code>)</h3><span>Long shadow drama, warm material harmony, water response</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/far-golden.png" alt="Baseline far golden" /><figcaption><strong>Baseline</strong><span>far-golden</span></figcaption></figure>
+          <figure><img src="review/shots/a/far-golden.png" alt="Studio A far golden" /><figcaption><strong>Studio A</strong><span>far-golden</span></figcaption></figure>
+          <figure><img src="review/shots/b/far-golden.png" alt="Studio B far golden" /><figcaption><strong>Studio B</strong><span>far-golden</span></figcaption></figure>
+          <figure><img src="review/shots/c/far-golden.png" alt="Studio C far golden" /><figcaption><strong>Studio C</strong><span>far-golden</span></figcaption></figure>
+        </div>
+
+        <div class="row-label"><h3>Far — Night (<code>time = 0.92</code>)</h3><span>Activity readability, street lamps, vacant darkness, ambient tint</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/far-night.png" alt="Baseline far night" /><figcaption><strong>Baseline</strong><span>far-night</span></figcaption></figure>
+          <figure><img src="review/shots/a/far-night.png" alt="Studio A far night" /><figcaption><strong>Studio A</strong><span>far-night</span></figcaption></figure>
+          <figure><img src="review/shots/b/far-night.png" alt="Studio B far night" /><figcaption><strong>Studio B</strong><span>far-night</span></figcaption></figure>
+          <figure><img src="review/shots/c/far-night.png" alt="Studio C far night" /><figcaption><strong>Studio C</strong><span>far-night</span></figcaption></figure>
+        </div>
+
+        <div class="row-label"><h3>Near — Day (<code>time = 0.5</code>)</h3><span>Scale harmony, continuous intersection X1, facades, trees, inhabitants</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/near-day.png" alt="Baseline near day" /><figcaption><strong>Baseline</strong><span>near-day</span></figcaption></figure>
+          <figure><img src="review/shots/a/near-day.png" alt="Studio A near day" /><figcaption><strong>Studio A</strong><span>near-day</span></figcaption></figure>
+          <figure><img src="review/shots/b/near-day.png" alt="Studio B near day" /><figcaption><strong>Studio B</strong><span>near-day</span></figcaption></figure>
+          <figure><img src="review/shots/c/near-day.png" alt="Studio C near day" /><figcaption><strong>Studio C</strong><span>near-day</span></figcaption></figure>
+        </div>
+
+        <div class="row-label"><h3>Near — Night (<code>time = 0.92</code>)</h3><span>Warm windows, road surface light pools, cool darks</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/near-night.png" alt="Baseline near night" /><figcaption><strong>Baseline</strong><span>near-night</span></figcaption></figure>
+          <figure><img src="review/shots/a/near-night.png" alt="Studio A near night" /><figcaption><strong>Studio A</strong><span>near-night</span></figcaption></figure>
+          <figure><img src="review/shots/b/near-night.png" alt="Studio B near night" /><figcaption><strong>Studio B</strong><span>near-night</span></figcaption></figure>
+          <figure><img src="review/shots/c/near-night.png" alt="Studio C near night" /><figcaption><strong>Studio C</strong><span>near-night</span></figcaption></figure>
+        </div>
+
+        <div class="row-label"><h3>Near — Selected UI (<code>select = R05</code>, HUD on)</h3><span>Minimal selection highlight &amp; inspector card (note depthTest issue on B/C)</span></div>
+        <div class="grid-4">
+          <figure><img src="review/shots/baseline/near-select.png" alt="Baseline near select" /><figcaption><strong>Baseline</strong><span>near-select</span></figcaption></figure>
+          <figure><img src="review/shots/a/near-select.png" alt="Studio A near select" /><figcaption><strong>Studio A</strong><span>near-select</span></figcaption></figure>
+          <figure><img src="review/shots/b/near-select.png" alt="Studio B near select" /><figcaption><strong>Studio B</strong><span>near-select</span></figcaption></figure>
+          <figure><img src="review/shots/c/near-select.png" alt="Studio C near select" /><figcaption><strong>Studio C</strong><span>near-select</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="squint">
+        <h2>4. 25% Blurred Squint Test (<code>ART_DIRECTION.md</code> §10)</h2>
+        <p class="lead">Downsampled to 25% with 2.2 px Gaussian blur. Studio B reads strongest at <code>far-day</code>; Studio A loses river/road/roof separation into olive/grey; Studio C reads cleanly aside from glowing noon windows and SW vignette.</p>
+        <img class="wide-img" src="review/squint/squint-grid.png" alt="25% blurred squint test grid" />
+      </section>
+
+      <section id="lifecycle">
+        <h2>5. Building Lifecycle Comparison — R05 Moreau Cottage</h2>
+        <p class="lead">Same property across four states (<code>new</code>, <code>established</code>, <code>expanded</code>, <code>vacant</code>) plus night checks. Persistent identity: seed 105, blue door <code>#2d608e</code>, south-wall sundial, cottage massing. Vacant must stay dark at night.</p>
+
+        <h3>Baseline (M1 Diorama — ~site / stage 1 / stage 3; Vacant not representable)</h3>
+        <div class="grid-6">
+          <figure><img src="review/shots/baseline/lifecycle-new-day.png" alt="Baseline site" /><figcaption><strong>Site (~5s)</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/baseline/lifecycle-established-day.png" alt="Baseline stage 1" /><figcaption><strong>Stage 1 (~40s)</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/baseline/lifecycle-expanded-day.png" alt="Baseline stage 3" /><figcaption><strong>Stage 3 (~135s)</strong><span>day</span></figcaption></figure>
+          <figure><div class="na-card"><strong>N/A</strong>Not representable in baseline Diorama</div><figcaption><strong>Vacant</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/baseline/lifecycle-established-night.png" alt="Baseline night" /><figcaption><strong>Stage 1</strong><span>night</span></figcaption></figure>
+          <figure><div class="na-card"><strong>N/A</strong>Not representable in baseline Diorama</div><figcaption><strong>Vacant</strong><span>night</span></figcaption></figure>
+        </div>
+
+        <h3>Studio A — The Lost Future of SimCity</h3>
+        <div class="grid-6">
+          <figure><img src="review/shots/a/lifecycle-new-day.png" alt="Studio A new day" /><figcaption><strong>New</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/a/lifecycle-established-day.png" alt="Studio A established day" /><figcaption><strong>Established</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/a/lifecycle-expanded-day.png" alt="Studio A expanded day" /><figcaption><strong>Expanded</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/a/lifecycle-vacant-day.png" alt="Studio A vacant day" /><figcaption><strong>Vacant</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/a/lifecycle-established-night.png" alt="Studio A established night" /><figcaption><strong>Established</strong><span>night</span></figcaption></figure>
+          <figure><img src="review/shots/a/lifecycle-vacant-night.png" alt="Studio A vacant night" /><figcaption><strong>Vacant</strong><span>night (dark ✓)</span></figcaption></figure>
+        </div>
+
+        <h3>Studio B — The Living Architectural Model</h3>
+        <div class="grid-6">
+          <figure><img src="review/shots/b/lifecycle-new-day.png" alt="Studio B new day" /><figcaption><strong>New</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/b/lifecycle-established-day.png" alt="Studio B established day" /><figcaption><strong>Established</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/b/lifecycle-expanded-day.png" alt="Studio B expanded day" /><figcaption><strong>Expanded</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/b/lifecycle-vacant-day.png" alt="Studio B vacant day" /><figcaption><strong>Vacant</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/b/lifecycle-established-night.png" alt="Studio B established night" /><figcaption><strong>Established</strong><span>night</span></figcaption></figure>
+          <figure><img src="review/shots/b/lifecycle-vacant-night.png" alt="Studio B vacant night" /><figcaption><strong>Vacant</strong><span>night (dark ✓)</span></figcaption></figure>
+        </div>
+
+        <h3>Studio C — Pixel Art Without Nostalgia</h3>
+        <div class="grid-6">
+          <figure><img src="review/shots/c/lifecycle-new-day.png" alt="Studio C new day" /><figcaption><strong>New</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/c/lifecycle-established-day.png" alt="Studio C established day" /><figcaption><strong>Established</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/c/lifecycle-expanded-day.png" alt="Studio C expanded day" /><figcaption><strong>Expanded</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/c/lifecycle-vacant-day.png" alt="Studio C vacant day" /><figcaption><strong>Vacant</strong><span>day</span></figcaption></figure>
+          <figure><img src="review/shots/c/lifecycle-established-night.png" alt="Studio C established night" /><figcaption><strong>Established</strong><span>night</span></figcaption></figure>
+          <figure><img src="review/shots/c/lifecycle-vacant-night.png" alt="Studio C vacant night" /><figcaption><strong>Vacant</strong><span>night (dark ✓)</span></figcaption></figure>
+        </div>
+        <div class="note"><strong>Shared fixture caveat:</strong> Under the SE→NW default camera, <code>R05</code>'s primary north front door, porch, and dormer face Mill Road away from the camera, while oak <code>T_G01_1</code> slightly crowds the east extension. All three studios kept the north front door intact and added a matching blue rear garden door beneath the south-wall sundial. Note Studio C's <strong>noon-lit window bug</strong> visible in <code>new</code>, <code>established</code>, and <code>expanded</code> daylight shots.</div>
+      </section>
+
+      <section id="performance">
+        <h2>6. Measured Performance (Apple M1 Max, Headless Chrome/Metal, 1920×1080, vsync off)</h2>
+        <p class="lead">Consolidated directly from <code>review/metrics-summary.json</code>. These are <strong>measured</strong> results on M1 Max — integrated Intel UHD 620 projections and post-merge headroom remain <em>estimated</em> in <a href="review/REVIEW.md" target="_blank" rel="noreferrer">review/REVIEW.md</a>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th>View</th>
+                <th class="num">Avg FPS</th>
+                <th class="num">Avg ms</th>
+                <th class="num">p50 ms</th>
+                <th class="num">p95 ms</th>
+                <th class="num">renderMs</th>
+                <th class="num">Draw Calls</th>
+                <th class="num">Triangles</th>
+                <th class="num">Tex Est.</th>
+                <th class="num">Heap (MB)</th>
+                <th class="num">Console Err</th>
+              </tr>
+            </thead>
+            <tbody id="perf-body"></tbody>
+          </table>
+        </div>
+        <div class="note"><strong>Caveat on <code>tile=4</code>:</strong> Not strictly apples-to-apples across studios. Studio A renders 1 full primary tile + 15 simplified <code>InstancedMesh</code> tiles; Studio B clones full buildings without terrain/trees/water/inhabitants (frustum-culled to 18.7k tris); Studio C re-blits cached sprites with water animation &amp; forest trees disabled (<code>0 water px</code>) and hits 98.4 MB heap. Baseline <code>tile=4</code> is N/A.</div>
+      </section>
+
+      <section id="tradeoffs">
+        <h2>7. Technical Tradeoffs &amp; Asset Production</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Baseline (M1 Diorama)</th>
+                <th>Studio A (SC4 Evolved 3D)</th>
+                <th>Studio B (Living Model 3D)</th>
+                <th>Studio C (2:1 Pixel Art)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rendering Architecture</strong></td>
+                <td>Three.js WebGL2, ortho 33°, procedural canvas PBR</td>
+                <td>Three.js WebGL2, ortho 30°, PBR + planned SC4 impostor tier</td>
+                <td>Three.js WebGL2, ortho 30°, parametric joinery + procedural PBR</td>
+                <td>Software 2:1 dimetric pixel buffer + WebGL2 2D Bayer lighting quad</td>
+              </tr>
+              <tr>
+                <td><strong>Source LOC (cap ≤ 3,500)</strong></td>
+                <td>Existing <code>web/src</code></td>
+                <td>2,445 lines (8 files)</td>
+                <td>2,611 lines (9 files)</td>
+                <td>2,405 lines (9 files)</td>
+              </tr>
+              <tr>
+                <td><strong>Dist JS Chunk (gzipped)</strong></td>
+                <td>—</td>
+                <td>74.94 kB (26.35 kB)</td>
+                <td>77.50 kB (28.05 kB)</td>
+                <td>74.45 kB (26.95 kB)</td>
+              </tr>
+              <tr>
+                <td><strong>Asset Bytes (excl. shots)</strong></td>
+                <td>—</td>
+                <td>1.28 MB (1,337,501 B)</td>
+                <td>1.87 MB (1,956,224 B)</td>
+                <td>0.16 MB (170,912 B)*</td>
+              </tr>
+              <tr>
+                <td><strong><code>image-generator</code> calls (≤20)</strong></td>
+                <td>0</td>
+                <td>1 / 20 (concept only)</td>
+                <td>2 / 20 (concept only)</td>
+                <td>2 / 20 (concept only*)</td>
+              </tr>
+              <tr>
+                <td><strong>TypeScript / Interactivity</strong></td>
+                <td>Existing</td>
+                <td><code>tsc</code> OK · 6/6 probe OK</td>
+                <td><code>tsc</code> OK · 6/6 probe OK</td>
+                <td><code>tsc</code> OK · 6/6 probe OK</td>
+              </tr>
+              <tr>
+                <td><strong>Est. New Variant / Family</strong></td>
+                <td>Low (simple boxes)</td>
+                <td>0.5–1.5 agent / 2–4 person hrs; 1–2 person-days/family (+ impostors)</td>
+                <td>1.5–3 agent / 2–4 person hrs; 2–3 person-days/family</td>
+                <td>+1–3 human px hrs/variant; 8–16 human px hrs/family</td>
+              </tr>
+              <tr>
+                <td><strong>4×90° Rotation &amp; Seasons</strong></td>
+                <td>Free (3D)</td>
+                <td>Free near; 4× re-bake for impostors</td>
+                <td><strong>Free</strong> (single 3D truth)</td>
+                <td><strong>4× sprite cost</strong>; rigid grid</td>
+              </tr>
+              <tr>
+                <td><strong>"Beautiful but impractical" Risk</strong></td>
+                <td>Low</td>
+                <td>Medium (dual 3D/impostor truth + 40 MB tex)</td>
+                <td><strong>Low–Medium</strong> (merge static meshes)</td>
+                <td><strong>High</strong> (pixel labor compounds across states/angles)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">*Studio C's two concept JPGs reside in external subagent artifact dirs due to sandbox copy restrictions (documented in <code>studio-c/ASSET_LOG.md</code>).</div>
+      </section>
+
+      <section id="review">
+        <h2>8. Independent Review Summary</h2>
+        <p class="lead">Conducted blind before reading any studio README. Full reasoning, §10 tests, estimates, and exact file/line defect citations live in <a href="review/REVIEW.md" target="_blank" rel="noreferrer"><strong>review/REVIEW.md</strong></a> and <a href="review/metrics-summary.json" target="_blank" rel="noreferrer">metrics-summary.json</a>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion (Weight)</th>
+                <th class="num">Baseline</th>
+                <th class="num">Studio A</th>
+                <th class="num">Studio B</th>
+                <th class="num">Studio C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Visual identity &amp; artistic quality (25%)</td><td class="num">5.5</td><td class="num">7.4</td><td class="num"><strong>8.2</strong></td><td class="num">7.6</td></tr>
+              <tr><td>Readability at gameplay distances (20%)</td><td class="num">7.2</td><td class="num">6.3</td><td class="num"><strong>8.5</strong></td><td class="num">7.8</td></tr>
+              <tr><td>Object identity &amp; state storytelling (20%)</td><td class="num">3.5</td><td class="num">8.2</td><td class="num"><strong>8.4</strong></td><td class="num">7.6</td></tr>
+              <tr><td>Scalability: village → metropolis (15%)</td><td class="num">6.0</td><td class="num">7.8</td><td class="num">7.2</td><td class="num"><strong>8.0</strong></td></tr>
+              <tr><td>Asset sustainability, AI-assisted team (10%)</td><td class="num"><strong>8.0</strong></td><td class="num">7.4</td><td class="num">7.8</td><td class="num">5.8</td></tr>
+              <tr><td>Rendering performance — measured (10%)</td><td class="num"><strong>9.2</strong></td><td class="num">4.8</td><td class="num">4.5</td><td class="num">9.0</td></tr>
+              <tr><th>Weighted Summary (secondary to reasoning)</th><th class="num">6.14</th><th class="num">7.14</th><th class="num">7.74 (#1)</th><th class="num">7.66 (#2)</th></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="recommendation">
+        <h2>9. Recommendation</h2>
+        <div class="rec-box">
+          <strong>Status: Pending director review.</strong> This placeholder will be populated once the creative director reviews the independent findings, metrics, and side-by-side specimens. No winning renderer has been merged into <code>web/</code>.
+        </div>
+      </section>
+
+      <section id="hybrid">
+        <h2>10. Hybrid Opportunities (Proposed Only — Not Implemented)</h2>
+        <div class="two-col">
+          <div class="card highlight">
+            <div class="card-title">Keep from Studio B (Primary Chassis)</div>
+            <p>Beveled oiled-walnut strata plinth &amp; resin river cross-section (pull <code>far</code> camera back ~12% for breathing room), warm terracotta vs. cool slate roof hierarchy, brick chimneys with twin pots, copper downpipes, inhabited storytelling props (beehives, spoked handcart), single 3D truth for orbit/seasons, and lean 12.14 MB PBR texture budget. Merge static per-building geometry to drop 3,628 draw calls below ~400.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Adopt from Studio A</div>
+            <p>Domestic-only striped lawns (never on public greens), stone corner quoins/shutters/flower boxes, <code>new</code> duckboard planks, yellowed overgrown <code>vacant</code> turf + sagging pickets, warm night asphalt lamp-pool sheen, emerald-teal river depth with wheel wake foam (without clipped endcaps), and optional far-zoom <code>InstancedMesh</code> / impostor LOD tiers for M5 metropolis scale.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Adopt from Studio C</div>
+            <p>Compact canopy sightline discipline so trees frame rather than swallow house facades, mossy cottage/shed roofs &amp; climbing ivy on <code>vacant</code> buildings, stone-sett crosswalks at village junctions, cool-indigo night shadow tinting so foliage retains depth, and static ground-chunk texture baking to minimize micro-mesh draw calls.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="siteplan">
+        <h2>11. Shared Fixture Site Plan</h2>
+        <p class="lead">Generated directly from <code>fixture/neighborhood.json</code> via <code>tools/siteplan.mjs</code>. Verified with <code>tools/validate-fixture.mjs</code> (PASS on all invariants). See <a href="fixture/README.md" target="_blank" rel="noreferrer">fixture/README.md</a>.</p>
+        <img class="wide-img" src="fixture/siteplan.png" alt="Shared fixture site plan" />
+      </section>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <img id="lb-img" alt="" />
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+
+    <script>
+      const METRICS = {
+        rows: [
+          ['Baseline', 'far', 294.0, 3.40, 2.9, 7.9, '2.8*', 507, '373,190', '11 tex', 14.36, '2 (404)'],
+          ['Baseline', 'near', 255.3, 3.92, 3.4, 8.8, '1.2*', 490, '372,570', '11 tex', 15.53, '—'],
+          ['Baseline', 'tile=4', 'N/A', '—', '—', '—', '—', '—', '—', '—', '—', '—'],
+          ['Studio A', 'far', 45.0, 22.22, 21.5, 37.0, '20.1', 2841, '113,054', '40.23 MB', 43.19, '0'],
+          ['Studio A', 'near', 71.0, 14.09, 13.4, 29.3, '11.8', 1161, '84,550', '40.23 MB', 52.91, '—'],
+          ['Studio A', 'tile=4†', 166.5, 6.00, 5.7, 10.7, '4.5', 762, '103,444', '40.23 MB', 70.59, '—'],
+          ['Studio B', 'far', 40.8, 24.53, 24.1, 35.1, '22.6', 3628, '182,952', '12.14 MB', 33.50, '0'],
+          ['Studio B', 'near', 77.4, 12.92, 12.6, 17.3, '12.9', 1387, '122,138', '12.14 MB', 43.54, '—'],
+          ['Studio B', 'tile=4†', 92.7, 10.79, 10.6, 14.9, '9.4', 1184, '18,696', '12.14 MB', 75.18, '—'],
+          ['Studio C', 'far', 230.0, 4.35, 4.1, 6.8, '3.6', 1, '2', '19.78 MB', 68.34, '0'],
+          ['Studio C', 'near', 560.2, 1.78, 1.2, 4.3, '1.4', 1, '2', '4.94 MB', 55.40, '—'],
+          ['Studio C', 'tile=4†', 341.5, 2.93, 2.9, 4.1, '2.7', 1, '2', '19.78 MB', 98.39, '—'],
+        ],
+      };
+      const tbody = document.getElementById('perf-body');
+      for (const r of METRICS.rows) {
+        const tr = document.createElement('tr');
+        const fpsVal = typeof r[2] === 'number' ? r[2] : null;
+        const fpsClass = fpsVal === null ? '' : fpsVal < 50 ? 'style="color:#e27c6e;font-weight:700"' : 'style="font-weight:700"';
+        tr.innerHTML = `
+          <td><strong>${r[0]}</strong></td>
+          <td><code>${r[1]}</code></td>
+          <td class="num" ${fpsClass}>${typeof r[2] === 'number' ? r[2].toFixed(1) : r[2]}</td>
+          <td class="num">${typeof r[3] === 'number' ? r[3].toFixed(2) : r[3]}</td>
+          <td class="num">${r[4]}</td>
+          <td class="num">${r[5]}</td>
+          <td class="num">${r[6]}</td>
+          <td class="num">${r[7]}</td>
+          <td class="num">${r[8]}</td>
+          <td class="num">${r[9]}</td>
+          <td class="num">${typeof r[10] === 'number' ? r[10].toFixed(2) : r[10]}</td>
+          <td class="num">${r[11]}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      document.querySelectorAll('figure img, .wide-img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.currentSrc || img.src;
+          lbCap.textContent = img.alt || '';
+          lb.classList.add('open');
+        });
+      });
+      lb.addEventListener('click', () => lb.classList.remove('open'));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lb.classList.remove('open');
+      });
+    </script>
+  </body>
+</html>

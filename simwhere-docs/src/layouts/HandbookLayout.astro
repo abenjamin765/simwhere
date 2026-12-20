@@ -1,0 +1,65 @@
+---
+import { nav } from '../nav';
+import '../styles/handbook.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.endsWith('/')
+	? Astro.url.pathname
+	: `${Astro.url.pathname}/`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title} · Simwhere</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="topbar">
+			<a class="brand" href="/">
+				<img src="/icon.svg" alt="" width="32" height="32" />
+				<span>
+					<strong>Simwhere</strong>
+					<small>Design handbook</small>
+				</span>
+			</a>
+		</header>
+		<div class="layout">
+			<nav class="sidebar" aria-label="Handbook">
+				{
+					nav.map((group) => (
+						<section>
+							<h2>{group.label}</h2>
+							<ul>
+								{group.items.map((item) => (
+									<li>
+										<a
+											href={item.href}
+											aria-current={path === item.href ? 'page' : undefined}
+										>
+											{item.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+			</nav>
+			<main id="main" class="main">
+				<article class="doc">
+					<slot />
+				</article>
+			</main>
+		</div>
+	</body>
+</html>

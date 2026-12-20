@@ -1,0 +1,15 @@
+---
+import type { DesignStatusValue } from './data/catalog';
+
+interface Props {
+	value: DesignStatusValue | string;
+}
+
+const { value } = Astro.props;
+const label = value.replace(/-/g, ' ');
+---
+
+<p class={`design-status design-status--${value}`}>
+	<span>Status</span>
+	<strong>{label}</strong>
+</p>

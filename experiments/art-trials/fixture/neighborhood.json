@@ -1,0 +1,1862 @@
+{
+  "meta": {
+    "name": "Mill Road & Orchard Lane",
+    "version": "1.0.0",
+    "units": "meters",
+    "axes": {
+      "+x": "east",
+      "+z": "south",
+      "+y": "up"
+    },
+    "period": "neutral (pre-automotive, handcart era; no motor vehicles)",
+    "lifecycleSubjectId": "R05"
+  },
+  "scale": {
+    "personHeight": 1.75,
+    "personRadius": 0.28,
+    "doorHeight": 2.1,
+    "doorWidth": 1,
+    "storeyHeight": 3,
+    "mainCarriagewayWidth": 6.5,
+    "laneCarriagewayWidth": 5,
+    "mainFootwayWidth": 1.8,
+    "laneFootwayWidth": 1.5,
+    "fenceHeight": 1.1,
+    "hedgeHeightMin": 1.2,
+    "hedgeHeightMax": 1.6,
+    "fruitTreeHeightMin": 4,
+    "fruitTreeHeightMax": 6,
+    "streetTreeHeightMin": 10,
+    "streetTreeHeightMax": 14,
+    "oakHeightMin": 14,
+    "oakHeightMax": 18,
+    "willowHeightMin": 9,
+    "willowHeightMax": 12,
+    "lampHeight": 3.6,
+    "benchLength": 1.8
+  },
+  "terrain": {
+    "bounds": {
+      "minX": -40,
+      "maxX": 200,
+      "minZ": -40,
+      "maxZ": 160
+    },
+    "valleyElevation": 2.5,
+    "hillBlendDistance": 14,
+    "flatZones": [
+      {
+        "id": "valley_floor",
+        "minX": -8,
+        "maxX": 110,
+        "minZ": -6,
+        "maxZ": 126
+      },
+      {
+        "id": "west_corridor",
+        "minX": -40,
+        "maxX": -8,
+        "minZ": 50,
+        "maxZ": 70
+      },
+      {
+        "id": "east_meadow",
+        "minX": 136,
+        "maxX": 200,
+        "minZ": 48,
+        "maxZ": 72
+      }
+    ],
+    "hills": [
+      {
+        "cx": -30,
+        "cz": -30,
+        "peak": 18,
+        "radius": 35
+      },
+      {
+        "cx": 60,
+        "cz": -42,
+        "peak": 12,
+        "radius": 30
+      },
+      {
+        "cx": 195,
+        "cz": 12,
+        "peak": 18,
+        "radius": 30
+      },
+      {
+        "cx": 190,
+        "cz": 112,
+        "peak": 14,
+        "radius": 30
+      },
+      {
+        "cx": -30,
+        "cz": 150,
+        "peak": 9,
+        "radius": 25
+      }
+    ],
+    "forestZones": [
+      {
+        "id": "nw_woods",
+        "cx": -22,
+        "cz": -18,
+        "rx": 34,
+        "rz": 26,
+        "density": 0.72,
+        "seed": 1101,
+        "species": "mixed_broadleaf"
+      },
+      {
+        "id": "n_ridge",
+        "cx": 60,
+        "cz": -30,
+        "rx": 36,
+        "rz": 18,
+        "density": 0.62,
+        "seed": 1102,
+        "species": "oak_beech"
+      },
+      {
+        "id": "ne_woods",
+        "cx": 176,
+        "cz": 14,
+        "rx": 32,
+        "rz": 34,
+        "density": 0.75,
+        "seed": 1103,
+        "species": "mixed_broadleaf"
+      },
+      {
+        "id": "se_woods",
+        "cx": 176,
+        "cz": 114,
+        "rx": 32,
+        "rz": 34,
+        "density": 0.68,
+        "seed": 1104,
+        "species": "mixed_broadleaf"
+      },
+      {
+        "id": "sw_copse",
+        "cx": -22,
+        "cz": 142,
+        "rx": 28,
+        "rz": 22,
+        "density": 0.65,
+        "seed": 1105,
+        "species": "oak_beech"
+      },
+      {
+        "id": "river_copse_n",
+        "cx": 139,
+        "cz": -8,
+        "rx": 12,
+        "rz": 24,
+        "density": 0.5,
+        "seed": 1106,
+        "species": "alder_willow"
+      },
+      {
+        "id": "river_copse_s",
+        "cx": 141,
+        "cz": 132,
+        "rx": 13,
+        "rz": 24,
+        "density": 0.5,
+        "seed": 1107,
+        "species": "alder_willow"
+      }
+    ],
+    "river": {
+      "name": "River Millbrook",
+      "waterY": 0,
+      "halfWidth": 7,
+      "bankOuterRadius": 13,
+      "maxDepth": 1.6,
+      "sampleStep": 2,
+      "controlPoints": [
+        [
+          124,
+          -40
+        ],
+        [
+          123,
+          0
+        ],
+        [
+          121,
+          30
+        ],
+        [
+          123,
+          60
+        ],
+        [
+          126,
+          90
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          121,
+          160
+        ]
+      ]
+    }
+  },
+  "roads": {
+    "main": {
+      "id": "main",
+      "name": "Mill Road",
+      "class": "main",
+      "axis": "x",
+      "centerCoord": 60,
+      "start": -40,
+      "end": 200,
+      "carriagewayWidth": 6.5,
+      "footwayWidth": 1.8,
+      "footwaySides": [
+        "north",
+        "south"
+      ],
+      "footwayStart": 0,
+      "footwayEnd": 100
+    },
+    "lane": {
+      "id": "lane",
+      "name": "Orchard Lane",
+      "class": "lane",
+      "axis": "z",
+      "centerCoord": 60,
+      "start": 4,
+      "end": 116,
+      "carriagewayWidth": 5,
+      "footwayWidth": 1.5,
+      "footwaySides": [
+        "east"
+      ],
+      "footwayStart": 4,
+      "footwayEnd": 116,
+      "northFeature": "turning_head_field_gate",
+      "southFeature": "farm_track"
+    },
+    "intersection": {
+      "id": "X1",
+      "name": "Mill Road & Orchard Lane",
+      "x": 60,
+      "z": 60,
+      "cornerRadius": 6,
+      "arcStepDeg": 15
+    },
+    "bridge": {
+      "id": "B1",
+      "name": "Millbrook Bridge",
+      "roadId": "main",
+      "minX": 108,
+      "maxX": 138,
+      "centerZ": 60,
+      "deckWidth": 7.5,
+      "deckElevation": 2.5,
+      "maxAllowedHump": 0.6,
+      "arches": 2,
+      "pier": [
+        123,
+        60
+      ],
+      "parapetHeight": 1.05,
+      "parapetWidth": 0.45,
+      "material": "stone"
+    },
+    "driveways": [
+      {
+        "id": "mill_drive",
+        "parcelId": "M01",
+        "surface": "gravel",
+        "rect": {
+          "minX": 102.25,
+          "maxX": 105.75,
+          "minZ": 38,
+          "maxZ": 56.75
+        }
+      },
+      {
+        "id": "workshop_yard",
+        "parcelId": "W01",
+        "surface": "packed_gravel",
+        "rect": {
+          "minX": 82,
+          "maxX": 86,
+          "minZ": 44,
+          "maxZ": 56.75
+        }
+      }
+    ]
+  },
+  "families": {
+    "cottage": {
+      "id": "cottage",
+      "label": "Country Cottage",
+      "storeys": 1.5,
+      "eavesHeight": 3.6,
+      "ridgeHeight": 7.5,
+      "widthAlongStreet": 9,
+      "depthFromStreet": 7,
+      "ridgeOrientation": "parallel",
+      "doorOffset": 0,
+      "setback": 6,
+      "roofStyle": "gable_with_end_chimney"
+    },
+    "townhouse": {
+      "id": "townhouse",
+      "label": "Gabled Townhouse",
+      "storeys": 2,
+      "eavesHeight": 6.2,
+      "ridgeHeight": 9.5,
+      "widthAlongStreet": 7,
+      "depthFromStreet": 10,
+      "ridgeOrientation": "perpendicular",
+      "doorOffset": -1.8,
+      "setback": 3,
+      "roofStyle": "steep_gable_to_street"
+    },
+    "longhouse": {
+      "id": "longhouse",
+      "label": "Rural Longhouse",
+      "storeys": 1.3,
+      "eavesHeight": 3.2,
+      "ridgeHeight": 6.8,
+      "widthAlongStreet": 14,
+      "depthFromStreet": 7,
+      "ridgeOrientation": "parallel",
+      "doorOffset": -1.5,
+      "setback": 8,
+      "roofStyle": "half_hipped"
+    },
+    "shopfront": {
+      "id": "shopfront",
+      "label": "Corner Shopfront",
+      "storeys": 2,
+      "eavesHeight": 6.4,
+      "ridgeHeight": 9.6,
+      "widthAlongStreet": 10,
+      "depthFromStreet": 11,
+      "ridgeOrientation": "parallel",
+      "doorOffset": -3.2,
+      "setback": 0,
+      "roofStyle": "gable_with_awning_and_sign"
+    },
+    "workshop": {
+      "id": "workshop",
+      "label": "Joinery Workshop",
+      "storeys": 1,
+      "eavesHeight": 5.5,
+      "ridgeHeight": 8.2,
+      "widthAlongStreet": 12,
+      "depthFromStreet": 9,
+      "ridgeOrientation": "parallel",
+      "doorOffset": -3.5,
+      "setback": 4,
+      "roofStyle": "timber_gable_with_lantern"
+    },
+    "mill": {
+      "id": "mill",
+      "label": "Stone Watermill",
+      "storeys": 3,
+      "eavesHeight": 9.2,
+      "ridgeHeight": 13.8,
+      "widthAlongStreet": 11,
+      "depthFromStreet": 12,
+      "ridgeOrientation": "perpendicular",
+      "doorOffset": -2.5,
+      "setback": 0,
+      "roofStyle": "steep_stone_gable_with_hoist",
+      "waterwheel": {
+        "diameter": 5.5,
+        "width": 1.4,
+        "center": [
+          115.2,
+          2,
+          32
+        ],
+        "axis": "x"
+      }
+    }
+  },
+  "lifecycleStates": {
+    "new": {
+      "id": "new",
+      "label": "Newly constructed",
+      "occupied": true,
+      "years": 0,
+      "condition": 1,
+      "gardenMaturity": 0.05,
+      "overgrowth": 0,
+      "additions": [],
+      "householdSize": 2,
+      "litAtNight": true,
+      "cues": [
+        "fresh materials",
+        "bare soil",
+        "sapling",
+        "temporary fence",
+        "leftover pallet and soil heap"
+      ]
+    },
+    "established": {
+      "id": "established",
+      "label": "Established and inhabited",
+      "occupied": true,
+      "years": 15,
+      "condition": 0.85,
+      "gardenMaturity": 0.75,
+      "overgrowth": 0.1,
+      "additions": [],
+      "householdSize": 3,
+      "litAtNight": true,
+      "cues": [
+        "settled patina",
+        "planted beds",
+        "established hedge",
+        "warm curtains and evening light"
+      ]
+    },
+    "expanded": {
+      "id": "expanded",
+      "label": "Expanded or improved",
+      "occupied": true,
+      "years": 28,
+      "condition": 0.9,
+      "gardenMaturity": 0.9,
+      "overgrowth": 0.05,
+      "additions": [
+        "side_extension",
+        "porch",
+        "dormer",
+        "garden_shed"
+      ],
+      "householdSize": 5,
+      "litAtNight": true,
+      "cues": [
+        "1-storey side extension (east/right, 3.5x6 m)",
+        "front porch (2.4x1.6 m)",
+        "front roof dormer",
+        "rear garden shed",
+        "mature garden"
+      ]
+    },
+    "vacant": {
+      "id": "vacant",
+      "label": "Vacant and deteriorating",
+      "occupied": false,
+      "years": 45,
+      "condition": 0.3,
+      "gardenMaturity": 0.4,
+      "overgrowth": 0.85,
+      "additions": [
+        "side_extension",
+        "porch",
+        "dormer",
+        "garden_shed"
+      ],
+      "householdSize": 0,
+      "litAtNight": false,
+      "cues": [
+        "same expanded massing",
+        "notice on the door",
+        "closed/boarded windows",
+        "weathered roof and walls",
+        "overgrown garden",
+        "never lit at night"
+      ]
+    }
+  },
+  "parcels": [
+    {
+      "id": "R01",
+      "minX": 4,
+      "maxX": 20,
+      "minZ": 28,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "picket",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R02",
+      "minX": 20,
+      "maxX": 37,
+      "minZ": 28,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "stone_wall",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R03",
+      "minX": 37,
+      "maxX": 56,
+      "minZ": 28,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "res",
+      "corner": true,
+      "boundaries": {
+        "front": "hedge",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "R04",
+      "minX": 4,
+      "maxX": 22,
+      "minZ": 66,
+      "maxZ": 94,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "picket",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R05",
+      "minX": 22,
+      "maxX": 40,
+      "minZ": 66,
+      "maxZ": 94,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "picket",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "G01",
+      "minX": 40,
+      "maxX": 56,
+      "minZ": 66,
+      "maxZ": 90,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "public",
+      "corner": true,
+      "label": "Village Green",
+      "boundaries": {
+        "front": "open",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "R06",
+      "minX": 66,
+      "maxX": 82,
+      "minZ": 66,
+      "maxZ": 92,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "res",
+      "corner": true,
+      "boundaries": {
+        "front": "stone_wall",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R07",
+      "minX": 82,
+      "maxX": 99,
+      "minZ": 66,
+      "maxZ": 92,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "hedge",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "P02",
+      "minX": 99,
+      "maxX": 110,
+      "minZ": 66,
+      "maxZ": 110,
+      "front": "main",
+      "frontEdge": "north",
+      "use": "public",
+      "corner": false,
+      "label": "Riverside Meadow",
+      "boundaries": {
+        "front": "open",
+        "sides": "open"
+      }
+    },
+    {
+      "id": "C01",
+      "minX": 66,
+      "maxX": 82,
+      "minZ": 38,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "shop",
+      "corner": true,
+      "boundaries": {
+        "front": "open",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "W01",
+      "minX": 82,
+      "maxX": 100,
+      "minZ": 38,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "workshop",
+      "corner": false,
+      "boundaries": {
+        "front": "open",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "M01",
+      "minX": 100,
+      "maxX": 116,
+      "minZ": 18,
+      "maxZ": 54,
+      "front": "main",
+      "frontEdge": "south",
+      "use": "mill",
+      "corner": false,
+      "boundaries": {
+        "front": "stone_wall",
+        "sides": "stone_wall"
+      }
+    },
+    {
+      "id": "R08",
+      "minX": 30,
+      "maxX": 56,
+      "minZ": 6,
+      "maxZ": 28,
+      "front": "lane",
+      "frontEdge": "east",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "hedge",
+        "sides": "fence"
+      }
+    },
+    {
+      "id": "R09",
+      "minX": 65,
+      "maxX": 88,
+      "minZ": 6,
+      "maxZ": 20,
+      "front": "lane",
+      "frontEdge": "west",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "picket",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R10",
+      "minX": 65,
+      "maxX": 88,
+      "minZ": 20,
+      "maxZ": 36,
+      "front": "lane",
+      "frontEdge": "west",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "stone_wall",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R11",
+      "minX": 34,
+      "maxX": 56,
+      "minZ": 96,
+      "maxZ": 118,
+      "front": "lane",
+      "frontEdge": "east",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "picket",
+        "sides": "hedge"
+      }
+    },
+    {
+      "id": "R12",
+      "minX": 65,
+      "maxX": 86,
+      "minZ": 94,
+      "maxZ": 116,
+      "front": "lane",
+      "frontEdge": "west",
+      "use": "res",
+      "corner": false,
+      "boundaries": {
+        "front": "open",
+        "sides": "hedge"
+      }
+    }
+  ],
+  "buildings": [
+    {
+      "id": "R01",
+      "parcelId": "R01",
+      "family": "cottage",
+      "state": "established",
+      "seed": 101,
+      "household": "Ashby",
+      "doorColor": "#8d3a2f",
+      "signature": "climbing rose over the door",
+      "wallTone": "#efe6d4",
+      "roofTone": "#9d4e38",
+      "shiftAlongStreet": 0
+    },
+    {
+      "id": "R02",
+      "parcelId": "R02",
+      "family": "townhouse",
+      "state": "established",
+      "seed": 102,
+      "household": "Calloway",
+      "doorColor": "#35556e",
+      "signature": "round gable window",
+      "wallTone": "#e4dfd2",
+      "roofTone": "#555c66",
+      "shiftAlongStreet": -0.5
+    },
+    {
+      "id": "R03",
+      "parcelId": "R03",
+      "family": "longhouse",
+      "state": "expanded",
+      "seed": 103,
+      "household": "Fenwick",
+      "doorColor": "#4c6b4d",
+      "signature": "weathervane",
+      "wallTone": "#eae0ca",
+      "roofTone": "#8b5e3c",
+      "shiftAlongStreet": -2
+    },
+    {
+      "id": "R04",
+      "parcelId": "R04",
+      "family": "cottage",
+      "state": "established",
+      "seed": 104,
+      "household": "Ilves",
+      "doorColor": "#6e5237",
+      "signature": "beehives in the garden",
+      "wallTone": "#f1eadc",
+      "roofTone": "#a6593d",
+      "shiftAlongStreet": -0.5
+    },
+    {
+      "id": "R05",
+      "parcelId": "R05",
+      "family": "cottage",
+      "state": "established",
+      "seed": 105,
+      "household": "Moreau",
+      "doorColor": "#2d608e",
+      "signature": "blue door, sundial on the south wall",
+      "wallTone": "#ede3cf",
+      "roofTone": "#9b4936",
+      "shiftAlongStreet": -1.5
+    },
+    {
+      "id": "R06",
+      "parcelId": "R06",
+      "family": "townhouse",
+      "state": "new",
+      "seed": 106,
+      "household": "Okonkwo",
+      "doorColor": "#d6a428",
+      "signature": "yellow door",
+      "wallTone": "#f3eee2",
+      "roofTone": "#4d555e",
+      "shiftAlongStreet": -1
+    },
+    {
+      "id": "R07",
+      "parcelId": "R07",
+      "family": "cottage",
+      "state": "vacant",
+      "seed": 107,
+      "household": "(formerly Pell)",
+      "doorColor": "#53605b",
+      "signature": "green shutters",
+      "wallTone": "#dcd3bf",
+      "roofTone": "#7b4c3b",
+      "shiftAlongStreet": -1.5
+    },
+    {
+      "id": "R08",
+      "parcelId": "R08",
+      "family": "longhouse",
+      "state": "established",
+      "seed": 108,
+      "household": "Lindqvist",
+      "doorColor": "#7f362c",
+      "signature": "stacked firewood",
+      "wallTone": "#e8dec8",
+      "roofTone": "#845538",
+      "shiftAlongStreet": -2
+    },
+    {
+      "id": "R09",
+      "parcelId": "R09",
+      "family": "townhouse",
+      "state": "expanded",
+      "seed": 109,
+      "household": "Haddad",
+      "doorColor": "#2f5d62",
+      "signature": "balcony",
+      "wallTone": "#ece5d5",
+      "roofTone": "#5a534c",
+      "shiftAlongStreet": -1.75
+    },
+    {
+      "id": "R10",
+      "parcelId": "R10",
+      "family": "cottage",
+      "state": "established",
+      "seed": 110,
+      "household": "Sorensen",
+      "doorColor": "#a85c34",
+      "signature": "dovecote",
+      "wallTone": "#f0e8d6",
+      "roofTone": "#94503a",
+      "shiftAlongStreet": -0.5
+    },
+    {
+      "id": "R11",
+      "parcelId": "R11",
+      "family": "townhouse",
+      "state": "established",
+      "seed": 111,
+      "household": "Tran",
+      "doorColor": "#6d3b4d",
+      "signature": "window boxes",
+      "wallTone": "#e7dfd0",
+      "roofTone": "#505a63",
+      "shiftAlongStreet": 0
+    },
+    {
+      "id": "R12",
+      "parcelId": "R12",
+      "family": "cottage",
+      "state": "new",
+      "seed": 112,
+      "household": "Abernethy",
+      "doorColor": "#a9352b",
+      "signature": "red door",
+      "wallTone": "#f2ece0",
+      "roofTone": "#a34d36",
+      "shiftAlongStreet": 0
+    },
+    {
+      "id": "C01",
+      "parcelId": "C01",
+      "family": "shopfront",
+      "state": "established",
+      "seed": 201,
+      "household": "Wren & Daughters, Provisions",
+      "doorColor": "#2c5b48",
+      "signature": "striped awning and corner sign",
+      "wallTone": "#eadcc1",
+      "roofTone": "#5c4d42",
+      "shiftAlongStreet": -2
+    },
+    {
+      "id": "W01",
+      "parcelId": "W01",
+      "family": "workshop",
+      "state": "established",
+      "seed": 202,
+      "household": "Fenwick Joinery",
+      "doorColor": "#59412d",
+      "signature": "roof lantern and timber yard",
+      "wallTone": "#7b5e43",
+      "roofTone": "#4e5358",
+      "shiftAlongStreet": 2
+    },
+    {
+      "id": "M01",
+      "parcelId": "M01",
+      "family": "mill",
+      "state": "established",
+      "seed": 203,
+      "household": "The Old Mill",
+      "doorColor": "#4f3a2a",
+      "signature": "stone facade, hoist beam, turning waterwheel",
+      "wallTone": "#8f8a80",
+      "roofTone": "#4b4e52",
+      "shiftAlongStreet": 0,
+      "conditionOverride": 0.6,
+      "yearsOverride": 85,
+      "footprintOverride": {
+        "minX": 103,
+        "maxX": 114,
+        "minZ": 26,
+        "maxZ": 38
+      }
+    }
+  ],
+  "landscape": {
+    "seed": 4242,
+    "trees": [
+      {
+        "id": "T_ST_1",
+        "kind": "street_lime",
+        "x": 4,
+        "z": 54.45,
+        "height": 12.19,
+        "crownRadius": 3.53,
+        "seed": 93123
+      },
+      {
+        "id": "T_ST_2",
+        "kind": "street_lime",
+        "x": 4,
+        "z": 65.55,
+        "height": 12.03,
+        "crownRadius": 4,
+        "seed": 28787
+      },
+      {
+        "id": "T_ST_3",
+        "kind": "street_lime",
+        "x": 18,
+        "z": 54.45,
+        "height": 11.04,
+        "crownRadius": 3.68,
+        "seed": 34415
+      },
+      {
+        "id": "T_ST_4",
+        "kind": "street_lime",
+        "x": 18,
+        "z": 65.55,
+        "height": 12.35,
+        "crownRadius": 4.08,
+        "seed": 75445
+      },
+      {
+        "id": "T_ST_5",
+        "kind": "street_lime",
+        "x": 32,
+        "z": 54.45,
+        "height": 12.43,
+        "crownRadius": 4.39,
+        "seed": 33713
+      },
+      {
+        "id": "T_ST_6",
+        "kind": "street_lime",
+        "x": 36.5,
+        "z": 65.55,
+        "height": 13,
+        "crownRadius": 4.23,
+        "seed": 20051
+      },
+      {
+        "id": "T_ST_7",
+        "kind": "street_lime",
+        "x": 46,
+        "z": 54.45,
+        "height": 12.57,
+        "crownRadius": 3.33,
+        "seed": 18708
+      },
+      {
+        "id": "T_ST_8",
+        "kind": "street_lime",
+        "x": 46,
+        "z": 65.55,
+        "height": 10.89,
+        "crownRadius": 3.35,
+        "seed": 21034
+      },
+      {
+        "id": "T_ST_9",
+        "kind": "street_lime",
+        "x": 78.5,
+        "z": 65.55,
+        "height": 10.5,
+        "crownRadius": 3.44,
+        "seed": 45249
+      },
+      {
+        "id": "T_ST_10",
+        "kind": "street_lime",
+        "x": 92.5,
+        "z": 54.45,
+        "height": 11.72,
+        "crownRadius": 3.88,
+        "seed": 49190
+      },
+      {
+        "id": "T_ST_11",
+        "kind": "street_lime",
+        "x": 92.5,
+        "z": 65.55,
+        "height": 13.69,
+        "crownRadius": 3.63,
+        "seed": 12481
+      },
+      {
+        "id": "T_G01_1",
+        "kind": "oak",
+        "x": 43.2,
+        "z": 75.5,
+        "height": 17.42,
+        "crownRadius": 5.1,
+        "seed": 66003,
+        "parcelId": "G01"
+      },
+      {
+        "id": "T_G01_2",
+        "kind": "oak",
+        "x": 52.8,
+        "z": 71.2,
+        "height": 16.74,
+        "crownRadius": 5.38,
+        "seed": 84939,
+        "parcelId": "G01"
+      },
+      {
+        "id": "T_G01_3",
+        "kind": "oak",
+        "x": 49.5,
+        "z": 85.2,
+        "height": 14.09,
+        "crownRadius": 6.19,
+        "seed": 10088,
+        "parcelId": "G01"
+      },
+      {
+        "id": "T_WL_1",
+        "kind": "willow",
+        "x": 113.83,
+        "z": 70,
+        "height": 10.8,
+        "crownRadius": 4.73,
+        "seed": 47400,
+        "parcelId": "P02"
+      },
+      {
+        "id": "T_WL_2",
+        "kind": "willow",
+        "x": 114.62,
+        "z": 79,
+        "height": 10.84,
+        "crownRadius": 4.93,
+        "seed": 22357,
+        "parcelId": "P02"
+      },
+      {
+        "id": "T_WL_3",
+        "kind": "willow",
+        "x": 115.04,
+        "z": 88,
+        "height": 11.98,
+        "crownRadius": 3.91,
+        "seed": 36664,
+        "parcelId": "P02"
+      },
+      {
+        "id": "T_WL_4",
+        "kind": "willow",
+        "x": 115.28,
+        "z": 97,
+        "height": 9.56,
+        "crownRadius": 4.92,
+        "seed": 68335,
+        "parcelId": "P02"
+      },
+      {
+        "id": "T_WL_5",
+        "kind": "willow",
+        "x": 115,
+        "z": 106,
+        "height": 9.61,
+        "crownRadius": 4.76,
+        "seed": 86322,
+        "parcelId": "P02"
+      },
+      {
+        "id": "T_R01_1",
+        "kind": "fruit",
+        "x": 15.98,
+        "z": 51.19,
+        "height": 4.35,
+        "crownRadius": 2.45,
+        "seed": 94491,
+        "parcelId": "R01"
+      },
+      {
+        "id": "T_R01_2",
+        "kind": "fruit",
+        "x": 15.47,
+        "z": 31.03,
+        "height": 4.67,
+        "crownRadius": 2.37,
+        "seed": 75060,
+        "parcelId": "R01"
+      },
+      {
+        "id": "T_R02_1",
+        "kind": "fruit",
+        "x": 29.34,
+        "z": 31.45,
+        "height": 5.26,
+        "crownRadius": 2.6,
+        "seed": 27359,
+        "parcelId": "R02"
+      },
+      {
+        "id": "T_R02_2",
+        "kind": "fruit",
+        "x": 30.16,
+        "z": 37.18,
+        "height": 5.5,
+        "crownRadius": 1.91,
+        "seed": 70305,
+        "parcelId": "R02"
+      },
+      {
+        "id": "T_R03_1",
+        "kind": "fruit",
+        "x": 51.32,
+        "z": 48.61,
+        "height": 5.38,
+        "crownRadius": 2.27,
+        "seed": 3973,
+        "parcelId": "R03"
+      },
+      {
+        "id": "T_R03_2",
+        "kind": "fruit",
+        "x": 53.01,
+        "z": 32.5,
+        "height": 4.77,
+        "crownRadius": 2.28,
+        "seed": 50894,
+        "parcelId": "R03"
+      },
+      {
+        "id": "T_R03_3",
+        "kind": "fruit",
+        "x": 48.58,
+        "z": 32.8,
+        "height": 4.35,
+        "crownRadius": 2.01,
+        "seed": 88454,
+        "parcelId": "R03"
+      },
+      {
+        "id": "T_R04_1",
+        "kind": "fruit",
+        "x": 16.45,
+        "z": 69.58,
+        "height": 5.81,
+        "crownRadius": 2.15,
+        "seed": 14524,
+        "parcelId": "R04"
+      },
+      {
+        "id": "T_R04_2",
+        "kind": "fruit",
+        "x": 11.98,
+        "z": 82.55,
+        "height": 4.43,
+        "crownRadius": 1.98,
+        "seed": 5926,
+        "parcelId": "R04"
+      },
+      {
+        "id": "T_R05_SAP",
+        "kind": "sapling",
+        "x": 26.2,
+        "z": 84.5,
+        "height": 2.3,
+        "crownRadius": 0.9,
+        "seed": 50501,
+        "parcelId": "R05",
+        "onlyWhenState": [
+          "new"
+        ]
+      },
+      {
+        "id": "T_R05_1",
+        "kind": "fruit",
+        "x": 26.2,
+        "z": 84.5,
+        "height": 4.9,
+        "crownRadius": 2.1,
+        "seed": 50502,
+        "parcelId": "R05",
+        "onlyWhenState": [
+          "established",
+          "expanded",
+          "vacant"
+        ]
+      },
+      {
+        "id": "T_R05_2",
+        "kind": "fruit",
+        "x": 35.8,
+        "z": 87.2,
+        "height": 5.5,
+        "crownRadius": 2.4,
+        "seed": 50503,
+        "parcelId": "R05",
+        "onlyWhenState": [
+          "established",
+          "expanded",
+          "vacant"
+        ]
+      },
+      {
+        "id": "T_R05_3",
+        "kind": "fruit",
+        "x": 36.8,
+        "z": 70,
+        "height": 4.4,
+        "crownRadius": 1.9,
+        "seed": 50504,
+        "parcelId": "R05",
+        "onlyWhenState": [
+          "expanded",
+          "vacant"
+        ]
+      },
+      {
+        "id": "T_R06_1",
+        "kind": "sapling",
+        "x": 76.21,
+        "z": 83.23,
+        "height": 1.95,
+        "crownRadius": 0.9,
+        "seed": 26774,
+        "parcelId": "R06"
+      },
+      {
+        "id": "T_R07_1",
+        "kind": "fruit",
+        "x": 86.51,
+        "z": 82.52,
+        "height": 5.96,
+        "crownRadius": 1.91,
+        "seed": 72109,
+        "parcelId": "R07"
+      },
+      {
+        "id": "T_R07_2",
+        "kind": "fruit",
+        "x": 95.45,
+        "z": 70.48,
+        "height": 4.31,
+        "crownRadius": 2.19,
+        "seed": 85189,
+        "parcelId": "R07"
+      },
+      {
+        "id": "T_R08_1",
+        "kind": "fruit",
+        "x": 50.63,
+        "z": 20.07,
+        "height": 5.93,
+        "crownRadius": 2.3,
+        "seed": 77730,
+        "parcelId": "R08"
+      },
+      {
+        "id": "T_R08_2",
+        "kind": "fruit",
+        "x": 33.58,
+        "z": 21.44,
+        "height": 5.24,
+        "crownRadius": 2.26,
+        "seed": 23220,
+        "parcelId": "R08"
+      },
+      {
+        "id": "T_R09_1",
+        "kind": "fruit",
+        "x": 81.95,
+        "z": 15.35,
+        "height": 5.26,
+        "crownRadius": 2.47,
+        "seed": 50303,
+        "parcelId": "R09"
+      },
+      {
+        "id": "T_R09_2",
+        "kind": "fruit",
+        "x": 79.82,
+        "z": 11.37,
+        "height": 4.41,
+        "crownRadius": 2.31,
+        "seed": 11855,
+        "parcelId": "R09"
+      },
+      {
+        "id": "T_R10_1",
+        "kind": "fruit",
+        "x": 81.93,
+        "z": 30.34,
+        "height": 5.13,
+        "crownRadius": 2.29,
+        "seed": 9774,
+        "parcelId": "R10"
+      },
+      {
+        "id": "T_R10_2",
+        "kind": "fruit",
+        "x": 84.69,
+        "z": 26.71,
+        "height": 4.25,
+        "crownRadius": 2.1,
+        "seed": 8456,
+        "parcelId": "R10"
+      },
+      {
+        "id": "T_R11_1",
+        "kind": "fruit",
+        "x": 37.55,
+        "z": 102.78,
+        "height": 5.45,
+        "crownRadius": 1.97,
+        "seed": 24991,
+        "parcelId": "R11"
+      },
+      {
+        "id": "T_R11_2",
+        "kind": "fruit",
+        "x": 48.68,
+        "z": 98.51,
+        "height": 5.99,
+        "crownRadius": 1.93,
+        "seed": 32132,
+        "parcelId": "R11"
+      },
+      {
+        "id": "T_R12_1",
+        "kind": "sapling",
+        "x": 81.27,
+        "z": 108.31,
+        "height": 2.41,
+        "crownRadius": 0.94,
+        "seed": 15055,
+        "parcelId": "R12"
+      },
+      {
+        "id": "T_OR_1",
+        "kind": "orchard",
+        "x": 9.61,
+        "z": 16.15,
+        "height": 5.68,
+        "crownRadius": 2.37,
+        "seed": 23383
+      },
+      {
+        "id": "T_OR_2",
+        "kind": "orchard",
+        "x": 19.96,
+        "z": 23.54,
+        "height": 5.88,
+        "crownRadius": 2.12,
+        "seed": 28435
+      },
+      {
+        "id": "T_OR_3",
+        "kind": "orchard",
+        "x": 15.33,
+        "z": 21.46,
+        "height": 5.04,
+        "crownRadius": 2.38,
+        "seed": 79456
+      },
+      {
+        "id": "T_OR_4",
+        "kind": "orchard",
+        "x": 26.32,
+        "z": 13.62,
+        "height": 6.16,
+        "crownRadius": 2.2,
+        "seed": 12177
+      },
+      {
+        "id": "T_OR_5",
+        "kind": "orchard",
+        "x": 24.4,
+        "z": 18.55,
+        "height": 5.91,
+        "crownRadius": 2.67,
+        "seed": 59929
+      },
+      {
+        "id": "T_OR_6",
+        "kind": "orchard",
+        "x": 13.45,
+        "z": 105.67,
+        "height": 5.94,
+        "crownRadius": 2.23,
+        "seed": 24691
+      },
+      {
+        "id": "T_OR_7",
+        "kind": "orchard",
+        "x": 6.95,
+        "z": 108.88,
+        "height": 6.06,
+        "crownRadius": 2.56,
+        "seed": 15745
+      },
+      {
+        "id": "T_OR_8",
+        "kind": "orchard",
+        "x": 10.53,
+        "z": 98.19,
+        "height": 5.35,
+        "crownRadius": 2.44,
+        "seed": 86540
+      },
+      {
+        "id": "T_OR_9",
+        "kind": "orchard",
+        "x": 93.68,
+        "z": 10.18,
+        "height": 5.6,
+        "crownRadius": 2.49,
+        "seed": 46977
+      },
+      {
+        "id": "T_OR_10",
+        "kind": "orchard",
+        "x": 90.31,
+        "z": 15.23,
+        "height": 5.72,
+        "crownRadius": 2.68,
+        "seed": 67629
+      },
+      {
+        "id": "T_OR_11",
+        "kind": "orchard",
+        "x": 96.26,
+        "z": 17.42,
+        "height": 5.28,
+        "crownRadius": 2.25,
+        "seed": 76384
+      }
+    ],
+    "benches": [
+      {
+        "id": "BN_G01_1",
+        "x": 45.2,
+        "z": 78.2,
+        "facing": "east",
+        "parcelId": "G01"
+      },
+      {
+        "id": "BN_G01_2",
+        "x": 51,
+        "z": 79,
+        "facing": "west",
+        "parcelId": "G01"
+      }
+    ],
+    "lamps": [
+      {
+        "id": "LP_1",
+        "x": 8,
+        "z": 54.6,
+        "kind": "street"
+      },
+      {
+        "id": "LP_2",
+        "x": 8,
+        "z": 65.4,
+        "kind": "street"
+      },
+      {
+        "id": "LP_3",
+        "x": 32,
+        "z": 54.6,
+        "kind": "street"
+      },
+      {
+        "id": "LP_4",
+        "x": 32,
+        "z": 65.4,
+        "kind": "street"
+      },
+      {
+        "id": "LP_5",
+        "x": 56,
+        "z": 54.6,
+        "kind": "street"
+      },
+      {
+        "id": "LP_6",
+        "x": 56,
+        "z": 65.4,
+        "kind": "street"
+      },
+      {
+        "id": "LP_7",
+        "x": 80,
+        "z": 54.6,
+        "kind": "street"
+      },
+      {
+        "id": "LP_8",
+        "x": 80,
+        "z": 65.4,
+        "kind": "street"
+      },
+      {
+        "id": "LP_9",
+        "x": 64.5,
+        "z": 65.4,
+        "kind": "intersection"
+      },
+      {
+        "id": "LP_10",
+        "x": 108,
+        "z": 56,
+        "kind": "bridge"
+      },
+      {
+        "id": "LP_11",
+        "x": 108,
+        "z": 64,
+        "kind": "bridge"
+      },
+      {
+        "id": "LP_12",
+        "x": 138,
+        "z": 56,
+        "kind": "bridge"
+      },
+      {
+        "id": "LP_13",
+        "x": 138,
+        "z": 64,
+        "kind": "bridge"
+      },
+      {
+        "id": "LP_14",
+        "x": 48,
+        "z": 66.2,
+        "kind": "green"
+      },
+      {
+        "id": "LP_15",
+        "x": 55.2,
+        "z": 82,
+        "kind": "green"
+      }
+    ],
+    "noticeBoard": {
+      "id": "NB1",
+      "x": 47,
+      "z": 68.5,
+      "facing": "north"
+    },
+    "hedgerows": [
+      {
+        "id": "HR_1",
+        "from": [
+          4,
+          28
+        ],
+        "to": [
+          28,
+          28
+        ],
+        "seed": 7001
+      },
+      {
+        "id": "HR_2",
+        "from": [
+          4,
+          94
+        ],
+        "to": [
+          32,
+          94
+        ],
+        "seed": 7002
+      },
+      {
+        "id": "HR_3",
+        "from": [
+          88,
+          6
+        ],
+        "to": [
+          88,
+          36
+        ],
+        "seed": 7003
+      },
+      {
+        "id": "HR_4",
+        "from": [
+          30,
+          6
+        ],
+        "to": [
+          56,
+          6
+        ],
+        "seed": 7004
+      },
+      {
+        "id": "HR_5",
+        "from": [
+          65,
+          116
+        ],
+        "to": [
+          86,
+          116
+        ],
+        "seed": 7005
+      },
+      {
+        "id": "HR_6",
+        "from": [
+          34,
+          118
+        ],
+        "to": [
+          56,
+          118
+        ],
+        "seed": 7006
+      }
+    ]
+  },
+  "people": [
+    {
+      "id": "P01",
+      "name": "Hanna Calloway",
+      "household": "Calloway",
+      "garment": "#4c7296",
+      "activity": "walk",
+      "path": [
+        [
+          28.5,
+          55.85
+        ],
+        [
+          68,
+          55.85
+        ]
+      ],
+      "speed": 1.25
+    },
+    {
+      "id": "P02",
+      "name": "Maret Ilves",
+      "household": "Ilves",
+      "garment": "#7d8c52",
+      "activity": "garden",
+      "point": [
+        17,
+        81
+      ],
+      "facing": "west"
+    },
+    {
+      "id": "P03",
+      "name": "Toby Ashby",
+      "household": "Ashby",
+      "garment": "#c85b42",
+      "activity": "play_loop",
+      "path": [
+        [
+          44,
+          71
+        ],
+        [
+          52,
+          74
+        ],
+        [
+          52.5,
+          84
+        ],
+        [
+          43.5,
+          83
+        ],
+        [
+          44,
+          71
+        ]
+      ],
+      "speed": 1.6
+    },
+    {
+      "id": "P04",
+      "name": "Owen Fenwick",
+      "household": "Fenwick",
+      "garment": "#5c4a39",
+      "activity": "work_yard",
+      "point": [
+        84.2,
+        47.5
+      ],
+      "facing": "east"
+    },
+    {
+      "id": "P05",
+      "name": "Beatrice Wren",
+      "household": "Wren & Daughters, Provisions",
+      "garment": "#3f6e5c",
+      "activity": "chat",
+      "point": [
+        69,
+        55.4
+      ],
+      "facing": "east"
+    },
+    {
+      "id": "P06",
+      "name": "Samira Haddad",
+      "household": "Haddad",
+      "garment": "#a4586a",
+      "activity": "chat",
+      "point": [
+        70.2,
+        55.4
+      ],
+      "facing": "west"
+    },
+    {
+      "id": "P07",
+      "name": "Nils Sorensen",
+      "household": "Sorensen",
+      "garment": "#8a6d3f",
+      "activity": "walk",
+      "path": [
+        [
+          63.25,
+          28
+        ],
+        [
+          63.25,
+          55.85
+        ]
+      ],
+      "speed": 1.2
+    },
+    {
+      "id": "P08",
+      "name": "Mai Tran",
+      "household": "Tran",
+      "garment": "#6e4e73",
+      "activity": "watch_river",
+      "point": [
+        121,
+        62.9
+      ],
+      "facing": "south"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "V01",
+      "kind": "handcart",
+      "label": "Miller's handcart",
+      "cargo": "flour sacks",
+      "color": "#7b5c3e",
+      "path": [
+        [
+          20,
+          61.6
+        ],
+        [
+          100,
+          61.6
+        ]
+      ],
+      "speed": 1.1
+    }
+  ],
+  "cameras": {
+    "azimuthDeg": 45,
+    "elevationDeg": 30,
+    "referenceViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "far": {
+      "target": [
+        76,
+        2.5,
+        60
+      ],
+      "visibleWidth": 200
+    },
+    "near": {
+      "target": [
+        44,
+        2.5,
+        70
+      ],
+      "visibleWidth": 56
+    },
+    "lifecycle": {
+      "target": "R05",
+      "visibleWidth": 30
+    }
+  },
+  "times": {
+    "day": 0.5,
+    "golden": 0.72,
+    "night": 0.92
+  }
+}

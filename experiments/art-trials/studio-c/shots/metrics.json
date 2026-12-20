@@ -1,0 +1,60 @@
+{
+  "target": "c",
+  "url": "http://127.0.0.1:5183/studio-c",
+  "environment": "Apple M1 Max, headless Chrome/Metal (1920x1080, vsync disabled)",
+  "measuredAt": "2026-12-20T21:43:23.131Z",
+  "views": {
+    "far": {
+      "framesMeasured": 300,
+      "avgFps": 189.1,
+      "avgFrameMs": 5.29,
+      "p50FrameMs": 5.3,
+      "p95FrameMs": 8,
+      "heapUsedMB": 69.25,
+      "transferKB": 755.1,
+      "decodedKB": 750.7,
+      "stats": {
+        "renderMs": 4.3,
+        "drawCalls": 1,
+        "triangles": 2,
+        "textureMB": 19.78,
+        "notes": "Cached: 15 bldg, 182 tree, 51946 water px · zoom=far (1x)"
+      }
+    },
+    "near": {
+      "framesMeasured": 300,
+      "avgFps": 333.1,
+      "avgFrameMs": 3,
+      "p50FrameMs": 1.9,
+      "p95FrameMs": 8.8,
+      "heapUsedMB": 60.2,
+      "transferKB": 755.1,
+      "decodedKB": 750.7,
+      "stats": {
+        "renderMs": 2.4,
+        "drawCalls": 1,
+        "triangles": 2,
+        "textureMB": 4.94,
+        "notes": "Cached: 28 bldg, 225 tree, 0 water px · zoom=near (2x)"
+      }
+    },
+    "tile4": {
+      "framesMeasured": 300,
+      "avgFps": 283.2,
+      "avgFrameMs": 3.53,
+      "p50FrameMs": 3.2,
+      "p95FrameMs": 6.2,
+      "heapUsedMB": 109.48,
+      "transferKB": 7.7,
+      "decodedKB": 750.7,
+      "stats": {
+        "renderMs": 2.8,
+        "drawCalls": 1,
+        "triangles": 2,
+        "textureMB": 19.78,
+        "notes": "Cached: 15 bldg, 53 tree, 0 water px · zoom=far (1x)"
+      }
+    }
+  },
+  "consoleErrors": []
+}

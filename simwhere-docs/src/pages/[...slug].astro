@@ -1,0 +1,31 @@
+---
+import HandbookLayout from '../layouts/HandbookLayout.astro';
+
+const pages = import.meta.glob('../../handbook/**/*.mdx', { eager: true });
+
+export async function getStaticPaths() {
+	const pages = import.meta.glob('../../handbook/**/*.mdx', { eager: true });
+	return Object.keys(pages).map((file) => {
+		const slug = file
+			.replace('../../handbook/', '')
+			.replace(/\.mdx$/, '')
+			.replace(/\/index$/, '');
+		return {
+			params: { slug: slug === 'index' ? undefined : slug },
+			props: { file },
+		};
+	});
+}
+
+const page = pages[Astro.props.file] as {
+	default: any;
+	frontmatter: { title: string; description?: string };
+};
+const Content = page.default;
+const { title, description } = page.frontmatter;
+---
+
+<HandbookLayout title={title} description={description}>
+	<h1>{title}</h1>
+	<Content />
+</HandbookLayout>

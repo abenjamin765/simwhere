@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-20T21:55:00Z",
+  "environment": "Apple M1 Max, headless Chrome/Metal (1920x1080, vsync disabled)",
+  "weights": {
+    "visualIdentity": 0.25,
+    "readability": 0.2,
+    "identityAndState": 0.2,
+    "scalability": 0.15,
+    "assetSustainability": 0.1,
+    "renderingPerformance": 0.1
+  },
+  "ranking": [
+    "b",
+    "c",
+    "a",
+    "baseline"
+  ],
+  "recommendation": {
+    "primaryDirection": "b",
+    "summary": "Adopt Studio B (Living Architectural Model) as the primary 3D chassis, merge static geometry per building to eliminate the 3,628 draw-call bottleneck, fix tree foliage cards and selection depthTest, and borrow Studio A's domestic garden/vacant-lawn richness, night road sheen, and metropolis impostor LOD option plus Studio C's canopy sightline discipline, mossy/ivy vacant decay, and crosswalk/cool-night tint cues."
+  },
+  "targets": {
+    "baseline": {
+      "label": "Baseline (M1 Diorama)",
+      "rank": 4,
+      "loc": null,
+      "sourceFiles": null,
+      "assetBytesExclShots": null,
+      "assetMBExclShots": null,
+      "imageGenCalls": 0,
+      "distChunkKB": null,
+      "distChunkGzipKB": null,
+      "tscClean": null,
+      "consoleErrors": 2,
+      "interactivityProbe": null,
+      "perf": {
+        "far": {
+          "avgFps": 294,
+          "avgFrameMs": 3.4,
+          "p50FrameMs": 2.9,
+          "p95FrameMs": 7.9,
+          "renderMs": null,
+          "drawCalls": 507,
+          "triangles": 373190,
+          "textureMB": null,
+          "texturesCount": 11,
+          "heapUsedMB": 14.36,
+          "transferKB": 184.6,
+          "decodedKB": 657.1
+        },
+        "near": {
+          "avgFps": 255.3,
+          "avgFrameMs": 3.92,
+          "p50FrameMs": 3.4,
+          "p95FrameMs": 8.8,
+          "renderMs": null,
+          "drawCalls": 490,
+          "triangles": 372570,
+          "textureMB": null,
+          "texturesCount": 11,
+          "heapUsedMB": 15.53,
+          "transferKB": 184.6,
+          "decodedKB": 657.1
+        },
+        "tile4": {
+          "status": "N/A"
+        }
+      },
+      "scores": {
+        "visualIdentity": 5.5,
+        "readability": 7.2,
+        "identityAndState": 3.5,
+        "scalability": 6.0,
+        "assetSustainability": 8.0,
+        "renderingPerformance": 9.2
+      },
+      "weightedScore": 6.14,
+      "artDirectionTests": {
+        "screenshot": "partial",
+        "squint25": "pass",
+        "tenSecondRead": "partial",
+        "recognition": "fail",
+        "nightTest": "partial",
+        "performance": "pass_m1max_unverified_igpu",
+        "notGeneric": "fail"
+      },
+      "keyDefects": [
+        "Discontinuous stepped square road tiles",
+        "No vacant lifecycle state or parcel/garden storytelling",
+        "Identical cottages and peg-cone pawn figures",
+        "Hard circular translucent night glow discs on lawns",
+        "2 console 404 errors"
+      ]
+    },
+    "a": {
+      "label": "Studio A — The Lost Future of SimCity",
+      "rank": 3,
+      "loc": 2445,
+      "sourceFiles": 8,
+      "srcBytes": 138877,
+      "conceptBytes": 1174692,
+      "assetBytesExclShots": 1337501,
+      "assetMBExclShots": 1.28,
+      "imageGenCalls": 1,
+      "distChunkKB": 74.94,
+      "distChunkGzipKB": 26.35,
+      "tscClean": true,
+      "consoleErrors": 0,
+      "interactivityProbe": {
+        "nKeyChanged": true,
+        "sliderPresent": true,
+        "sliderChanged": true,
+        "zoomChanged": true,
+        "panChanged": true,
+        "clickSelected": true,
+        "hudHiddenEmpty": true
+      },
+      "perf": {
+        "far": {
+          "avgFps": 45.0,
+          "avgFrameMs": 22.22,
+          "p50FrameMs": 21.5,
+          "p95FrameMs": 37.0,
+          "renderMs": 20.1,
+          "drawCalls": 2841,
+          "triangles": 113054,
+          "textureMB": 40.23,
+          "heapUsedMB": 43.19,
+          "transferKB": 164.0,
+          "decodedKB": 607.6
+        },
+        "near": {
+          "avgFps": 71.0,
+          "avgFrameMs": 14.09,
+          "p50FrameMs": 13.4,
+          "p95FrameMs": 29.3,
+          "renderMs": 11.8,
+          "drawCalls": 1161,
+          "triangles": 84550,
+          "textureMB": 40.23,
+          "heapUsedMB": 52.91,
+          "transferKB": 164.0,
+          "decodedKB": 607.6
+        },
+        "tile4": {
+          "avgFps": 166.5,
+          "avgFrameMs": 6.0,
+          "p50FrameMs": 5.7,
+          "p95FrameMs": 10.7,
+          "renderMs": 4.5,
+          "drawCalls": 762,
+          "triangles": 103444,
+          "textureMB": 40.23,
+          "heapUsedMB": 70.59,
+          "transferKB": 2.5,
+          "decodedKB": 607.6,
+          "caveat": "Primary tile full detail + 15 simplified InstancedMesh neighbor tiles"
+        }
+      },
+      "scores": {
+        "visualIdentity": 7.4,
+        "readability": 6.3,
+        "identityAndState": 8.2,
+        "scalability": 7.8,
+        "assetSustainability": 7.4,
+        "renderingPerformance": 4.8
+      },
+      "weightedScore": 7.14,
+      "artDirectionTests": {
+        "screenshot": "pass_with_caveats",
+        "squint25": "fail_far_pass_near",
+        "tenSecondRead": "pass",
+        "recognition": "pass",
+        "nightTest": "pass",
+        "performance": "fail_far_45fps_m1max",
+        "notGeneric": "pass"
+      },
+      "keyDefects": [
+        "River terminates as a blurred smudge inside terrain endcaps",
+        "Mill Road dead-ends abruptly on bare undifferentiated lime hills",
+        "Spiky vertical intersecting leaf-card blades inside tree canopies",
+        "Weak far-day 25% squint contrast (river/roads/roofs blur together)",
+        "45.0 FPS far view (2,841 draw calls) and 40.23 MB uncompressed texture estimate",
+        "Hard NE moonlight shadow cutoff and uniform mowing stripes on public Village Green"
+      ]
+    },
+    "b": {
+      "label": "Studio B — The Living Architectural Model",
+      "rank": 1,
+      "loc": 2611,
+      "sourceFiles": 9,
+      "srcBytes": 146013,
+      "conceptBytes": 1781594,
+      "assetBytesExclShots": 1956224,
+      "assetMBExclShots": 1.87,
+      "imageGenCalls": 2,
+      "distChunkKB": 77.5,
+      "distChunkGzipKB": 28.05,
+      "tscClean": true,
+      "consoleErrors": 0,
+      "interactivityProbe": {
+        "nKeyChanged": true,
+        "sliderPresent": true,
+        "sliderChanged": true,
+        "zoomChanged": true,
+        "panChanged": true,
+        "clickSelected": true,
+        "hudHiddenEmpty": true
+      },
+      "perf": {
+        "far": {
+          "avgFps": 40.8,
+          "avgFrameMs": 24.53,
+          "p50FrameMs": 24.1,
+          "p95FrameMs": 35.1,
+          "renderMs": 22.6,
+          "drawCalls": 3628,
+          "triangles": 182952,
+          "textureMB": 12.14,
+          "heapUsedMB": 33.5,
+          "transferKB": 166.3,
+          "decodedKB": 613.1
+        },
+        "near": {
+          "avgFps": 77.4,
+          "avgFrameMs": 12.92,
+          "p50FrameMs": 12.6,
+          "p95FrameMs": 17.3,
+          "renderMs": 12.9,
+          "drawCalls": 1387,
+          "triangles": 122138,
+          "textureMB": 12.14,
+          "heapUsedMB": 43.54,
+          "transferKB": 166.3,
+          "decodedKB": 613.1
+        },
+        "tile4": {
+          "avgFps": 92.7,
+          "avgFrameMs": 10.79,
+          "p50FrameMs": 10.6,
+          "p95FrameMs": 14.9,
+          "renderMs": 9.4,
+          "drawCalls": 1184,
+          "triangles": 18696,
+          "textureMB": 12.14,
+          "heapUsedMB": 75.18,
+          "transferKB": 3.1,
+          "decodedKB": 613.1,
+          "caveat": "Cloned buildings only (no terrain/trees/water/inhabitants); frustum-culled to 18.7k tris"
+        }
+      },
+      "scores": {
+        "visualIdentity": 8.2,
+        "readability": 8.5,
+        "identityAndState": 8.4,
+        "scalability": 7.2,
+        "assetSustainability": 7.8,
+        "renderingPerformance": 4.5
+      },
+      "weightedScore": 7.74,
+      "artDirectionTests": {
+        "screenshot": "pass",
+        "squint25": "pass",
+        "tenSecondRead": "pass",
+        "recognition": "pass",
+        "nightTest": "pass",
+        "performance": "fail_far_40.8fps_m1max",
+        "notGeneric": "pass"
+      },
+      "keyDefects": [
+        "40.8 FPS far view (3,628 unbatched draw calls on M1 Max)",
+        "Selection corner brackets (depthTest: false) draw straight through R05 roof and oak tree",
+        "Flat oval dappled leaf-card discs poke horizontally out of oak/fruit canopies",
+        "Faint pale circular haze/specular spots on roads and grass at night",
+        "Plinth corners crop tightly against far-* viewport edges; straight planar riverbanks",
+        "Intersecting double-dome dirt mound on R05 new; R06 new lacks bare soil yard; tidy green vacant lawn"
+      ]
+    },
+    "c": {
+      "label": "Studio C — Pixel Art Without Nostalgia",
+      "rank": 2,
+      "loc": 2405,
+      "sourceFiles": 9,
+      "srcBytes": 143351,
+      "conceptBytes": 0,
+      "assetBytesExclShots": 170912,
+      "assetMBExclShots": 0.16,
+      "imageGenCalls": 2,
+      "distChunkKB": 74.45,
+      "distChunkGzipKB": 26.95,
+      "tscClean": true,
+      "consoleErrors": 0,
+      "interactivityProbe": {
+        "nKeyChanged": true,
+        "sliderPresent": true,
+        "sliderChanged": true,
+        "zoomChanged": true,
+        "panChanged": true,
+        "clickSelected": true,
+        "hudHiddenEmpty": true
+      },
+      "perf": {
+        "far": {
+          "avgFps": 230.0,
+          "avgFrameMs": 4.35,
+          "p50FrameMs": 4.1,
+          "p95FrameMs": 6.8,
+          "renderMs": 3.6,
+          "drawCalls": 1,
+          "triangles": 2,
+          "textureMB": 19.78,
+          "heapUsedMB": 68.34,
+          "transferKB": 37.1,
+          "decodedKB": 102.2
+        },
+        "near": {
+          "avgFps": 560.2,
+          "avgFrameMs": 1.78,
+          "p50FrameMs": 1.2,
+          "p95FrameMs": 4.3,
+          "renderMs": 1.4,
+          "drawCalls": 1,
+          "triangles": 2,
+          "textureMB": 4.94,
+          "heapUsedMB": 55.4,
+          "transferKB": 37.1,
+          "decodedKB": 102.2
+        },
+        "tile4": {
+          "avgFps": 341.5,
+          "avgFrameMs": 2.93,
+          "p50FrameMs": 2.9,
+          "p95FrameMs": 4.1,
+          "renderMs": 2.7,
+          "drawCalls": 1,
+          "triangles": 2,
+          "textureMB": 19.78,
+          "heapUsedMB": 98.39,
+          "transferKB": 2.2,
+          "decodedKB": 102.2,
+          "caveat": "Static sprite cache; water animation and forest trees disabled (0 water px); 98.4 MB heap"
+        }
+      },
+      "scores": {
+        "visualIdentity": 7.6,
+        "readability": 7.8,
+        "identityAndState": 7.6,
+        "scalability": 8.0,
+        "assetSustainability": 5.8,
+        "renderingPerformance": 9.0
+      },
+      "weightedScore": 7.66,
+      "artDirectionTests": {
+        "screenshot": "pass_with_caveats",
+        "squint25": "pass_marginal",
+        "tenSecondRead": "pass",
+        "recognition": "pass",
+        "nightTest": "pass_night_only_day_windows_lit",
+        "performance": "pass_static_cam_rebake_unverified",
+        "notGeneric": "pass"
+      },
+      "keyDefects": [
+        "CRITICAL: occupied and new windows glow bright yellow at 12:00 noon (em=0.24 + yellow base albedo)",
+        "Smooth 76% quadratic radial lamp halos and screen vignette undermine strict pixel purity",
+        "Diagonal white zig-zag chevron waves along river and square contour ring on SE hill",
+        "1px logical selection line draws over roof and oak tree (depth=31900)",
+        "Fragile orange temp fence intersects hedges in R05 new; oversized brass sundial; offset shed pad",
+        "High multi-rotation/multi-state pixel-art production cost (8-16 human hrs/family est.)",
+        "2 concept JPGs not copied into studio-c/concept/ due to sandbox copy restrictions"
+      ]
+    }
+  }
+}

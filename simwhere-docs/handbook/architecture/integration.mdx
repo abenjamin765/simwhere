@@ -1,0 +1,40 @@
+---
+title: Integration brief
+description: "Presentation to simulation contract notes from M1 to M2."
+---
+
+> Audience: Simulation Engineer implementing `crates/sim` + `crates/sim-wasm` for M2 ("First Family").
+
+## 1. Where the boundary lives
+All presentation code (`web/src/render`, `web/src/input`, `web/src/ui`, `web/src/platform`) talks exclusively to the `SimBridge` interface in `web/src/bridge/types.ts`.
+
+In M1 Track V, `SimBridge` is implemented by `ScriptedValleyFixture` in `web/src/bridge/scriptedFixture.ts` — an isolated presentation fixture with **zero** simulation logic leaked into the renderer or UI. In M2, replacing `new ScriptedValleyFixture()` with a Web Worker adapter around `crates/sim-wasm` should require **no changes to `render/` or `ui/`**.
+
+## 2. Contract expectations discovered in M1
+
+### Commands (`StewardCommand`)
+- `BuildRoad { path }` — Input sends `[startTile, endTile]` (or full orthogonal path); sim validates connectivity, slope/water, and treasury, deducts cost, and records `roadBuiltTick` on each new lane tile so the renderer can play the tile-by-tile settle animation.
+- `Designate { tiles, kind }` — `homes | work | green`. Homes and Work require road frontage (within 1–2 tiles); Green is allowed on open meadow and deducts a small planting cost.
+- `Clear { tiles }` — Must protect immutable valley landmarks (`country` road, `bridge`, and the `Old Mill`) or follow the [simulation model](/world/model/) §5 condemnation semantics for occupied private buildings.
+- `Undo` — 10-second undo window for recent public-realm actions (`canUndo` boolean exposed in `ViewFrame`).
+- `SetSpeed { speed: 0 | 1 | 3 }` and `SetTimeOfDay { normalized }` (optional dev/inspection helper).
+
+### Interactive Previews (`previewRoad`, `previewDesignate`)
+The road and designation tools rely on synchronous, side-effect-free preview queries while dragging so the player sees exact valid/invalid tiles, road-connection errors, and purse cost *before* releasing the mouse. In M2, either:
+1. Run a lightweight deterministic preview helper on the main thread from the cached `TileData[]` snapshot, **or**
+2. Expose a fast non-mutating `preview_*` query on the WASM worker (budget &lt; 1 ms).
+
+### ViewFrame & Dirty Versioning
+- `terrainVersion` and `buildingVersion` integers let the renderer avoid rebuilding terrain/road/building meshes on ticks where only trips or time-of-day advanced.
+- **Trips (`TripView`)**: Sent with `path: TileCoord[]`, `departTick`, `arriveTick`, `kind` (`walker | cart`), and household `garmentColor`. The renderer interpolates positions smoothly every frame without streaming per-tick coordinates.
+- **Honest lighting (I11)**: `BuildingView.lit` must be set by the sim (true only when occupied and dusk/night). The renderer never invents lit windows.
+- **Accretion**: `BuildingView.stage` (`0=site, 1=base, 2=accreted, 3=mature`) + `additions[]` + stable `seed` ensure a building visibly grows in place rather than swapping meshes.
+
+### Inspection (`inspect(EntityRef)`)
+- Every clickable mesh carries `userData.entityRef` (`building`, `trip`, `tile`, or `landmark`).
+- `inspect()` returns structured facts (`title`, `subtitle`, `badge`, `summary`, signed `factors: [{ label, sign: '+'|'-'|'~' }]`, `history: string[]`, and `worldPos: TileCoord` for anchoring the contextual card). In M2, prose templates can live in `web/src/ui` keyed by sim `template_id` + `Decision` factors.
+
+## 3. Geography & Pathfinding Requirements
+- **Strict 4-connectivity on roads:** Any diagonal step in a road curve (e.g., country road entering the valley) must include the orthogonal corner tile so BFS/A* pathfinding from `WEST_GATEWAY` to player-built lanes always succeeds.
+- **Bridge & Mill alignment:** Compute `BRIDGE_TILES` and `OLD_MILL_TILE` from the river centerline function so piers stand in water and the mill's waterwheel dips into the riverbank.
+- **Fixed-point elevation:** `TileData.height` is currently a float in the fixture; in M2, export integer elevation (e.g., millimeters or `i16` scaled by 1/100) and convert to float only inside `web/src/bridge/`.

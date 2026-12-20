@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Simwhere — Studio C (Contemporary Isometric Pixel Art)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%; height: 100%; overflow: hidden;
+        background: #1f2829;
+        font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        user-select: none; -webkit-user-select: none;
+      }
+      #viewport {
+        display: block; width: 100%; height: 100%;
+        image-rendering: pixelated; image-rendering: crisp-edges;
+        cursor: grab;
+      }
+      #viewport.dragging { cursor: grabbing; }
+      #viewport.hovering { cursor: pointer; }
+      #hud { position: fixed; inset: 0; pointer-events: none; }
+      #hud.hidden, .hidden { display: none; }
+      .card {
+        pointer-events: auto; position: fixed; left: 16px; bottom: 16px; max-width: 280px;
+        background: rgba(244, 236, 218, 0.96); color: #2c2824;
+        border: 2px solid #494037; box-shadow: 4px 4px 0 rgba(20, 24, 28, 0.45);
+        padding: 10px 12px; font-size: 11px; line-height: 1.4;
+      }
+      .card-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+        border-bottom: 1px solid #bfb39c; padding-bottom: 4px; margin-bottom: 6px;
+      }
+      .card-id { font-weight: 700; font-size: 12px; color: #2d608e; letter-spacing: 0.04em; }
+      .card-close { background: none; border: none; color: #6f6457; font: inherit; cursor: pointer; padding: 0 2px; }
+      .card-close:hover { color: #2c2824; }
+      .card-name { font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+      .card-meta { color: #5c5347; margin-bottom: 4px; }
+      .card-sig { color: #3f4b3c; font-style: italic; }
+      .time-pill {
+        pointer-events: auto; position: fixed; right: 16px; bottom: 16px;
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(34, 40, 44, 0.88); color: #ede3cf;
+        border: 2px solid #59554d; box-shadow: 3px 3px 0 rgba(12, 16, 20, 0.5);
+        padding: 6px 10px; font-size: 11px;
+      }
+      .time-pill input[type='range'] { width: 96px; height: 4px; accent-color: #e6b85a; cursor: pointer; }
+      .time-label { min-width: 44px; text-align: right; letter-spacing: 0.04em; color: #f0dba6; }
+    </style>
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+    <div id="hud">
+      <div id="selection-card" class="card hidden" role="status" aria-live="polite">
+        <div class="card-head">
+          <span class="card-id" id="card-id"></span>
+          <button class="card-close" id="card-close" title="Close">×</button>
+        </div>
+        <div class="card-name" id="card-name"></div>
+        <div class="card-meta" id="card-meta"></div>
+        <div class="card-sig" id="card-sig"></div>
+      </div>
+      <div class="time-pill" title="Time of day (N to cycle)">
+        <span id="time-icon">☀</span>
+        <input id="time-slider" type="range" min="0" max="1" step="0.005" value="0.5" />
+        <span class="time-label" id="time-label">12:00</span>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

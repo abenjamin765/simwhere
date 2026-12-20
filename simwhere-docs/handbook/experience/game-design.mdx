@@ -1,0 +1,192 @@
+---
+title: Game design
+description: "Core loop, player reach, discovery, and the first playable."
+---
+
+<DesignStatus value="decided" />
+
+> Status markers: **Decided** · *Hypothesis* (to be validated by playtest) · *Open* (needs a decision).
+
+## 1. The core loop
+
+```
+ make room  ──▶  people respond  ──▶  the place changes  ──▶  you notice & ask why
+     ▲                                                              │
+     └──────────────────  you respond to what the place needs  ◀───┘
+```
+
+- **Make room:** roads, land designations (homes, work, green), and later civic places.
+- **People respond:** households and businesses decide for themselves whether to come, stay, move or leave, and they have reasons.
+- **The place changes:** buildings rise and grow, streets get busier, corners turn into shops, and some things decline.
+- **Notice & ask why:** you watch, click anything, and get the real causes.
+- **Respond:** you fix a need, try an idea, or just enjoy it.
+
+The loop runs at every scale. At first it's one family who can't find work. Decades later it's a district whose rents are pushing out the artists who made it popular.
+
+## 2. The player's reach: steward, not puppeteer
+
+**Decided** (see [Vision](/vision/) → *The player's role*). The player changes **conditions**. Inhabitants make **choices**.
+
+| The player **controls** | The player **influences** | The player **never controls** (core game) |
+|---|---|---|
+| Roads, bridges, public works | Where households choose to live | Which household moves in, stays or leaves |
+| Land designations (Homes, Work, Green) | What businesses open, and where | Who opens a shop, or what it sells |
+| Civic buildings (schoolhouse, later services) | Desirability, rents, commutes | Who takes which job |
+| Policies, levies, budget *(later)* | Growth rate and character of districts | Names, relationships, life events |
+| Naming (only when inhabitants ask) | | |
+
+Design consequences:
+- **Disappointment is part of the design.** Paint Work land and nobody may come. Build a lovely park and a family may still leave for a better job elsewhere. The inspector always explains why, so the player feels informed rather than ignored.
+- **Requests come from inhabitants, not from a quest system.** "Wishes" are aggregated real needs, and the player is free to ignore them.
+- **Founder → mayor → planner → guardian** happens through the situation, with no title changes:
+  - *Founder:* the first roads, the first families. Everything is new.
+  - *Mayor:* a treasury to balance, wishes to answer, the first departures.
+  - *Planner:* districts, networks, land value. Shaping growth rather than starting it.
+  - *Guardian:* preserving history and character across generations. Dealing with decline, heritage and renewal.
+- **Deputies** (delegation, later) are appointed by the player to manage parts of the public realm. They are inside the player's sphere of control and never command inhabitants.
+
+### Sandbox tools (optional)
+The **Sandbox** is a separate, clearly marked toolset. It's off in the toolbar by default and switched on in settings or with a gesture from the Drawer. It offers god-like freedom: free terraforming, unlimited funds, instant construction, summoning newcomers at the gateway, weather and events.
+
+The Sandbox keeps the simulation's integrity intact:
+- Sandbox actions change the *world* (terrain, money, time, events, arrivals at the gateway). Every inhabitant still decides for itself how to respond.
+- They run through the same rules, so invariants hold. A summoned family still chooses its home and may still leave.
+- The few direct interventions (e.g. "move this family here") are labelled as **steward intervention** in that household's decision record and in the Chronicle. The game never pretends an intervention was a choice.
+- A place that has used the Sandbox is marked as such (a small seal on the save and the Chronicle). It is never penalised, just honest about its history.
+
+## 3. Discovery and progression
+
+**Decided:** Progression is driven by the *situation*, not by unlocks.
+
+| The city produces... | ...which reveals |
+|---|---|
+| Adults with no local work (commuting off-map) | The meaning of *Work* land |
+| Children | Schoolhouse |
+| Land across the river that families want | Bridge |
+| Nuisance next to homes (noise, smoke) | Desirability as a visible concept |
+| Busy corners | Emergent shops (not zoned) |
+| ~15 households | Naming the settlement, the Chronicle |
+| *(later)* Congestion, dark streets, fires, crowded schools | Overlays, utilities, services, budgets |
+| *(later)* Repetitive management | Deputies (delegation) |
+
+Rules:
+- A new tool or view shows up **next to the thing that needs it**. The player isn't sent to find it in a menu.
+- Nothing is hidden behind a level number. An expert can open the full steward toolbox (the "Drawer") at any time. It's simply never pushed on anyone. Sandbox tools are separate from the Drawer (see §2).
+- No tutorial pop-ups. Guidance comes from the world: a family's thought, a figure standing at an empty lot, a toolbar token appearing with a soft chime.
+
+## 4. Approaches considered for the first playable
+
+We looked at four different ways to build the smallest experience that captures the soul of the game.
+
+### A. "The Valley": living hamlet sandbox ✅ selected
+A small handcrafted valley with a country road, a river and an abandoned mill. Five tools. You build a road and paint land, and named households arrive, find work, open shops and sometimes leave. You can inspect everything. It ends with the player naming the settlement.
+- **Teaches:** whether *watching people respond* is delightful; whether explanations make cause and effect satisfying; whether persistent identity creates attachment.
+- **Compelling because:** the open-ended creation and the surprise of emergence (the unplanned bakery, the mill reopening).
+- **Cost:** Medium. Needs a real (small) sim, renderer, inspection and walkers. Every system involved is one the final game needs.
+
+### B. "The Toy Table": reactive construction toy
+Townscaper-like, with no economy. You paint land and it shapes itself into charming buildings that respond to their neighbors. People wander around for atmosphere.
+- **Teaches:** whether the art and construction feel right.
+- **Weakness:** says nothing about whether the *simulation* is lovable. The risk is we build a beautiful toy and only learn later that the core loop doesn't work.
+- **Cost:** Low–medium, and mostly art and tech.
+
+### C. "The Inherited Town": diagnostic scenario
+You take over an existing village with a problem: the mill is closing and families are leaving. Fix it.
+- **Teaches:** whether explanation-driven diagnosis is fun, and gives strategic depth early.
+- **Weakness:** no blank-canvas creation, it feels like a puzzle, and it needs authored content. The "make room and watch" magic is missing.
+- **Cost:** Medium, plus scenario authoring.
+
+### D. "A Hundred Years of One Street": time-lapse chronicle
+One street, with the decades passing quickly. You make occasional choices and watch buildings accrete and families come and go.
+- **Teaches:** whether long-horizon history and persistent identity create emotional attachment.
+- **Weakness:** thin agency, closer to a screensaver than a game.
+- **Cost:** Medium, and needs mature accretion/aging systems early.
+
+**Decision:** Build **A**. It's the only option where every system is load-bearing for the final game, and it tests the riskiest claim: that a small, honest simulation of people can be as delightful as building. We borrow from the others: B's construction feel (road and growth animations must be toy-like), C's diagnosis (the first departure), and D's history (Chronicle, the mill's identity).
+
+## 5. The first playable: "The Valley"
+
+### Setting
+- A 48×48-tile valley on a wooden plinth. A river winds through it under an old stone bridge. There's a gentle hill, a forest edge and meadow.
+- A **country road** crosses the map from edge to edge. It's the link to the outside world: carts pass through, and newcomers and goods arrive along it.
+- The **Old Mill**, abandoned, sits by the river near the road. It's a persistent object with a short history already written ("Built Year −62. Closed Year −9 when the miller's family moved to the coast.").
+- The land across the river can only be reached over the narrow old bridge. A proper second bridge is expensive (see the hook at minute 10).
+
+### Tools (five tokens, bottom-centre, handmade-looking)
+| Token | Action | Cost |
+|---|---|---|
+| Road | Click-drag from any road. Snaps to the grid, previews the route, shows the cost while dragging. | Per tile |
+| Homes | Paint lots along roads. | Free (people build) |
+| Work | Paint lots along roads for workshops. | Free |
+| Green | Paint trees or a small park. | Small |
+| Clear | Remove things. Ten seconds of undo always available. | Free / refund |
+
+The default cursor is **Look**: hovering highlights, clicking inspects. Time controls are a small clock: pause, 1×, 3×. Money is a small purse with a number. Nothing else is on screen.
+
+**Situational token:** *Schoolhouse* appears when the first children live in town. *Bridge* appears when families start wanting land across the river.
+
+### Simulation scope (first playable)
+- Households of 1–5 named people (adults and children). Individually simulated, max ~100 households.
+- Homes and workshops develop on painted lots with road access when there is demand. Buildings **accrete** over time: cottage → porch/extension → second storey.
+- Adults look for work: a local workshop, the reopened mill, or off-map along the country road (a long commute they dislike).
+- **Emergent shops:** a home lot on a busy corner may grow a ground-floor shop (bakery, grocer, tavern) when foot traffic and resident demand are high enough. The player cannot zone shops. *Hypothesis:* players will find this a delightful surprise and not a frustration.
+- Desirability comes from road access, greenery, nuisance (workshops nearby), commute and amenities (shops, school).
+- Households decide to arrive, stay or leave based on scored factors. **Every decision stores its top factors** for inspection.
+- Treasury: roads and the school cost money, and households and businesses pay a small seasonal levy. The budget is mild and it should be very hard to go broke in the first ten minutes.
+- Time: day/night and seasons. *Hypothesis:* 1 game day ≈ 30 real seconds at 1×, 1 season = 10 days.
+
+### The first ten minutes
+
+| Time | Player sees | Player does | World responds |
+|---|---|---|---|
+| 0:00 | Dawn. The camera drifts slowly over the valley. Mist on the river, birds. A cart rolls along the country road and leaves. Five tokens fade in. | Nothing yet. | Silence and a bit of curiosity. The Road token sways slightly. |
+| 0:30 | The Road token is the obvious thing to try. | Drags a road off the country road. | The road lays itself tile by tile with a soft crunch and dust. A cost preview follows the cursor. No dialog box. |
+| 1:00 | Chalky lot outlines appear along the new road when the Homes token is held. | Paints homes. | Within seconds a cart with a family comes down the country road. A scaffold goes up and a cottage rises. A small banner says "The Moreau family has arrived." |
+| 2:00 | Several families. In the morning some adults walk *out of town* along the country road. | Clicks a walker. | "Inès Moreau · walking to work in Holloway, 40 min each way. Would rather work closer to home." *(first explanation, unprompted)* |
+| 3:00 | The player makes the connection. | Paints Work lots, or a road near the mill. | A carpenter's workshop opens. If the road reaches the mill: **"Hale & Daughters reopened the Old Mill."** The waterwheel starts turning. Commuters now walk *to* it. |
+| 4:30 | First night. Windows light up one by one, but only homes where someone is in. Lanterns at the workshop door. | Usually pauses to look. | The toy-village-at-night moment. Crickets. |
+| 5:30 | Morning. A striped awning has appeared on a corner house where two paths cross. | "I didn't build that." Clicks it. | "Corner Bakery · opened by Tomas Okafor. Lots of people pass here each morning, and nobody nearby sells bread." A small queue forms at dawn. |
+| 6:30 | A family is loading a cart. | Clicks it. | "The Lindqvists are leaving: sawdust and noise from the workshop next door (−), rent is fine (+), work is close (+)." The cart leaves. **The player learns desirability by watching a loss.** |
+| 7:30 | Children playing in the street on weekdays. A Schoolhouse token appears with a soft chime. | Places a schoolhouse. | Next morning children walk to it. A bell. The households' "wishes" change. |
+| 9:00 | ~15 households. A small gathering at the crossroads. | The inhabitants ask (the only prompt so far): "The townsfolk would like to name this place." Types a name. | A signpost is raised at the road entrance. The Chronicle opens on its first page: a short, real history of the last few minutes in hand-lettered style. |
+| 10:00 | Families gather at the riverbank looking across. Inspecting one: "Wishes there were room to grow, the meadow across the river is lovely." The Bridge token appears and costs more than the purse holds. | Speeds up time to save, or keeps building. | **The want:** a bridge, the land beyond, the first spring. |
+
+### What the player understands without instruction
+- Roads connect to roads. Painted land invites people. People need work. Nuisance drives people away. Busy places attract shops. Every object can be clicked.
+
+### What surprises them
+- Families have names and reasons. The mill comes back to life. A shop appears that they didn't place. A family leaves and tells them why. The town has a history they didn't write.
+
+### What makes them continue
+- An unmet want (the bridge, the meadow), attachment to specific families, curiosity about the next season, and the pleasure of watching.
+
+## 6. Moments that must feel exceptional
+
+These get disproportionate polish. If any of them feels flat, the milestone isn't done.
+
+1. **The first road:** tactile, instant, satisfying sound and motion. No lag, no dialog.
+2. **The first arrival:** a cart, a name, a house rising. It must feel like *someone came*.
+3. **The first night:** lit windows that mean something.
+4. **The unplanned shop:** emergence the player didn't author, with a clear "because".
+5. **The first departure:** a loss that teaches, without blame or alarm.
+6. **The naming:** ownership turns into attachment, and the Chronicle shows this place has a story.
+
+## 7. Beyond the first playable (direction, not specification)
+
+- **Seasons and years:** aging, births, deaths, households forming and splitting, building aging and renovation, abandonment and reuse.
+- **Town scale:** utilities as visible networks, services with real coverage, land value, taxes and budgets, overlays painted onto the model.
+- **Neighbourhood identity:** districts emerge with names and character (the "Mill Quarter") from what actually happened there.
+- **Deputies:** delegable roles over the public realm (Treasurer, Roads, Utilities) with legible policies the player can read and override.
+- **Region:** neighbouring places, trade and migration, at Civilization-like strategic depth over centuries.
+
+## 8. Open questions
+
+- *Open:* Can the player choose a different valley/seed in the first playable, or only the handcrafted one? (Leaning: one handcrafted valley, plus a seed option for testing.)
+- *Open:* Is there a failure state? (Leaning: no game over. Decline is a story, not a loss.)
+- *Hypothesis:* The naming moment at ~15 households lands at about 9 minutes for a typical player. Tune by playtest.
+- *Hypothesis:* Three land types (Homes, Work, Green) are enough for the first hour. Shops stay emergent.
+- *Open:* Which sandbox tools ship in the first playable. (Leaning: none player-facing; a developer sandbox panel only, built on the same command path.)
+- *Hypothesis:* Players accept "I can't place a bakery" once they've seen one emerge. Watch for frustration in playtests.
+- *Open:* How much text is acceptable for a non-reader? Inspection uses short sentences plus icons. Is that enough for a 7-year-old?
+
+<RelatedDecisions ids={["D-002", "D-003", "D-004", "D-012"]} />

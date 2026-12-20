@@ -1,0 +1,93 @@
+---
+title: Art direction
+description: "A living architectural miniature: crafted, inhabited, legible."
+---
+
+<DesignStatus value="decided" />
+
+> Status markers: **Decided** · *Hypothesis* · *Open*. The city is the star. Everything else serves legibility and warmth.
+
+## 1. The idea: a living architectural miniature
+
+The world is a **handcrafted model on a table**: the kind an architect, a model-railway enthusiast or a patient grandparent might build. It sits on a finite wooden plinth with a visible cut edge of soil and rock. It's lit like a real object in a real room, and it is *inhabited*.
+
+Three words: **crafted, inhabited, legible.**
+
+## 2. Pillars
+
+1. **Legibility first (classic isometric heritage).** Fixed-angle orthographic camera with four 90° rotations and smooth zoom. Every object reads clearly at gameplay zoom: silhouettes, distinct roof colours by use, clear road and lot edges. *Decided:* orthographic projection, ~30° elevation (*Hypothesis* on the exact angle).
+2. **Handcrafted materials, not polygons.** Surfaces suggest painted wood, plaster, card, felt meadows, clay roof tiles and glassy resin water. Soft bevels and slight irregularity: rooflines not perfectly level, windows not perfectly aligned, trees each a little different. Never flat-shaded faceted low-poly.
+3. **Warmth of imperfection.** Lived-in detail: washing lines, a cart left out, worn paths across grass where people actually walk (driven by the foot-traffic field), weathering that follows a building's real age and condition.
+4. **Modern light, gently used.** A warm key light that moves with the time of day, soft shadows, ambient occlusion, subtle bloom on windows and lanterns, seasonal colour grading. Optional gentle tilt-shift at close zoom. Effects scale down on weak hardware without losing legibility.
+5. **Motion is information.** Walkers, carts, smoke, a turning waterwheel, the queue at the bakery. Activity tells the player the city is working before any number does.
+6. **Information painted onto the model.** Overlays are light, mist and tint *on the miniature*, not charts on top of it: desirability as warm/cool ground wash, nuisance as faint haze, foot traffic as brightness on paths, wishes as small icon "thoughts" above homes when hovered.
+
+## 3. Buildings: procedural, accreting, persistent
+
+**Decided:** buildings are generated from a small set of **parametric architectural grammars** (cottage, terrace, workshop, mill, shopfront, civic), seeded by the building's ID. The same building always looks the same, and it changes only through its history.
+
+- **Accretion:** additions (porch, lean-to, extension, extra storey, shopfront, awning, chimney) attach to an existing form. Growth reads as *the same house, improved*. It's never a swap.
+- **Identity cues:** each building has a stable seeded palette offset, door colour and small signature detail so players can recognise "the Moreau house" across years.
+- **States are visible:** construction site (scaffold, timber stacks), occupied (curtains, lit windows at night), vacant (dark, closed shutters), condemned (notice on the door), abandoned (boarded, overgrown, slight desaturation).
+- **Regional style** is a parameter set (materials, roof pitch, palette). The first valley uses one original vernacular: warm plaster, timber, clay tiles and stone foundations, not tied to any one real country.
+
+*Hypothesis:* 4–6 grammars with ~30 parts each give enough variety for the first playable.
+
+## 4. People
+
+- Tiny figures (~1/3 of a storey tall), stylised like painted model-railway figures: readable silhouette, a coloured garment from the household's palette, simple bobbing walk.
+- At far zoom, people become soft moving dots of colour along paths. Motion stays even when detail drops away.
+- Carts mark arrivals and departures, loaded with belongings (arrivals: full; departures: full and heading out).
+- **Every figure is a real person on a real trip** ([simulation model](/world/model/) I11). Clicking one opens their inspector.
+
+## 5. Time, light and season
+
+- **Dawn:** mist on water, long shadows. **Day:** warm and clear. **Dusk:** amber, windows light one by one. **Night:** blue ambient, warm windows and lanterns, the miniature at its most charming.
+- Seasons shift the palette of the felt meadow and trees: spring blossom, summer green, autumn ochre, winter frost (snow *Hypothesis* for later).
+- The plinth edge and the "table" beyond it stay softly lit and dark-neutral, framing the world without distracting from it.
+
+## 6. Interface
+
+- **Minimal chrome.** Five tool tokens that look like objects (a little road tile, a house stamp, a hammer, a tree, a brush/eraser), a small clock and a small purse. No top bar of numbers.
+- **Inspector cards** look like handwritten tags or index cards anchored to the clicked object, with short sentences, small icons and factor chips (+/−).
+- **Chronicle** is a hand-lettered ledger/book with dated entries and small vignettes.
+- **Sandbox tools** use a visually distinct treatment (e.g. a brass/wax-seal motif) so their nature is always clear.
+- Typography: one warm humanist serif for headings/Chronicle, one clean sans for numbers and labels. Original or open-licensed fonts only.
+
+## 7. Sound (direction only)
+
+Ambient and diegetic: birds, river, distant carts, a workshop's hammering, the school bell, crickets at night. Soft, tactile UI sounds (wooden clicks, a paper rustle). Music is sparse and acoustic, and leaves room for the city.
+
+## 8. What we avoid
+
+- Generic low-poly asset-pack look: faceted spheres, flat primaries, uniform cubes.
+- Sterile architectural renders: grey, empty, perfect.
+- Dashboards: number bars, panels covering the world, notification stacks.
+- Hyper-realism: it costs too much, loses legibility, and fights the miniature idea.
+- Imitation of any specific game's assets, UI or branding.
+
+## 9. References (for mood, not for copying)
+
+Architectural and museum dioramas; model railways and their painted figures; paper and card models; Townscaper's tactile reactivity; SimCity 2000's isometric legibility and plinth-like land edge; Studio Ghibli townscapes for warmth; tilt-shift photography of real towns; illustrated maps and almanacs (for the Chronicle).
+
+## 10. Evaluation criteria (apply to every visual milestone)
+
+| Test | Pass |
+|---|---|
+| **Screenshot test** | With the UI hidden, a random frame is something you'd want as a wallpaper. |
+| **Squint test** | Blurred at 25%, homes, work, roads, water and green are still distinguishable. |
+| **Ten-second read** | An unfamiliar viewer can say what's happening in a frame (e.g. "people are going to work") within 10 s. |
+| **Recognition** | Testers can find "their" family's house again after 5 minutes away. |
+| **Night test** | The night scene alone communicates where people live and where activity is. |
+| **Performance** | ≥ 50 fps at 1080p on integrated-GPU baseline (see [Architecture](/architecture/) §7) with full prototype population. |
+| **Not-generic test** | Shown alongside 3 asset-pack city builders, testers pick ours as "handmade". |
+
+## 11. Validated findings & open questions (updated after M1 visual studies)
+
+- **Validated (M1):** **Museum Architectural Miniature** (beveled walnut plinth with geological strata cut-edge, orthographic projection at ~33° elevation, sculpted multi-lobe model trees, hand-textured plaster/clay/stone) outperformed both *Illustrated Storybook* (parchment backdrop fought dusk/night contrast) and *Continental Model Railway* (perspective horizon softened night drama and conifer cones risked generic low-poly silhouettes). See [visual studies](/art-direction/visual-studies/).
+- **Validated (M1):** **Camera rotation:** four fixed 90° isometric steps (`Q`/`E` or toolbar buttons with smooth eased transitions) combined with optional continuous right-drag / Alt+drag orbit gives both crisp construction alignment and effortless tactile inspection.
+- **Validated (M1):** **Stylised ink outlines** (tested in Study B via edge geometry) added visual noise on small close-up details without custom depth-normal shaders; deferred in favour of strong value/material contrast and soft PCF shadows.
+- **Validated (M1):** **Procedural canvas textures** (limewash plaster, clay tiles, slate, limestone, oak timber, walnut, strata, felt meadow, gravel) achieved convincing handcrafted micro-detail at zero asset download cost; a small hand-painted atlas can layer on top in M2–M3 for bespoke hero props.
+- *Open:* Seasonal palette shifts (spring blossom, autumn ochre, winter frost) and how the plinth boundary transitions at town/region scale in M5+.
+
+<RelatedDecisions ids={["D-010", "D-011"]} />

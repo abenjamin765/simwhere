@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232f5578'/><path d='M3 9l5-5 5 5v4H3z' fill='%23efe6d2'/></svg>" />
+    <title>Studio B — The Living Architectural Model (Mill Road &amp; Orchard Lane)</title>
+    <style>
+      :root {
+        --card-bg: rgba(247, 242, 232, 0.92);
+        --card-ink: #2c2620;
+        --card-muted: #6c6154;
+        --card-rule: rgba(68, 56, 44, 0.2);
+        --accent: #355d7e;
+        --hud-bg: rgba(26, 25, 24, 0.62);
+        --hud-ink: #f3ede2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #232629;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        color: var(--hud-ink);
+        user-select: none;
+      }
+      #viewport {
+        position: fixed;
+        inset: 0;
+        cursor: grab;
+      }
+      #viewport:active {
+        cursor: grabbing;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #hud-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      #hud-root.hidden {
+        display: none;
+      }
+      .time-bar {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: var(--hud-bg);
+        border: 1px solid rgba(255, 248, 235, 0.14);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        pointer-events: auto;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      }
+      .time-bar input[type="range"] {
+        width: 112px;
+        height: 4px;
+        accent-color: #d9a760;
+        cursor: pointer;
+        margin: 0;
+      }
+      .time-label {
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.04em;
+        color: rgba(247, 241, 230, 0.9);
+        min-width: 38px;
+        text-align: right;
+      }
+      .time-glyph {
+        font-size: 11px;
+        opacity: 0.85;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: inherit;
+        padding: 0 2px;
+        line-height: 1;
+      }
+      .select-card {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        width: 248px;
+        padding: 12px 14px 11px;
+        border-radius: 3px;
+        background: var(--card-bg);
+        color: var(--card-ink);
+        border: 1px solid var(--card-rule);
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        pointer-events: auto;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 150ms ease, transform 150ms ease;
+      }
+      .select-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .select-card .card-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid var(--card-rule);
+        padding-bottom: 5px;
+        margin-bottom: 7px;
+      }
+      .select-card .card-id {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .select-card .card-close {
+        background: none;
+        border: none;
+        color: var(--card-muted);
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+      .select-card .card-name {
+        margin: 0 0 3px;
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: #211c17;
+      }
+      .select-card .card-meta {
+        font-size: 11px;
+        color: var(--card-muted);
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .select-card .card-chip {
+        padding: 1px 6px;
+        border-radius: 2px;
+        background: rgba(68, 56, 44, 0.08);
+        color: #463b30;
+        font-size: 10.5px;
+      }
+      .select-card .card-sig {
+        font-size: 11.5px;
+        font-style: italic;
+        color: #4f453a;
+        line-height: 1.35;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewport"></div>
+    <div id="hud-root">
+      <div id="select-card" class="select-card" aria-live="polite">
+        <div class="card-top">
+          <span id="card-id" class="card-id">R05</span>
+          <button id="card-close" class="card-close" title="Close">×</button>
+        </div>
+        <h3 id="card-name" class="card-name">Moreau</h3>
+        <div class="card-meta">
+          <span id="card-family" class="card-chip">Country Cottage</span>
+          <span id="card-state" class="card-chip">Established</span>
+        </div>
+        <p id="card-sig" class="card-sig">blue door, sundial on the south wall</p>
+      </div>
+      <div class="time-bar" title="Time of day (N to cycle)">
+        <button id="time-cycle" class="time-glyph" type="button" title="Cycle day / golden / night">☼</button>
+        <input id="time-slider" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Time of day" />
+        <span id="time-label" class="time-label">12:00</span>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
