@@ -1,0 +1,62 @@
+---
+title: Residential diversity and dwelling concepts
+description: Proposed independent housing dimensions and unresolved dwelling model. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+The canonical model has Lots, Buildings, Households, and Businesses. A household has at most one home. A building homes households and houses businesses. Buildings accrete and keep identity. The first playable uses Homes, Work, and Green designations, with cottages, workshops, shops, and a schoolhouse.
+
+Later play may need denser housing, mixed use, landlords, and visible differences among wealth, condition, occupancy, and investment. Those differences must not collapse into a single building level.
+
+This proposal is **not adopted**. It does not introduce a parallel property model or expand M3.
+
+## Proposal
+
+Housing density is independent of household wealth, property condition, settlement maturity, and economic success. A village may contain multi-family housing. A mature city may retain detached homes.
+
+Explore whether a dwelling or occupancy-unit concept is required. Possible relationships, not a schema:
+
+- A property may contain one or more buildings.
+- A building may contain one or more occupiable units.
+- A residential unit may accommodate a household.
+- A commercial unit may accommodate a business or organization.
+- Occupancy may change without changing building identity.
+- Ownership may differ from occupancy.
+
+Whether a dwelling is a persistent object, a specialization of an occupancy unit, or a derived representation remains *Open*.
+
+Function, density, prosperity, condition, occupancy, identity, and history should remain independently composable. A modest home may be well kept. An expensive house may be neglected. Vacancy need not mean abandonment.
+
+Households and owners may invest in properties. Wealth influences choices without determining them. The player does not control routine private improvements.
+
+Density should emerge from land, demand, preferences, cost, capital, access, services, and policy. Planning controls such as density designations, height limits, or approvals are not decided here.
+
+See [Property](/world/property/), [Households](/world/households/), [Construction](/experience/construction/), and [The Living Map](/art-direction/living-map/).
+
+## Consequences
+
+If adopted, later work must extend Lot, Building, Household, and Business rather than invent a second property simulation. I5 still holds: a household has at most one home, and occupancy cannot exceed capacity.
+
+Tenure arrangements should reuse ownership, funding, and operation ideas from [P-011](/decisions/proposals/2026-12-20-emergent-economic-identity/). They should not each become a separate subsystem.
+
+Redevelopment is not a universal upgrade. Displacement, affordability, and architectural history remain part of the story.
+
+## Unresolved questions
+
+These remain *Open*. This proposal does not answer them.
+
+- Should property boundaries be visible during ordinary gameplay?
+- How should the rendering communicate partially occupied buildings?
+- How much individual dwelling detail is necessary?
+- Should interior dwelling condition be simulated?
+- How should prosperity be represented without stereotyping?
+- What distinguishes renovation from replacement?
+- How should residential density emerge?
+- What planning controls should the steward possess?
+- How should ownership and maintenance responsibility be modelled?
+- How much redevelopment and displacement should be simulated?
+
+<RelatedDecisions ids={["D-002", "D-006", "D-007", "D-010", "P-011", "P-017"]} />

@@ -1,0 +1,242 @@
+---
+title: Complexity and progressive scope
+description: Proposed complexity budget, deferred concepts, and what The Valley actually needs. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+*Proposed, not adopted.* See [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/). This page asks whether each concept earns its keep, and what must stay out of the first playable.
+
+Simulation complexity and player-facing complexity are different budgets. A hidden relationship can be worth storing if it produces a visible cart, a closed shop, or an inspectable reason. A new panel is rarely the right way to spend either budget.
+
+## Budget questions
+
+A concept should justify itself:
+
+- Does it create meaningful gameplay?
+- Does it explain an otherwise unexplained outcome?
+- Does it support multiple important scenarios?
+- Does it preserve actor autonomy?
+- Can its consequences be communicated?
+- Does it create disproportionate computational cost?
+- Does it create disproportionate player attention cost?
+- Could a simpler abstraction produce sufficiently similar play?
+
+## Classification
+
+### Fundamental
+
+Already canonical, or necessary to keep the decided game honest:
+
+| Concept | Why it stays |
+| --- | --- |
+| Person, Household | People are the purpose; walkers and families |
+| Lot, Building | Persistent places, accretion, occupancy |
+| Business, Job | Local work, mill, shops |
+| Civic | Schoolhouse as situational public place |
+| Road, Gateway, Trip | Access, migration, honest movement |
+| Decision, history, Chronicle | Explanation and attachment |
+| Treasury, ledger | Public money with causes |
+| Wish, demand, satisfaction | Needs becoming visible and consequential |
+| Command vs decision | Agency split |
+
+### Specialized
+
+Real, but not universal types:
+
+| Concept | Specialization of | Notes |
+| --- | --- | --- |
+| Bakery, mill, workshop | Business | Kind and premises, not a new economy |
+| Schoolhouse | Civic | Later may become an organization |
+| Power company, water utility | Organization + network | Town scale |
+| Railway operator | Organization + connection | Later region |
+| Housing cooperative | Organization + ownership | Collective tenure *Open* |
+| Dwelling | Building occupancy | *Open* under P-017 |
+| Regional actor | Gateway destination | Aggregate only |
+
+### Derived
+
+Compute or read; do not author as objects:
+
+Demand, desirability, foot traffic, satisfaction total, vacancy versus abandonment as a reading of stored state, later property value, neighbourhood character, prosperity, friction, resilience, economic profile, housing availability, most capacity figures.
+
+### Deferred
+
+Useful later; harmful if built now:
+
+Organization as implemented common actor, commitments, explicit goods and materials, household cash economy, utilities, construction labour market, railways, drought and farms, cooperatives, deputies, Gazette, Town Hall, land value, multi-family dwellings.
+
+### Removed from consideration
+
+Do not pursue unless a later proposal reopens them with evidence:
+
+- Universal Actor class
+- Universal numerical utility
+- Need, Opportunity, Capacity, or Event entity frameworks
+- Friction or resilience scores
+- Neighbourhood or prosperity objects
+- Commodity-level economy
+- LLM decisions
+- A second property model
+- Parallel organization simulation beside Business for the first playable
+
+## Concept-by-concept budget
+
+| Concept | Gameplay | Explains | Multi-scenario | Autonomy | Communicable | Compute | Attention | Simpler alternative |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Household | High | Arrival, departure | All | Yes | Cart, names | Low at Valley scale | Low | Population points fail principle 10 |
+| Organization | High later | Shared providers | B, E–H, J | Yes | Premises, workers | Medium later | Low if autonomous | Separate utility sims duplicate work |
+| Dwelling | High later | Multi-family occupancy | C, D, H | Yes | Windows, names | Medium | Low | Building capacity integer may suffice for a while |
+| Commitment | Medium later | Queues, reserved crews | B, F, H | Yes | Unfinished work | Medium | Low | Timed sites suffice for Valley |
+| Goods stocks | Medium later | Shortage, bakery supply | A, G | Yes | Shelves, queues | Medium | Low | Coarse demand suffices for Valley |
+| Water stock | High later | Drought | G | World + actors | Dry wells | Medium | Low if visible | No Valley substitute needed |
+| Collective ownership | Medium later | Cooperative | H | Yes | Shared house | Low–medium | Low | Fake "coop building type" would be a script |
+| Neighbourhood object | Low | Character | Weak | N/A | Names on the map | Low | Medium if managed | Derive from history |
+| Utility AI framework | Low now | Nothing Valley needs | — | Risk | Hidden | High | High | Kind-specific factors |
+
+## Progressive simulation scope
+
+### Already required by the canonical model (The Valley / M3)
+
+World, tiles, roads, gateways, lots, buildings, households, people, businesses, civic schoolhouse, trips, jobs, treasury, decisions, Chronicle, wishes, demand, satisfaction, emergent shops, mill reopening, accretion, desirability, foot traffic.
+
+These are enough for the first bakery as shop emergence, the first departure, and inspectable reasons.
+
+### Clarify before or during Valley implementation, without expanding scope
+
+These are already *Open* or easy to confuse:
+
+- Household income and rent versus coarse affordability
+- Whether "citizen" in UI copy means Person
+- Building capacity versus one household per home in practice
+- Construction as timed sites, not a labour market
+- Business versus later Organization: keep Business for M3
+
+Do not resolve those by importing later ontology objects into M3.
+
+### Useful during later settlement growth (M4–M5)
+
+Aging, household formation, vacancy and reuse, maintenance, construction capacity, organization formation, explicit money, school capacity pressure, first utilities, standing policy, deputies.
+
+Commitments become interesting when builders and providers queue work.
+
+### Mature cities
+
+Dwellings and mixed use, land value, richer tenure, regional connections beyond the country road, specialized services, neighbourhoods as derived identity, economic profile as a reading.
+
+### Speculative
+
+Commodity markets, interiors, crime and disease, full neighbouring-city simulation, forecasting branches, historical eras as rulesets.
+
+## Protecting the first playable
+
+The Valley remains a living hamlet sandbox: five tools, named households, jobs, shops, a mill, a schoolhouse, a Chronicle, and a bridge hook.
+
+This ontology should inform names and future extension points. It should not become a work package to implement Actor, Need, Opportunity, Commitment, or Organization frameworks.
+
+If a Valley behaviour can be explained with Household, Person, Building, Business, Job, Trip, and Decision, use those words.
+
+## Director questions and competing approaches
+
+None of the following is decided here.
+
+### Shared actor abstraction?
+
+- **A. No shared type.** Household and Organization remain distinct. Shared mechanisms only.
+- **B. Interface only.** Both can employ, hold money, and decide, without a stored Actor.
+- **C. Stored Actor.** Simpler queries, weaker meaning, agency risk.
+
+*Leaning for documentation:* A or B. C is the premature abstraction.
+
+### Which needs are explicit?
+
+- **A. Only wishes, demand, and satisfaction** until a later system needs more.
+- **B. A small named need set:** housing, work, food, school, later water, power, care.
+- **C. Open-ended need objects.**
+
+*Leaning:* A for Valley; B when town services appear. C is out of budget.
+
+### Which resources are conserved?
+
+- **A. Treasury only**, as today.
+- **B. Treasury plus household and organization money**, when cash exists.
+- **C. Also coarse goods, materials, water.**
+- **D. Full conservation including labour-hours as stock.**
+
+*Leaning:* A now; B with real money; C when shortage stories need stocks. Labour-hours should renew, not stockpile.
+
+### Commitments as first-class objects?
+
+- **A. Relationships only.**
+- **B. Commitment records for reserved future work.**
+- **C. Negotiated contracts.**
+
+*Leaning:* A for Valley; B when construction and leases need queues. C later if ever.
+
+### Service versus good
+
+- **A. Working distinction** as on the mechanisms page.
+- **B. Everything is a service loop**, including bread.
+- **C. Everything is a commodity.**
+
+*Leaning:* A. B hides stocks. C overbuilds the economy.
+
+### Financial detail
+
+- **A. Coarse affordability** (current leaning).
+- **B. Household cash, wages, rent.**
+- **C. Full books for every business.**
+
+*Leaning:* A for Valley; B when mill closure and rent must be inspectable; C only if B cannot explain closures.
+
+### Organization formation and dissolution
+
+Keep [P-010](/decisions/proposals/2026-12-20-organization-formation/) origins. Dissolution should release jobs and keep history. Whether Valley businesses later migrate to Organization remains *Open*.
+
+### Relationship identity
+
+- **A. Store relationships as fields** (home, job) plus Decision history.
+- **B. Give long-lived relationships their own IDs** when tenure, contracts, or disputes need them.
+
+*Leaning:* A until inspection or history cannot be answered from fields and Decisions.
+
+### Collective ownership
+
+- **A. Organization owns; households are members.**
+- **B. Shared ownership shares on the property.**
+- **C. Cooperative as a special building type.**
+
+*Leaning:* A, reusing P-011. C is a script. B may be needed if membership and title diverge.
+
+### Derived economic conditions
+
+Prosperity, land value, neighbourhood character, and economic identity should be derived. Which of them the player ever sees remains an attention question ([P-015](/decisions/proposals/2026-12-20-attention-and-intervention/)).
+
+### Simulation versus abstraction boundary
+
+Simulate what the player can care about and inspect: named households, persistent buildings, real trips, real jobs. Abstract neighbouring cities, distant markets, and later sampled crowds. Never invent walkers or causes.
+
+### Required before The Valley?
+
+Required: the canonical model.
+
+Not required: this ontology as implemented types, organizations, dwellings, commitments, goods stocks, utilities, cooperatives, railways, drought.
+
+Useful before Valley implementation: agreed names, so later pages stop inventing synonyms.
+
+## Risks of premature abstraction
+
+- Building a framework before the bakery, mill, and first departure are delightful
+- Collapsing Household and Business into Actor and losing the agency split
+- Adding commitment and goods machinery to explain M3 shops that already work
+- Treating this glossary as a schema migration
+- Expanding M3 because a later scenario is interesting
+
+## Assumptions
+
+- The canonical simulation model remains authoritative.
+- Later proposals stay unadopted until the director records them.
+- No experiments were run for this ontology. Scenario coverage is conceptual.
+- Integer determinism, inspectable factors, and inhabitant-owned state remain binding.
+
+<RelatedDecisions ids={["D-004", "D-006", "D-007", "D-008", "P-001", "P-010", "P-011", "P-017", "P-018"]} />

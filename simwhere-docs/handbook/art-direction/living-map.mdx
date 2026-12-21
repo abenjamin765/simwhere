@@ -1,0 +1,169 @@
+---
+title: The Living Map
+description: Proposed perceptual art direction. Not adopted. Existing miniature decisions remain in force.
+---
+
+<DesignStatus value="proposed" />
+
+*Proposed, not adopted.* See [P-016](/decisions/proposals/2026-12-20-living-map/). [Art direction](/art-direction/), [D-010](/decisions/), and [D-011](/decisions/) remain the recorded direction until the director supersedes them.
+
+## Central proposition
+
+Start with a legible abstract representation. Add character, material, and architectural individuality where they contribute meaning. Simwhere should look like a miniature designed to be read.
+
+The city is still the interface. Recognition, separation, and hierarchy should come from the rendered world first.
+
+## Principles
+
+- Colour communicates meaning before atmosphere.
+- Silhouette communicates function before decoration.
+- Terrain provides negative space.
+- Infrastructure forms continuous, readable networks.
+- Movement communicates activity.
+- Detail is proportional to viewing scale.
+- Lighting enhances form without compromising recognition.
+- Decorative elements must justify their visual weight.
+- Architectural individuality supports emotional attachment.
+- The visual world reflects actual simulation conditions.
+
+## Visual treatment
+
+Explore clean matte surfaces, restrained tactile materials, quiet terrain, simplified sculptural vegetation, distinct architectural colour families, crisp transportation networks, selectively exaggerated proportions, controlled lighting, and little high-frequency texture at gameplay zoom. Richer detail may appear closer in.
+
+Avoid generic low-poly packs, sterile massing, excessive realism, and decoration that hides the city. The world should feel designed.
+
+## Perceptual contrast
+
+Contrast is multidimensional.
+
+**Value.** Infrastructure, architecture, terrain, and water should remain distinguishable in grayscale. Roads should read as continuous systems in dense places.
+
+**Chromatic.** Functions may use colour families as flexible tendencies, not rigid universal assignments. Mixed-use buildings and architectural variety still need to work.
+
+**Silhouette.** Function should remain recognizable without colour or texture alone. Starting hypotheses, not a style catalog:
+
+- Residential: pitched roofs and domestic proportions.
+- Commercial: shopfronts and awnings.
+- Industrial: broad footprints, sawtooth roofs, loading areas, chimneys.
+- Civic: formal entrances, symmetry, towers, public space.
+- Agricultural: barns, fields, fences, open working areas.
+
+**Texture.** Terrain, infrastructure, vegetation, water, and architecture should differ in pattern and visual frequency. Do not give every surface equal detail.
+
+**Spatial.** Residential lots, commercial streets, industrial compounds, civic squares, fields, and transport corridors should have recognizable arrangements.
+
+**Motion.** Pedestrians, deliveries, vehicles, construction, emergency response, and commerce should explain activity. Motion stays grounded in simulation state ([I11](/world/model/)).
+
+## Illustrative palette
+
+These colours are a starting sketch, not approved production tokens.
+
+| Role | Example colour |
+| --- | --- |
+| Terrain | `#EAECE0` |
+| Water | `#9ACBD7` |
+| Vegetation | `#85AB83` |
+| Roads | `#555C62` |
+| Residential | `#D88168` |
+| Commercial | `#438D9C` |
+| Industrial | `#7B8298` |
+| Civic | `#E0B65C` |
+
+The palette may need to shift with season, light, region, condition, and architectural variation. Colour alone cannot carry function.
+
+## Visual hierarchy
+
+Proposed emphasis, from quiet to strongest:
+
+1. Terrain: quiet, broad fields.
+2. Vegetation: recognizable environmental masses.
+3. Infrastructure: crisp, continuous networks.
+4. Architecture: concentrated colour and recognizable silhouettes.
+5. People and vehicles: distinctive moving accents.
+6. Significant activity: contextual emphasis.
+7. Selection and intervention: highest intentional emphasis.
+
+This relates to [P-015](/decisions/proposals/2026-12-20-attention-and-intervention/). Ambient attention lives in terrain, networks, architecture, and ordinary motion. Discoverable attention lives in inspectable condition, occupancy, and identity. Editorial attention may summarize patterns the player has already begun to see. Intervention emphasis belongs to selection and consequential public action, not to every busy street.
+
+## Progressive visual detail
+
+The same persistent world may be represented differently by scale. This is not a level-of-detail implementation prescription.
+
+**Regional view.** Almost cartographic: networks, geography, settlement pattern, districts, major destinations, regional connections.
+
+**City view.** Primary gameplay: function, silhouette, housing density, infrastructure, neighbourhood pattern, meaningful activity.
+
+**Neighbourhood view.** Richer architecture: individual properties, condition, modifications, gardens, people, occupancy, persistent identity.
+
+Invariant across scales: identity of places, continuity of networks, functional family, and honesty to simulation state. Progressively revealed: small modifications, belongings, fine condition, and personal detail. Abstracted at distance: interior incident, tiny props, and high-frequency texture.
+
+## Architectural expression
+
+A building should communicate what it is, how it is doing, and something about who inhabits it. Extend the decided grammars and accretion rules.
+
+Independent dimensions:
+
+| Dimension | Potential visual expression |
+| --- | --- |
+| Function | Silhouette, grammar, semantic colour |
+| Density | Mass, footprint, entrances, dwelling arrangement |
+| Prosperity and investment | Size, additions, amenities, material quality |
+| Physical condition | Maintenance, wear, damage, deterioration |
+| Occupancy | Lighting, belongings, activity, curtains |
+| Identity | Persistent variations and distinctive details |
+| History | Extensions, conversions, repairs, retained original features |
+
+Do not collapse these into one building level or quality score.
+
+Conceptual representation layers, not required implementation components:
+
+1. Base architectural form.
+2. Persistent seeded identity.
+3. Accumulated modifications.
+4. Amenities and property improvements.
+5. Physical condition.
+6. Occupancy and activity.
+
+A modest library of reusable parts can still produce diversity if these layers compose. The same building remains the same building.
+
+## Condition, occupancy, and semantic preservation
+
+Illustrative conditions, not necessarily exclusive states: newly constructed, well maintained, aging, neglected, damaged, derelict, under repair. Signals may include fading, wear, roof damage, irregularity, unmaintained grounds, overgrowth, temporary repairs, and scaffolding. Condition should follow maintenance, exposure, damage, and investment.
+
+Occupancy may be occupied, partially occupied, temporarily unoccupied, vacant, or abandoned. Signals may include lit windows, curtains, belongings, gardens, visitors, deliveries, commerce, boarding, or closure. Vacancy does not immediately imply neglect.
+
+A deteriorating home should still read as residential. Desaturation, night lighting, damage, and seasonal colour must not destroy functional contrast. Night windows already communicate occupancy in the decided direction; Living Map asks that they not recolour a shop as a house, or a vacant renovated building as abandoned.
+
+## Evaluation
+
+Existing tests in [Art direction](/art-direction/) §10 remain. Proposed additions, not validated findings:
+
+| Test | Objective |
+| --- | --- |
+| Grayscale | Separation without hue |
+| Silhouette | Functional recognition without materials |
+| Squint | Broad visual hierarchy |
+| Brief exposure | Rapid neighbourhood comprehension |
+| Peripheral recognition | Recognition without direct fixation |
+| Zoom | Semantic continuity across scales |
+| Density | Recognition in crowded environments |
+| Colour vision | Recognition across colour-vision differences |
+| Night | Hierarchy under low light |
+| Seasonal | Separation despite palette change |
+| Mixed-use | Multiple functions in one building |
+| State recognition | Condition distinct from occupancy |
+| Prosperity recognition | Investment distinct from wealth stereotypes |
+| Persistent identity | Same building across modifications |
+| Emotional attachment | Remembering significant places |
+
+Useful measures include recognition accuracy, response time, category confusion, and property identification. Preliminary thresholds, as *Hypotheses* only:
+
+- In a city-view still, unfamiliar viewers name the main functional categories without overlays.
+- In grayscale, roads remain traceable as networks.
+- After a short absence, testers can find a previously inspected property.
+
+Unfamiliar-viewer recognition tests have still not been run. A laboratory spike in `experiments/living-map/` now provides authored specimens, comparable treatments, and the author's inspection notes. Those notes are not validated human findings. The laboratory remains a proposal instrument: it does not adopt The Living Map, and it does not change the production renderer. Performance requirements, including ≥ 50 fps at 1080p on the integrated-GPU baseline, still apply. The laboratory measurements were taken on an M1 Max and do not prove that bar.
+
+See [visual experiment briefs](/art-direction/visual-specimens/), [Property](/world/property/), and the supplied isometric [references](/art-direction/#9-references-for-mood-not-for-copying). Those images remain mood material, not an adopted style.
+
+<RelatedDecisions ids={["D-010", "D-011", "P-007", "P-015", "P-016", "P-017"]} />

@@ -1,0 +1,61 @@
+---
+id: SIM-0009
+title: Present honest walkers, lit windows, and inspector factors from sim state
+description: M2 honesty requirements. Blocked on worker integration.
+project: PROJ-m2-first-family
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - I11
+  - D-006
+  - roadmap:M2
+dependsOn:
+  - SIM-0008
+capabilities:
+  - typescript
+  - threejs
+  - vue
+  - visual-design
+paths:
+  - web/src/render
+  - web/src/ui
+  - web/src/bridge
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Make every visible walker and lit window traceable to sim state, and show real Decision factors in the inspector.
+
+## Context
+
+M2 acceptance requires that every visible walker and lit window can be clicked and traced to sim state. I11 forbids invented walkers or windows.
+
+## Scope
+
+Trips as walkers or carts, occupancy-tied lighting, inspector cards using sim factors, Old Mill reopening if the sim produces it.
+
+## Out of scope
+
+M3 shops and naming.
+
+## Invariants
+
+I11, I12. Renderer does not invent occupancy.
+
+## Acceptance criteria
+
+- Clicking a walker or lit window resolves to sim inspection data.
+- Night lighting matches occupancy from the sim.
+
+## Required evidence
+
+Recording or screenshots plus inspection traces.

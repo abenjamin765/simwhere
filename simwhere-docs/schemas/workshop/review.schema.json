@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simwhere.workshop.review.v1",
+  "title": "Workshop review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "issue",
+    "reviewer",
+    "created",
+    "verdict",
+    "evidenceConsidered"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^REV-[0-9]{4}$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "issue": { "type": "string", "pattern": "^SIM-[0-9]{4}$" },
+    "reviewer": { "type": "string" },
+    "created": { "type": "string" },
+    "verdict": {
+      "enum": ["accept", "request-changes", "reject", "needs-director"]
+    },
+    "evidenceConsidered": { "type": "array", "items": { "type": "string" } }
+  }
+}

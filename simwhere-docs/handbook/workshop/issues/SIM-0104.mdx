@@ -1,0 +1,57 @@
+---
+id: SIM-0104
+title: Astro project list, issue list, and issue detail
+description: Minimal human inspection of Workshop records. Not a visual redesign.
+project: PROJ-workshop
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/information-architecture
+dependsOn:
+  - SIM-0101
+capabilities:
+  - astro
+  - workshop
+paths:
+  - simwhere-docs
+verification: validation
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Let the director inspect projects, issues, notes, evidence, and reviews on the existing docs site.
+
+## Context
+
+The current catch-all renderer already publishes MDX. This issue may add list pages that read frontmatter. It must preserve existing Handbook pages.
+
+## Scope
+
+Project list, issue list, issue detail showing assignment, notes, evidence, and reviews. Sidebar links.
+
+## Out of scope
+
+High-fidelity visual design. Inbox. Coverage dashboard.
+
+## Invariants
+
+Existing Handbook navigation and build remain intact.
+
+## Acceptance criteria
+
+- A submitted issue can be opened on the site with its notes and evidence visible.
+- `npm run build` succeeds.
+- Existing Handbook routes still resolve.
+
+## Required evidence
+
+Docs build output and screenshots or HTML excerpts of the three views.

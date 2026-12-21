@@ -1,0 +1,59 @@
+---
+id: SIM-0002
+title: Measure remaining M1 visual environments and recommend Tauri or Electron
+description: Complete the untested portion of the M1 performance acceptance.
+project: PROJ-m1-diorama
+status: ready
+priority: high
+type: testing
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - roadmap:M1
+  - architecture
+  - D-009
+dependsOn: []
+capabilities:
+  - typescript
+  - platform
+  - visual-design
+paths:
+  - web/
+  - simwhere-docs/handbook/evidence/performance.mdx
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Measure the M1 diorama in the environments the performance page marks untested, and recommend Tauri or Electron.
+
+## Context
+
+[M1 performance](/evidence/performance/) records Chrome on Apple M1 Max at about 60 fps. Safari, Firefox, Tauri, Windows, Linux, and the integrated-GPU baseline are untested. Architecture §7 requires ≥ 50 fps at 1080p on the integrated-GPU baseline or a switch to Electron.
+
+## Scope
+
+Run the documented benchmark procedure on available remaining environments. Record results and limitations. Recommend a wrapper only if the measurements support it.
+
+## Out of scope
+
+Rewriting the renderer. Adopting art-trial treatments. Building the full desktop shell beyond what measurement requires.
+
+## Invariants
+
+Do not change simulation rules. Presentation stays driven by the existing bridge.
+
+## Acceptance criteria
+
+- Each previously untested environment is either measured or explicitly still unavailable, with the reason.
+- The Tauri versus Electron recommendation is updated from evidence, or remains deferred with cause.
+- Performance page and a Workshop evidence record cite the artifacts.
+
+## Required evidence
+
+Raw measurement files, updated [performance](/evidence/performance/) notes, and FPS figures. Do not invent numbers for unavailable machines.

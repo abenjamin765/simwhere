@@ -1,0 +1,58 @@
+---
+title: Workshop coordination
+description: "Proposed initial concurrency model, its limitations, and when it must evolve."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review.
+
+## The problem
+
+Git does not provide distributed mutual exclusion. Two agents on two clones can both read `status: ready`, both write `claimedBy`, and both believe they succeeded. Local file locks do not coordinate separate machines. Merge detection can expose a conflict after the fact. It does not prevent the double claim.
+
+Workshop must not pretend otherwise.
+
+## Actual initial environment
+
+*Hypothesis*, based on the current repository:
+
+- One primary git remote (`origin`).
+- Work often happens in one local workspace, sometimes with multiple agent sessions.
+- Separate clones and machines are possible because the project is on GitHub.
+- There is no existing coordination service, and this proposal does not add one.
+
+## Recommended initial approach
+
+**Single authoritative workspace for claims.**
+
+1. Claims, releases, and status transitions happen in one designated workspace, or are serialized by pushing to one agreed branch before work begins.
+2. Every issue mutation carries `expectedRevision`. A mismatch fails.
+3. Notes, evidence, and reviews are new files, which reduces edit conflicts.
+4. If two clones still claim the same issue, git merge conflict on `SIM-####.mdx` is the detection mechanism. The second claim is invalid until a human or a later tool resolves it.
+5. Interrupted sessions leave `claimedBy` set. Recovery is explicit release, not timeout.
+
+This is enough if agents share one checkout or if the director serializes claims. It is not enough for unsupervised multi-clone claiming.
+
+## What this does not solve
+
+- Two offline clones claiming the same issue
+- A claim that was pushed after another agent already started work from a stale pull
+- Clock-based expiration across machines
+- Hidden worktrees that never sync
+
+## Evolution criteria
+
+Introduce a shared coordination mechanism only when one of these becomes true:
+
+- Agents regularly claim work from separate clones without a human serializer
+- Double claims occur in practice
+- Interrupted sessions cannot be recovered from the authoritative workspace
+
+The next step, if needed, should still be small: a single claim ledger that must be updated before work starts, for example a required push to `origin` of the issue file, or a tiny lock service. Choose that later, with evidence. Do not build it now.
+
+## Tool implications
+
+`claim_issue` must be atomic inside the authoritative workspace: read revision, check preconditions, write, increment revision. The CLI and MCP server must use that one path.
+
+Hand-editing a claim is allowed only during bootstrap, and only in the authoritative workspace.

@@ -1,0 +1,54 @@
+---
+id: SIM-0110
+title: Add durable Handbook requirement IDs
+description: Blocked on OD-W3. Would edit canonical pages.
+project: PROJ-workshop
+status: backlog
+priority: low
+type: documentation
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+dependsOn: []
+capabilities:
+  - documentation
+paths:
+  - simwhere-docs/handbook
+verification: director
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Give accepted requirements stable IDs that survive heading edits.
+
+## Context
+
+OD-W3. This is a Handbook change and needs director approval before any canonical page is edited.
+
+## Scope
+
+Propose and, if approved, add durable IDs to canonical pages. Update Workshop references.
+
+## Out of scope
+
+Changing requirement meaning.
+
+## Invariants
+
+Decided text stays the same except for added identifiers.
+
+## Acceptance criteria
+
+- Director approves the ID scheme.
+- `validate_workspace` resolves the new IDs.
+- Heading changes no longer break those references.
+
+## Required evidence
+
+Director approval, ID list, validation output.

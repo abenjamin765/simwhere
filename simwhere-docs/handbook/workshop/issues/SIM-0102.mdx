@@ -1,0 +1,58 @@
+---
+id: SIM-0102
+title: Shared read and mutate library with revision checks
+description: One mutation path for later CLI and MCP.
+project: PROJ-workshop
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/tools
+  - workshop/coordination
+dependsOn:
+  - SIM-0101
+capabilities:
+  - typescript
+  - workshop
+paths:
+  - workshop
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Implement the shared library that reads records and applies mutations with `expectedRevision`.
+
+## Context
+
+[Tool contracts](/workshop/tools/) require one library. CLI and MCP must not reimplement rules.
+
+## Scope
+
+Read APIs, claim/release, note and evidence append, revision increment, structured errors.
+
+## Out of scope
+
+MCP transport. Visual design.
+
+## Invariants
+
+W2–W5. Claims are atomic in the authoritative workspace.
+
+## Acceptance criteria
+
+- A stale revision claim fails.
+- A successful claim increments revision and sets `claimedBy`.
+- Notes and evidence are new files.
+
+## Required evidence
+
+Automated tests for claim conflict, illegal transition, and append-only notes.

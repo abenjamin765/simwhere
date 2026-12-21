@@ -1,0 +1,58 @@
+---
+id: SIM-0101
+title: Load and validate Workshop records
+description: First Workshop implementation issue. Blocked until P-019 is accepted.
+project: PROJ-workshop
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/storage
+dependsOn: []
+capabilities:
+  - typescript
+  - astro
+  - workshop
+paths:
+  - simwhere-docs/handbook/workshop
+  - simwhere-docs/schemas/workshop
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Load Workshop MDX records and validate them against the proposed schemas, IDs, references, and cycles.
+
+## Context
+
+See [storage](/workshop/storage/) and [SIM-0101's place in the implementation sequence](/workshop/implementation/).
+
+## Scope
+
+A validator that reads frontmatter, checks schemas, unique IDs, resolvable references, and dependency cycles. Integrate with the docs build or a documented command. No new dependency unless justified.
+
+## Out of scope
+
+CLI claim workflow. Visual Workshop UI. Game code.
+
+## Invariants
+
+Do not change accepted Handbook requirements. Existing Astro pages must still build.
+
+## Acceptance criteria
+
+- Valid representative records pass.
+- A broken reference, duplicate ID, or dependency cycle fails with a structured error.
+- `npm run build` in `simwhere-docs` still succeeds.
+
+## Required evidence
+
+Validator command and output on the current Workshop tree, plus docs build output.

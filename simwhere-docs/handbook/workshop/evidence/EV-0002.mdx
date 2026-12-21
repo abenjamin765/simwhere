@@ -1,0 +1,27 @@
+---
+id: EV-0002
+title: M1 Chrome performance on M1 Max
+description: Index of the existing performance measurement.
+kind: performance
+issue: SIM-0002
+requirements:
+  - roadmap:M1
+  - architecture
+acceptanceCriteria:
+  - At least one measured environment is recorded
+artifactRefs:
+  - simwhere-docs/handbook/evidence/performance.mdx
+  - simwhere-docs/assets/media/benchmarks/chrome-m1max-raw.json
+revision: null
+method: Inspected the published performance page and raw benchmark JSON.
+performer: who-reviewer
+created: 2026-12-20
+---
+
+## Observed
+
+The page reports about 60 fps at 1920×1080 in Chrome on Apple M1 Max for far and near views, and marks other target environments untested.
+
+## Limitations
+
+This is not a new measurement. It does not satisfy the full Architecture §7 matrix. Tauri versus Electron remains undecided.

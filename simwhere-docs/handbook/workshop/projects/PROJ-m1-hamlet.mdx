@@ -1,0 +1,39 @@
+---
+id: PROJ-m1-hamlet
+title: M1 Headless Hamlet
+description: Simulation track of M1. Deterministic headless valley with arrivals, jobs, and departures.
+status: active
+milestone: M1
+requirements:
+  - D-006
+  - D-007
+  - D-008
+  - D-009
+  - roadmap:M1
+  - world/model
+dependsOn:
+  - PROJ-m0-foundations
+openDecisions: []
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Implement the M1 simulation track and demonstrate it headlessly.
+
+## Committed scope
+
+World/tile grid, roads, designations, lots, households arriving from the gateway, homes developing, job matching, departures with Decision records, command log, seeded RNG, state hash, versioned save/load.
+
+## Exclusions
+
+Renderer integration. M3 shops, schoolhouse, wishes, naming, and Chronicle. Later ontology proposals.
+
+## Acceptance
+
+`sim-cli run valley --seed 1 --commands tests/replays/first_road.json --days 20` prints a readable timeline. Golden replay hashes match natively and under WASM. Property tests for I1–I15 pass. A scenario assertion shows off-map commuting without Work land and local work with it.
+
+## Readiness
+
+`crates/` does not exist. No headless evidence exists. The project is not ready.

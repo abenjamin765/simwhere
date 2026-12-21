@@ -1,0 +1,96 @@
+---
+title: Regional connectivity
+description: Proposed transportation connections and lightweight regional actors. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+The first playable already treats the Valley as connected to the outside world. The country road meets off-map **Gateways** such as Holloway. Newcomers arrive there, and adults without local work commute off-map. See the [simulation model](/world/model/) and [regional trade](/systems/regional-trade/).
+
+[P-002](/decisions/) proposes regional outsourcing. [P-010](/decisions/proposals/2026-12-20-organization-formation/) proposes contracted regional providers. This proposal asks how those relationships grow as transportation itself changes.
+
+This is **not adopted**. It does not change The Valley, [D-004](/decisions/), or M3 scope. Connection types are not unlocks ([D-003](/decisions/)).
+
+## Proposal
+
+Transportation determines how people move and how connected a settlement is to the wider world. As connections change, the place may gain access to labour, goods, services, industries, and relationships. Complexity should grow with the situation, not with a technology tree.
+
+A village may thrive indefinitely with a single road. A coastal settlement may develop a port before a railway. Geography, demand, resources, and regional relationships should decide which connections become viable.
+
+### Connection types
+
+These are exploratory types, not mandatory milestones.
+
+| Connection | Potential opportunities | Potential vulnerabilities |
+| --- | --- | --- |
+| Country road | Migration, local commuting, small deliveries | Isolation, limited capacity |
+| Highway | Regional commerce, distribution, larger labour markets | Congestion, through traffic, road dependency |
+| Railway | Bulk freight, passenger travel, industrial development | Rail dependency, infrastructure costs |
+| Port | Maritime commerce, fishing, distant markets | Storms, shipping disruptions |
+| Airport | Long-distance migration, tourism, specialized employment | Noise, operating costs, external economic shocks |
+
+### Gateways as capable connections
+
+The canonical Gateway currently stores a position and a destination name. Later work might extend that object, or a closely related connection record, with conceptual characteristics such as:
+
+- transportation mode
+- connected destinations
+- passenger capacity
+- freight capacity
+- supported goods or services
+- travel time
+- transportation costs
+- reliability
+- operating organization
+- infrastructure dependencies
+- current utilization
+
+These are conceptual characteristics, not a prescribed schema. A connection should enable interactions through its actual capabilities. A road that cannot carry bulk grain should not unlock grain trade by a hidden bonus.
+
+### Regional actors
+
+Neighbouring settlements should have persistent identities without inhabitant-level simulation. Lightweight regional representations might include population and labour availability, economic specialization, goods and resources, service providers, transportation connections, economic conditions, and relationships with the player's settlement.
+
+Regional settlements should act as economic actors. A regional agricultural shortage may affect food prices. A neighbouring industrial downturn may increase migration and labour availability. The simulation remains deterministic and does not require full simulation of every neighbour.
+
+### How infrastructure may originate
+
+Transportation infrastructure may be proposed through municipal investment, private organization proposals, regional partnerships, community initiatives, or contracted infrastructure or services. A regional railway operator might propose extending its network to a town with sufficient freight demand.
+
+The steward may approve land use, contribute funding, negotiate conditions, or decline. Routine transportation operations should continue without micromanagement.
+
+### Local and regional mobility
+
+These layers should share infrastructure and trip concepts without becoming unnecessarily coupled:
+
+- local roads and pedestrian movement
+- local public transportation
+- regional passenger transportation
+- freight and logistics
+- external economic connectivity
+
+A local street jam and a closed regional bridge are related through the road graph and trips. They are not the same problem.
+
+See [Infrastructure](/world/infrastructure/), [Regional trade](/systems/regional-trade/), [Organizations](/world/organizations/), and the [design specimens](/experience/specimens/).
+
+## Consequences
+
+If adopted, later Gateway or connection state would extend the canonical model. It would not replace first-playable gateways. The Valley still begins with a country road and Holloway.
+
+Highways, railways, ports, and airports are later-horizon possibilities. They are not first-playable tools. A settlement that never builds them can still succeed.
+
+Regional actors remain aggregates. Inspecting a neighbouring town must not invent named inhabitants the simulation did not store.
+
+## Unresolved questions
+
+These remain *Open*. This proposal does not answer them.
+
+- How much of the regional world is simulated?
+- How are transportation connections established and negotiated?
+- Can regional infrastructure exist before the player's settlement develops?
+- How do passenger, freight, and local trips share one network without forcing the player to manage logistics?
+- Which regional facts belong in inspection, the Gazette, or the Chronicle?
+
+<RelatedDecisions ids={["D-003", "D-004", "D-006", "P-002", "P-010", "P-013"]} />

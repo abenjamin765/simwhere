@@ -1,0 +1,66 @@
+---
+title: Minimum viable simulation ontology
+description: Proposed shared vocabulary for people, places, resources, needs, and relationships. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+The handbook now describes citizens, households, founding populations, property, organizations, services, employment, economy, construction, regional connectivity, policy, friction, attention, architectural identity, and the Chronicle. Several of those pages name similar ideas with different words: business and organization, home and dwelling, wish and need, job and employment, property and premises.
+
+The canonical [simulation model](/world/model/) remains the first-playable specification. Later proposals already say they must extend that model. This proposal asks whether a small shared vocabulary can explain later richness without a second object model, a universal actor class, or a generalized city framework.
+
+This is **not adopted**. It does not change The Valley, [D-004](/decisions/), [D-006](/decisions/), [D-007](/decisions/), or M3 scope. It does not introduce simulation code.
+
+## Proposal
+
+Treat the living city as persistent identities joined by relationships, acting on recognized needs and visible opportunities, under resource and capacity constraints, with recorded decisions and history.
+
+The proposed reading of the existing model is documented in:
+
+- [Simulation vocabulary](/world/vocabulary/) — glossary and terminology reconciliation
+- [Conceptual object model](/world/object-model/) — identities, relationships, lifecycles, derived conditions
+- [Shared mechanisms](/systems/mechanisms/) — needs, opportunities, decisions, resources, capacity, commitments, organizations
+- [Scenario coverage](/experience/scenario-coverage/) — ten gameplay tests, including gaps
+- [Complexity and scope](/world/complexity/) — complexity budget and progressive simulation scope
+
+Fundamental claims, all *Proposed*:
+
+- Households remain the primary agents. Organizations, if adopted from [P-001](/decisions/), stay a later common actor for businesses, utilities, and civic providers. People, households, and organizations do not collapse into one Actor type.
+- Employment, occupancy, membership, ownership, operation, connection, and supply are relationships. Some need history. Few need their own object identity on day one.
+- Needs and opportunities are conditions an actor can recognize. Wishes, housing demand, and job openings are existing or derived expressions of those conditions.
+- Capacity is usually derived from labour, premises, money, materials, and connections. Occupancy capacity and civic capacity may still be stored where the canonical model already stores them.
+- Decisions remain the inspectable choice records required by [D-006](/decisions/). Commands remain steward or sandbox inputs. Commitments, if later needed, are reserved future obligations, distinct from decisions, transactions, and completed events.
+- Prosperity, neighbourhood character, friction, resilience, desirability, and economic identity remain derived readings of state and history.
+
+Do not add Actor, Need, Opportunity, Capacity, Friction, Neighbourhood, or Commitment as canonical objects until the director answers the open questions on the complexity page.
+
+## Consequences
+
+If adopted as a documentation standard, later proposals should reuse this vocabulary and extend Lot, Building, Household, Person, Business, Civic, Job, Trip, Decision, and ChronicleEntry rather than inventing parallel types.
+
+The Valley still uses the objects and behaviours in the simulation model. Construction remains the first-playable site-to-building cadence. Household money may remain a coarse affordability score. Dwellings, utilities, cooperatives, railways, and drought stay later work.
+
+A shared organizational mechanism is a later design aid. It is not a licence to implement a framework before the first playable is proven.
+
+## Unresolved questions
+
+These remain *Open*. This proposal does not answer them.
+
+- Should households and organizations share an actor abstraction?
+- Which needs require explicit representation?
+- Which resources need conservation?
+- Should commitments be first-class objects?
+- What distinguishes a service from a good?
+- How much individual financial detail is necessary?
+- How should organizations form and dissolve?
+- Which relationships require persistent identity?
+- How should collective ownership be represented?
+- Which economic conditions should be derived?
+- What is the appropriate boundary between simulation and abstraction?
+- Which concepts are genuinely required before implementing The Valley?
+
+Competing approaches and tradeoffs are recorded on [Complexity and scope](/world/complexity/).
+
+<RelatedDecisions ids={["D-002", "D-004", "D-006", "D-007", "D-008", "P-001", "P-010", "P-011", "P-017", "P-018"]} />

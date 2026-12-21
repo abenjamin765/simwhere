@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simwhere.workshop.note.v1",
+  "title": "Workshop note",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "kind", "author", "created", "relatesTo", "authority"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^NOTE-[0-9]{4}$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "kind": {
+      "enum": [
+        "progress",
+        "finding",
+        "question",
+        "blocker",
+        "discussion",
+        "observation",
+        "handoff",
+        "director-feedback",
+        "scope-proposal"
+      ]
+    },
+    "author": { "type": "string" },
+    "created": { "type": "string" },
+    "relatesTo": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "authority": { "const": "note" }
+  }
+}

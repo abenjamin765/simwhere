@@ -1,0 +1,37 @@
+---
+id: PROJ-m2-first-family
+title: M2 First Family
+description: Connect the real simulation to the renderer through the worker contract.
+status: proposed
+milestone: M2
+requirements:
+  - D-009
+  - roadmap:M2
+  - architecture/integration
+dependsOn:
+  - PROJ-m1-diorama
+  - PROJ-m1-hamlet
+openDecisions: []
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Replace the scripted fixture with the real sim and prove honest presentation, save/load, and bridge cost.
+
+## Committed scope
+
+Roadmap M2: arrivals by cart, real trips, inspector cards with real factors, Old Mill reopening, lit windows tied to occupancy, undo, pause/1×/3×, autosave and load, first ambient sound.
+
+## Exclusions
+
+M3 shops, schoolhouse, naming, and playtests.
+
+## Acceptance
+
+A recorded session from a fresh valley in which every visible walker and lit window traces to sim state. Save → reload → identical state hash. Main-thread bridge cost &lt; 2 ms/frame with 500 trips.
+
+## Readiness
+
+Blocked on M1. `web/` still constructs `ScriptedValleyFixture`.

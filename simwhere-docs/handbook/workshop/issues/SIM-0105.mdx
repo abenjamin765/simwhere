@@ -1,0 +1,58 @@
+---
+id: SIM-0105
+title: Review recording and acceptance mutations
+description: Complete the first Workshop slice.
+project: PROJ-workshop
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/workflow
+dependsOn:
+  - SIM-0102
+  - SIM-0103
+capabilities:
+  - typescript
+  - workshop
+paths:
+  - workshop
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Record reviews and apply accept or request-changes transitions through the shared library and CLI.
+
+## Context
+
+Submission is not acceptance. The first slice ends when a review can be inspected in Astro.
+
+## Scope
+
+`record_review`, authority checks, status transitions, review files.
+
+## Out of scope
+
+Director inbox UI.
+
+## Invariants
+
+W2. An issue cannot become `done` without an accepting review of sufficient authority.
+
+## Acceptance criteria
+
+- Request-changes returns the issue to an actionable state and keeps findings.
+- Accept marks `done` only when authority is sufficient.
+- The review is visible on the issue detail page.
+
+## Required evidence
+
+CLI transcript and Astro inspection of one accepted or returned sample issue created for the test.

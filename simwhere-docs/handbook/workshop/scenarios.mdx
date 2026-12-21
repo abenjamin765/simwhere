@@ -1,0 +1,80 @@
+---
+title: Workshop scenario stress tests
+description: "Evaluation of the proposed Workshop against ten development scenarios."
+---
+
+<DesignStatus value="proposed" />
+
+> These tests challenge the proposal. They are not evidence that Workshop has been implemented.
+
+## A — A fresh agent arrives
+
+**Needs.** Contributor capabilities, `get_ready_work`, `get_issue`, `get_context`.  
+**Expected.** The agent can claim suitable ready work without reading the whole Handbook.  
+**Failure.** Issue missing requirements or acceptance; context assembly not yet implemented.  
+**Unresolved.** Whether bootstrap agents may hand-edit records before tools exist.
+
+## B — Requirements become issues
+
+**Needs.** Requirement references, `create_issue`, `find_gaps`.  
+**Expected.** New issues cite Handbook refs. Duplicate issues are visible because both cite the same requirement.  
+**Failure.** Heading-slug drift; agents copying Handbook text into issues.  
+**Unresolved.** OD-W3 durable requirement IDs.
+
+## C — Concurrent contributors
+
+**Needs.** `revision`, `claim_issue`, authoritative workspace.  
+**Expected.** Same-workspace double claim fails. Cross-clone double claim becomes a git conflict.  
+**Failure.** Two clones both start work before either pushes.  
+**Unresolved.** OD-W6. The proposal does not claim distributed mutual exclusion.
+
+## D — An interrupted session
+
+**Needs.** Claim fields, handoff notes, append-only evidence.  
+**Expected.** A later agent can read the issue, notes, and artifacts.  
+**Failure.** Session dies with no note. Recovery then needs director inspection of the working tree.  
+**Unresolved.** OD-W5 expiration.
+
+## E — A proposed feature
+
+**Needs.** Note kind `scope-proposal`, Ideas page, proposal register.  
+**Expected.** The agent records the opportunity without editing Valley committed scope.  
+**Failure.** An issue silently adds a P-xxx feature to M3.  
+**Mitigation.** Invariant W7 and project exclusions.
+
+## F — Implementation fails review
+
+**Needs.** Review verdict `request-changes`, preserved findings, evidence retained.  
+**Expected.** Issue returns to `in_progress` or `ready`. Tests passing does not force acceptance.  
+**Failure.** Reviewer edits the issue body and erases history.
+
+## G — A requirement changes
+
+**Needs.** Requirement refs on issues and evidence; `find_gaps` kind `stale-verification`.  
+**Expected.** Affected issues and evidence can be listed.  
+**Failure.** References that point only at page titles.  
+**Unresolved.** OD-W3.
+
+## H — The director returns after a week
+
+**Needs.** Overview, editorial summary, inbox, project readiness.  
+**Expected.** The director sees milestone state, inbox items, and blockers without reading every note.  
+**Failure.** Inbox flooded with progress notes.  
+**Mitigation.** Intervention criteria on the [information architecture](/workshop/information-architecture/) page.
+
+## I — A model becomes unavailable
+
+**Needs.** `release_issue`, contributor `unavailable`, handoff note.  
+**Expected.** Work can be released or reassigned without losing notes.  
+**Failure.** Claim tied to a model family rather than a session or role.
+
+## J — Workshop develops itself
+
+**Needs.** `PROJ-workshop`, implementation issues, same lifecycle.  
+**Expected.** Workshop work uses Workshop records. Authority remains: Handbook and director decisions outrank Workshop tools.  
+**Failure.** A Workshop issue rewrites `AGENTS.md` or adopts P-019 by implementation.  
+**Mitigation.** Implementation issues stay `backlog` until the director accepts the foundations.
+
+## What these tests do not prove
+
+They do not prove that agents will write good notes, that revision checks will be used, or that the director will keep the inbox small. Those are operating practices. The records and tools can only make the honest path the easy path.

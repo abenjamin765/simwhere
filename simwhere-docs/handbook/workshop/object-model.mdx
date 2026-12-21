@@ -1,0 +1,216 @@
+---
+title: Workshop object model
+description: "Proposed Workshop objects, relationships, lifecycles, and what was deliberately not given an identity."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review. See [P-019](/decisions/proposals/2026-12-20-workshop/).
+
+Workshop uses an object model so humans and agents share one vocabulary. The model is small on purpose.
+
+## Candidate objects, after investigation
+
+| Candidate | Verdict | Reason |
+| --- | --- | --- |
+| Project | **Keep** | A meaningful outcome with committed scope, exclusions, and acceptance criteria. |
+| Issue | **Keep** | The actionable assignment. |
+| Contributor | **Keep** | Humans and agents need stable identity, capabilities, and limitations. |
+| Assignment | **Drop as an object** | `assignee`, `claimedBy`, `claimedAt`, and `claimRevision` on the issue are sufficient. History of assignment lives in notes. |
+| Note | **Keep** | Append-oriented institutional memory that must not rewrite the issue or the Handbook. |
+| Evidence | **Keep as a record that points at artifacts** | Existing evidence pages and experiment files remain the artifacts. The Workshop record adds evaluation metadata and requirement links. |
+| Review | **Keep, distinct from notes** | A review is an evaluation with a verdict that changes issue state. A note cannot accept work. |
+| Specification | **Reuse Handbook pages** | Do not create a second requirements collection. |
+| Decision | **Reuse `D-xxx` and `P-xxx`** | The [decision register](/decisions/) already exists. |
+| Milestone | **Reuse the [roadmap](/roadmap/)** | Milestones are product commitments. Projects organize work toward them. |
+| Blocker | **Derived condition, with an explicit report** | An issue is blocked when a dependency is unfinished, a cited proposal is unadopted, or a blocker note is open. Blocking does not replace lifecycle state. |
+| Inbox item | **Derived** | Computed from proposals, reviews needing director judgment, scope-change notes, and unresolved blockers. |
+| Requirement | **Stable references into existing docs** | Until handbook pages gain durable requirement IDs, references use decision IDs, invariant IDs, milestone IDs, and page paths with heading slugs. |
+
+## Identity scheme
+
+| Object | ID pattern | Example |
+| --- | --- | --- |
+| Project | `PROJ-<slug>` | `PROJ-m1-hamlet` |
+| Issue | `SIM-####` | `SIM-0004` |
+| Contributor | `who-<slug>` | `who-director` |
+| Note | `NOTE-####` | `NOTE-0001` |
+| Evidence | `EV-####` | `EV-0001` |
+| Review | `REV-####` | `REV-0001` |
+| Decision / proposal | existing `D-xxx` / `P-xxx` | `D-004` |
+| Invariant | existing `I1`–`I15` | `I11` |
+| Milestone | existing `M0`–`M5` | `M1` |
+| Handbook page | site path | `world/model` |
+| Handbook section | path + heading slug | `world/model#6-invariants-must-always-hold-enforced-by-tests` |
+
+IDs are never reused. Filenames match IDs so a rename of a title does not break references. Issue numbers are allocated monotonically; cancelled issues keep their IDs.
+
+*Open:* durable requirement IDs inside handbook pages (`REQ-...`) would survive heading edits. Adding them is a handbook change and needs director approval. Until then, heading-slug references are the interim scheme. See [open decisions](/workshop/open-decisions/).
+
+## Project
+
+**Purpose.** Coordinate work toward a meaningful outcome.
+
+**Attributes.** `id`, `title`, `status` (`proposed` \| `active` \| `paused` \| `complete` \| `cancelled`), `milestone` (roadmap ID or `null`), `objective`, `committedScope`, `exclusions`, `requirements[]`, `dependsOn[]` (project IDs), `acceptance`, `readiness` (narrative, never a closed-issue percentage).
+
+**Relationships.** Issues belong to one project. A project cites handbook requirements and decisions. Open proposals that would change the project stay in `exclusions` or `openDecisions`.
+
+**Lifecycle.** `proposed` → `active` → `complete`, with `paused` and `cancelled`. Completion requires director acceptance of the project's demonstration, not merely closed issues.
+
+**Ownership.** Director owns committed scope. Agents may propose scope changes as notes or proposals. They may not expand `committedScope`.
+
+**Allowed mutations.** Create and edit descriptive fields; add issues; record readiness notes. Scope expansion requires a proposal.
+
+**Validation.** Unique ID; cited requirements resolve; `dependsOn` has no cycles; milestone ID exists on the roadmap when set.
+
+**Historical significance.** High. Projects explain why work existed.
+
+**Human representation.** Project page: objective, scope, exclusions, requirements, issues grouped by status, open decisions, acceptance, evidence of readiness.
+
+**Agent representation.** Structured frontmatter plus the same body sections.
+
+## Issue
+
+**Purpose.** A self-contained assignment an agent can understand without a conversation.
+
+**Attributes.** `id`, `title`, `project`, `status`, `priority` (`critical` \| `high` \| `normal` \| `low`), `type`, `assignee`, `claimedBy`, `claimedAt`, `claimRevision`, `revision`, `requirements[]`, `dependsOn[]`, `capabilities[]`, `paths[]`, `verification` (`validation` \| `automated` \| `independent` \| `director`), `created`, `updated`.
+
+**Types.** `documentation`, `research`, `design`, `engineering`, `testing`, `investigation`, `review`, `bugfix`. One template. Smaller work uses fewer optional fields, not a different schema.
+
+**Relationships.** Belongs to a project. Cites requirements. Depends on other issues. May be blocked by unfinished dependencies, unadopted proposals, or open blocker notes. Collects notes, evidence, and reviews.
+
+**Lifecycle.** See [workflow](/workshop/workflow/). States: `backlog`, `ready`, `in_progress`, `review`, `done`, `cancelled`.
+
+**Ownership.** The issue body is the assignment. Only a planner or the director changes objective, scope, requirements, or acceptance criteria. The claimant may add notes and evidence. Reviewers write review records.
+
+**Allowed mutations.** Controlled by status and role. See tool contracts.
+
+**Validation.** Unique ID; project exists; requirements resolve or are explicitly marked interim; `dependsOn` issues exist and form no cycle; `ready` issues have objective, scope, acceptance criteria, and required evidence; `in_progress` issues have `claimedBy`; `done` issues have an accepting review.
+
+**Historical significance.** High. Done and cancelled issues remain.
+
+**Human / agent representation.** Same MDX record. Frontmatter is queryable. Body is the assignment.
+
+### Issue body (required sections)
+
+```markdown
+## Objective
+## Context
+## Scope
+## Out of scope
+## Invariants
+## Acceptance criteria
+## Required evidence
+```
+
+Optional: `## Notes for the contributor`. A documentation typo still uses this skeleton; sections may be a sentence each.
+
+## Contributor
+
+**Purpose.** Identify who can perform or review work.
+
+**Attributes.** `id`, `kind` (`human` \| `agent-role` \| `agent-session`), `displayName`, `capabilities[]`, `limitations[]`, `reviewAuthority` (`none` \| `advisory` \| `director`), `notes`.
+
+**Distinction.** A model family is not a contributor. Two sessions of the same model are different workers. Persistent records describe **roles** and the human director. Session identities are created when a session claims work, or recorded on the claim itself as `claimedBy`.
+
+**Lifecycle.** `active` \| `unavailable` \| `retired`.
+
+**Ownership.** Director maintains the contributor register. An agent may register a session identity when claiming, if the tool allows it.
+
+**Validation.** Unique ID; capabilities drawn from the shared capability vocabulary.
+
+**Do not hardcode** current model names as the system's ontology. Current agents may appear as examples of roles.
+
+### Capability vocabulary (initial)
+
+`rust`, `simulation`, `deterministic-systems`, `wasm`, `typescript`, `threejs`, `vue`, `visual-design`, `art-direction`, `documentation`, `astro`, `research`, `review`, `playtest`, `platform`, `workshop`.
+
+Issues name required capabilities. Contributors name provided capabilities. Matching suggests candidates. It does not guarantee success.
+
+## Note
+
+**Purpose.** Record something another contributor needs to know.
+
+**Attributes.** `id`, `kind`, `author`, `created`, `relatesTo[]`, `authority` (always `note`).
+
+**Kinds.** `progress`, `finding`, `question`, `blocker`, `discussion`, `observation`, `handoff`, `director-feedback`, `scope-proposal`.
+
+**Relationships.** A note may relate to an issue, project, handbook page, decision, proposal, experiment, evidence, or review.
+
+**Lifecycle.** Append-only. Corrections are new notes that cite the earlier note. Bodies are not rewritten except to fix a broken record under director instruction.
+
+**Ownership.** Author owns the note. Notes never change accepted requirements.
+
+**Validation.** Unique ID; author exists or is a recorded session; `relatesTo` targets exist; body is concise and specific.
+
+**Not a transcript dump.** If a finding belongs in an experiment README or a proposal, the note points there.
+
+## Evidence
+
+**Purpose.** Support a claim about implementation or verification.
+
+**Attributes.** `id`, `kind`, `issue`, `requirements[]`, `acceptanceCriteria[]`, `artifactRefs[]`, `revision`, `method`, `performer`, `observed`, `limitations`, `created`.
+
+**Kinds.** `test-result`, `build-result`, `screenshot`, `performance`, `playtest`, `research-report`, `implementation-ref`, `docs-validation`, `human-review`, `agent-review`.
+
+**Relationships.** Supports an issue and one or more requirements or acceptance criteria. Points at repository artifacts: test output, `simwhere-docs/handbook/evidence/`, `experiments/`, screenshots, recordings.
+
+**Lifecycle.** Append-only. Superseding evidence is a new record that cites the old one.
+
+**Rule.** Never manufacture evidence to satisfy a workflow.
+
+Existing pages such as [M1 diorama](/evidence/diorama/) remain the human-readable evidence. Workshop evidence records index them.
+
+## Review
+
+**Purpose.** Evaluate submitted work.
+
+**Attributes.** `id`, `issue`, `reviewer`, `created`, `verdict` (`accept` \| `request-changes` \| `reject` \| `needs-director`), `evidenceConsidered[]`, `findings`.
+
+**Relationships.** Belongs to an issue. Cites evidence. May cite requirements that failed.
+
+**Lifecycle.** Immutable after recording, except a director correction note.
+
+**Authority.** Advisory reviewers (`reviewAuthority: advisory`) may request changes or recommend acceptance. Director-level acceptance is required when the issue's `verification` is `director`, or when the reviewer's authority is insufficient for the issue type.
+
+**Distinction from notes.** Review findings may also be summarized in a note, but the review record is what changes workflow state.
+
+## Reused objects
+
+### Specification
+
+Handbook MDX pages. Canonical pages remain Vision, Game design, Simulation model, Art direction, Architecture, and Roadmap. Workshop stores references, not copies.
+
+### Decision
+
+`D-xxx` accepted decisions and `P-xxx` proposals. A proposal is not authorization to implement a Decided change.
+
+## Derived conditions
+
+| Condition | How it is derived |
+| --- | --- |
+| Unassigned | `assignee` is null and `claimedBy` is null |
+| Assigned | `assignee` is set |
+| Claimed / active | `status` is `in_progress` and `claimedBy` is set |
+| Blocked | Any `dependsOn` issue is not `done`, or an open `blocker` note exists, or a cited `P-xxx` required for the work is unadopted, or a cited Open question is marked blocking |
+| Deferred | `status` is `backlog` and a deferral note or `priority: low` plus project pause |
+| Ready work | `status` is `ready`, not blocked, dependencies `done` |
+| Awaiting director | `status` is `review` and (`verification` is `director` or latest review verdict is `needs-director`) |
+| Requirement uncovered | Accepted requirement has no issue and no evidence |
+| Issue without context | Issue `requirements` is empty and type is not a trivial documentation fix with an explicit waiver |
+
+## Invariants
+
+- W1. Handbook Decided statements outrank issues, notes, reviews, and evidence.
+- W2. An issue cannot be `done` without an accepting review appropriate to its `verification` level.
+- W3. `claimedBy` is set if and only if status is `in_progress` or `review`.
+- W4. Notes and evidence are append-only.
+- W5. IDs are unique and never reused.
+- W6. Project `committedScope` cannot be expanded by an issue or note.
+- W7. Proposed requirements (`P-xxx`, later-horizon pages) cannot appear in a Valley project's committed scope.
+- W8. Evidence cites an artifact or an explicit observation method. Empty evidence is invalid.
+- W9. Assignment does not imply dispatch or a running session.
+
+## What this model refuses
+
+Assignment objects, blocker objects, sprint objects, label taxonomies beyond `type` and `priority`, story points, and a second copy of the Handbook.

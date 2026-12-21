@@ -1,0 +1,111 @@
+---
+title: Friction and resilience
+description: Proposed taxonomy of challenges, cascading consequences, and settlement resilience. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+Friction is anything that challenges a settlement's ability to meet the needs of its inhabitants. It should create meaningful decisions, reveal dependencies, test institutions, and contribute to history. It should not exist merely to inconvenience the player.
+
+The canonical model already owns weather, season, gateway conditions, building condition, satisfaction, wishes, and departures. Sandbox tools may later trigger weather or fire. This proposal explores how ordinary play might produce inspectable challenges without a new disaster subsystem.
+
+This is **not adopted**. It does not change The Valley, [D-004](/decisions/), or M3 scope. Game design currently leans toward no game over: decline is a story, not a loss.
+
+## Proposal
+
+### Exploratory taxonomy
+
+The families below are a taxonomy for design discussion, not a committed feature checklist. They should not each become an independent simulation subsystem.
+
+**Environmental:** drought, flooding, severe storms, wildfires, extreme temperatures, crop failures, erosion.
+
+**Economic:** business closures, unemployment, housing shortages, labour shortages, resource scarcity, inflation, regional economic downturns.
+
+**Infrastructure:** power outages, water shortages, equipment breakdowns, bridge failures, road deterioration, congestion, insufficient service capacity.
+
+**Social:** crime, protests, strikes, riots, neighbourhood disputes, displacement, public dissatisfaction.
+
+**Public safety and health:** building fires, industrial accidents, traffic accidents, disease outbreaks, overwhelmed emergency services.
+
+**Civic:** budget deficits, controversial development, unpopular policies, corruption, competing public priorities, regional disputes.
+
+Many of these can emerge from existing or proposed relationships:
+
+- A shop closes when customers, costs, or the owner's household can no longer sustain it.
+- A household leaves when satisfaction stays low, which is already a first-playable behaviour.
+- A property lacks power when it is not connected, or when a later network has no spare capacity.
+- A fire response fails when no provider has labour, equipment, or a usable route.
+- Food prices rise when local or regional supply falls and connections cannot replace it.
+
+Agriculture, utilities, emergency services, crime, and disease are not in the first-playable model. They remain later work if adopted separately.
+
+### Endogenous, exogenous, and compound friction
+
+- **Endogenous:** developments arising from conditions within the settlement, such as a neglected bridge or a mill that can no longer sell its output.
+- **Exogenous:** external developments such as severe weather or a regional downturn.
+- **Compound:** an external event meeting an internal vulnerability, such as a storm hitting a poorly maintained crossing.
+
+External shocks may surprise the player. Their consequences should remain causally explainable. Randomness must come from the world's seeded RNG ([I1](/world/model/), [I2](/world/model/)).
+
+### Conceptual lifecycle
+
+This is a conceptual lifecycle, not a mandatory linear state machine. Some problems remain unresolved, recur, overlap, or become persistent conditions.
+
+1. **Conditions:** existing circumstances create vulnerability.
+2. **Trigger:** a development initiates a problem.
+3. **Propagation:** effects travel through relevant simulation relationships.
+4. **Manifestation:** consequences become observable in the world.
+5. **Response:** inhabitants, organizations, or public institutions act.
+6. **Intervention:** the steward becomes involved if meaningful judgment is required.
+7. **Resolution:** conditions stabilize, adapt, deteriorate, or transform.
+8. **History:** significant developments become part of the settlement's record.
+
+Whether friction is an independent object, a derived condition, a recorded event, or a combination remains *Open*. Do not add a Friction object to the canonical model until that question is answered.
+
+### Cascades and interruption
+
+Friction should propagate through actual dependencies. Illustrative chain:
+
+prolonged dry weather → reduced water availability → reduced agricultural output → increased food prices → household financial strain.
+
+The chain might be interrupted by water reserves, alternative suppliers, regional trade, infrastructure investment, or changes in consumption. Different settlements should experience the same external shock differently. Neighbouring places may suffer the same drought, which can limit outsourcing.
+
+### Opportunity and resilience
+
+Adversity may create opportunities. A fire might prompt a local fire department. A factory closure might lead former employees to establish businesses. Repeated flooding might encourage conversion of vulnerable land to public green space. A supply shortage might create demand for local production. A transportation disruption might reveal the value of another connection.
+
+These outcomes should emerge from simulation conditions. They are not guaranteed scripts.
+
+Resilience is multidimensional. Contributing conditions might include economic diversification, infrastructure redundancy, service capacity, financial reserves, housing affordability, resource availability, regional connectivity, institutional effectiveness, and community relationships.
+
+Do not introduce a universal resilience score without a demonstrated gameplay need. A modest village may be more resilient than a wealthy metropolis. Population and wealth are not sufficient measures of success.
+
+### Fairness and causality
+
+Social and economic friction should arise from meaningful, inspectable conditions. Avoid simplistic deterministic relationships between poverty, demographic characteristics, crime, political beliefs, or social unrest. Distinguish individual behaviour, institutional conditions, resource constraints, and collective responses. Do not encode ideological judgments as simulation rules.
+
+See [Services](/world/services/), [Policy](/systems/policy/), [Attention and intervention](/decisions/proposals/2026-12-20-attention-and-intervention/), and the [design specimens](/experience/specimens/).
+
+## Consequences
+
+This proposal must not become a fail-state engine, a disaster minigame, or a punishment for walking away. Vision principle 9 still applies: alerts are rare and always matter.
+
+If later adopted, weather, fire, and similar World events in ordinary play must remain distinct from labelled Sandbox `TriggerEvent` commands. Sandbox use still sets `sandbox_used`.
+
+Founding household characteristics, if [P-008](/decisions/proposals/2026-12-20-founding-population/) is adopted, may influence early vulnerability. That does not add skills or disasters to the first playable.
+
+## Unresolved questions
+
+These remain *Open*. This proposal does not answer them.
+
+- How do weather and environmental conditions operate across regions?
+- How should the frequency and severity of friction be calibrated?
+- Should players have optional controls over catastrophic events?
+- How should compound and persistent problems be represented?
+- How should recovery and adaptation be represented without scripted outcomes?
+- Which friction facts require explicit simulation state, and which can be derived?
+- How are social problems modelled without encoding stereotypes or ideology?
+
+<RelatedDecisions ids={["D-002", "D-005", "D-006", "D-008", "P-008", "P-014"]} />

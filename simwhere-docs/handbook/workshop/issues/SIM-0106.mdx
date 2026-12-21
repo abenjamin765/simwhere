@@ -1,0 +1,59 @@
+---
+id: SIM-0106
+title: Traceability queries and coverage view
+description: find_gaps and a Handbook coverage view. No fake readiness percentage.
+project: PROJ-workshop
+status: backlog
+priority: normal
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/verification
+dependsOn:
+  - SIM-0101
+  - SIM-0104
+capabilities:
+  - typescript
+  - astro
+  - workshop
+paths:
+  - workshop
+  - simwhere-docs
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+List uncovered requirements, issues without context, and evidence gaps.
+
+## Context
+
+[Verification](/workshop/verification/) forbids presenting a coverage percentage as readiness.
+
+## Scope
+
+`find_gaps` and a simple coverage view linking requirements, issues, and evidence.
+
+## Out of scope
+
+Numerical readiness scores.
+
+## Invariants
+
+Handbook remains the requirement source.
+
+## Acceptance criteria
+
+- The tool lists at least the known M1 Track S gap.
+- The view does not show a percent-complete readiness score.
+
+## Required evidence
+
+Tool output and docs build.

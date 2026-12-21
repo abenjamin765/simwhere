@@ -1,0 +1,231 @@
+---
+title: Simulation vocabulary
+description: Proposed glossary of fundamental concepts. Extends the canonical model. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+*Proposed, not adopted.* See [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/). The [simulation model](/world/model/) remains canonical for The Valley. This page consolidates names. It does not add first-playable state.
+
+## How to read this glossary
+
+Each entry says what the word means, whether it is already canonical, and what it is **not**. Status markers: **Decided** · *Proposed* · *Open*.
+
+The test for a fundamental word is whether several important outcomes become harder to explain without it. A word that only restates another word should be retired or marked as a synonym.
+
+## Terminology already in conflict
+
+Independently written pages currently use overlapping names. Until the director adopts a glossary, prefer the canonical model term in implementation discussion.
+
+| Idea | Canonical or decided term | Later handbook terms | Proposed reading |
+| --- | --- | --- | --- |
+| Named human | Person | Citizen | **Person** in the model; Citizen is the handbook page name |
+| Home-making group | Household | Family, founding household | Household remains the primary agent |
+| Workplace or shop | Business | Organization, provider, company | Business is first-playable; Organization is proposed later common actor ([P-001](/decisions/)) |
+| Player-placed school | Civic | Institution, service provider | Civic is first-playable; later schools may be organizations |
+| Land with road access | Lot | Property, parcel | Lot is designated land; Property currently means lot-and-building place |
+| Structure | Building | House, premises, mill, shop | Building keeps identity and accretes |
+| Occupiable home | Household home on a Building | Dwelling, occupancy unit, residence | *Open* under [P-017](/decisions/proposals/2026-12-20-residential-diversity/) |
+| Work binding | Job | Employment, position | Job is the first-playable relationship; Employment is the system name |
+| Unmet household concern | Wish | Need, demand, request | Wish is the player-facing exposure; need is the underlying condition |
+| Settlement-level pressure | Housing demand, work demand | Market demand, opportunity | Demand is derived |
+| Off-map link | Gateway | Connection, regional link | Gateway is first-playable; richer connections are [P-013](/decisions/proposals/2026-12-20-regional-connectivity/) |
+| Steward action | Command | Intervention, policy, commission | Commands change conditions; interventions are labelled sandbox |
+| Inspectable choice | Decision | Intention, plan, AI choice | Decision stores factors; no LLM |
+| Place history | ChronicleEntry, history[] | Gazette story, register | Chronicle is decided; Gazette is proposed |
+| Challenge | Building condition, satisfaction, departure | Friction, resilience, disaster | Friction is not an object ([P-014](/decisions/proposals/2026-12-20-friction-and-resilience/)) |
+
+## Conceptual families, challenged
+
+The assignment's starting families are useful as a checklist. They are uneven as an ontology.
+
+| Starting family | Verdict | Why |
+| --- | --- | --- |
+| Actors | Family name, not a type | People, households, organizations, and the steward decide different things and own different state |
+| Places | Fundamental | Land, lots, buildings, and later dwellings or premises are where life happens |
+| Resources | Fundamental, plural | Money, labour-time, land, and later goods or network capacity do not share one representation |
+| Needs | Condition, not object | A household or town can lack housing, work, bread, or a school without a Need entity |
+| Opportunities | Derived observation | A vacant home, an open job, or unmet bread demand is visible because other state exists |
+| Capacity | Mostly derived | What a mill, school, or builder can do follows workers, premises, money, and materials |
+| Relationships | Fundamental | The city is a network of membership, occupancy, employment, ownership, and connection |
+| Decisions | Fundamental, already decided | Inspectable choices with factors |
+| Commitments | *Open* later mechanism | Useful when reserved future work explains delay; not first-playable state |
+| Events | Record / contract concept | Meaningful state changes; architecture already emits events; Chronicle selects some of them |
+| History | Fundamental, already decided | Persistent identity plus append-only records |
+
+## Glossary
+
+### World
+
+**Decided.** Root of simulation state: seed, tick, RNG, map, scenario, settlement name, `sandbox_used`. Owns nature and outside conditions.
+
+### Person
+
+**Decided.** A named human with a stable ID, household, age band, job, school, and schedule. Handbook pages say Citizen. Individually simulated at prototype scale.
+
+A person is a member of exactly one household ([I5](/world/model/)). Employment is a relationship to a job, not a personality attribute.
+
+### Household
+
+**Decided.** The primary agent: surname, members, home, savings, income or affordability, satisfaction factors, wishes, history. Households arrive, choose homes, stay, or leave, and record reasons.
+
+A household is the usual owner of domestic decisions. It is not a population point and not a synonym for Person.
+
+### Organization
+
+*Proposed* ([P-001](/decisions/), [P-010](/decisions/proposals/2026-12-20-organization-formation/)). A later economic actor that can employ people, hold resources, operate premises, and perform work. Origins may be emergent, commissioned, or contracted.
+
+First-playable **Business** and **Civic** remain the simpler objects. Whether they later become organizations is *Open*.
+
+### Steward
+
+**Decided.** The unseen player. Writes public-realm state through commands. Does not write household, person, or business choices.
+
+### Place
+
+*Proposed family name.* Land and structures: Tile, Lot, Building, and later any dwelling or premises. Places keep identity. Occupancy and ownership can change without replacing the place.
+
+### Tile, Lot, Building
+
+**Decided.** Tile is dense terrain. Lot is designated land with road access. Building sits on a lot, homes households, houses businesses, accretes, and has condition and site/occupied/vacant/abandoned state.
+
+### Dwelling / occupancy unit / premises
+
+*Open* ([P-017](/decisions/proposals/2026-12-20-residential-diversity/)). A dwelling would be a home a household can occupy. Premises would be space an organization operates. Neither is current state. Do not add a parallel property model.
+
+### Infrastructure
+
+**Decided** for roads. *Proposed* for later utility and regional networks. A property is served because it is connected. Capacity and condition belong to the network, not to a hidden coverage bonus.
+
+### Gateway / connection
+
+**Decided** as position and destination name. *Proposed* later characteristics: mode, capacity, cost, reliability ([P-013](/decisions/proposals/2026-12-20-regional-connectivity/)).
+
+### Resource
+
+*Proposed family.* Something that can be held, transferred, consumed, reserved, or constrained. Distinctions that matter:
+
+| Kind | Examples | Typical constraint |
+| --- | --- | --- |
+| Ledger money | Treasury; later household or organization funds | Conservation; every movement has a cause |
+| Labour-time | Adults' working day | Renewed daily; geographically limited by trips |
+| Land | Tiles and lots | Spatial; steward designates, inhabitants use |
+| Stock goods or materials | Later bread, timber, grain | Conserved if modelled; coarse categories only |
+| Network service | Later water, electricity | Connection plus capacity; electricity is poorly stored |
+| Time | Tick, day, season | Cadence, not a stockpile |
+
+The first playable already has treasury money, jobs as labour, land, and time. Explicit household income and rent remain *Open*.
+
+### Need
+
+*Proposed condition.* A recognized shortfall relative to what a person, household, organization, or settlement requires to continue. First-playable expressions include housing demand, work demand, unmet resident demand for a good, and household wishes.
+
+A need is not a quest and not a steward order.
+
+### Wish
+
+**Decided** for the first playable. A household exposes up to two unmet wishes. Situational tools key off aggregated wishes. A wish is how a need becomes visible to the steward.
+
+### Opportunity
+
+*Proposed derived observation.* A feasible opening that could meet a need: a vacant home, an open job, a busy corner with unmet demand, a designated lot, a regional contract. Opportunities appear because other objects and relationships exist. A universal Opportunity object is not proposed.
+
+### Demand
+
+**Decided** as daily housing demand and work demand. *Proposed* later as a derived reading of unmet needs against available opportunities. Demand is recomputed. It is not commanded.
+
+### Capacity
+
+*Proposed, mostly derived.* A limit on occupancy, production, service, construction, or movement. Canonical stored examples: building occupancy capacity ([I5](/world/model/)), civic capacity, job slots. Later production or network capacity should follow labour, premises, money, materials, and connections.
+
+Spare capacity is a resilience condition, not a score.
+
+### Relationship
+
+*Proposed family.* A binding between identities. Canonical relationships already include person–household membership, household–home occupancy, person–job employment, building–lot siting, and road connection.
+
+Some relationships are facts with constraints. Some later ones may need start and end ticks, terms, or their own history. See [object model](/world/object-model/).
+
+### Employment
+
+**Decided** as job matching. A job is held by at most one person; a person holds at most one job ([I6](/world/model/)). Employment is a relationship. It is the source of later organizational labour capacity.
+
+### Occupancy
+
+**Decided** in constraint form: a household has at most one home; occupants never exceed building capacity. Vacant is not abandoned. Occupancy can change while building identity remains.
+
+### Ownership, funding, operation
+
+*Proposed* ([P-011](/decisions/proposals/2026-12-20-emergent-economic-identity/)). Three relationships that may differ: who owns, who funds, who operates. They are not new object classes and not an ideology meter.
+
+### Decision
+
+**Decided.** Subject, kind, tick, outcome, factors with weights and evidence. Inspection reads these records. Every arrival, departure, job change, shop opening, and building change has a Decision ([I10](/world/model/)).
+
+A decision is a completed choice. It is not a command, a wish, or a promise about the future.
+
+### Command
+
+**Decided.** Steward or sandbox input applied at tick start. Commands change conditions. They are not inhabitant decisions.
+
+### Commitment
+
+*Open later mechanism.* A reserved obligation toward a future outcome: accepted work, a lease, a construction commission, a materials order, a regional capacity agreement. Distinct from a decision (the choice to enter it), an intention (not yet binding), a transaction (completed transfer), and an event (something that happened).
+
+The first playable does not need commitment objects. Job matching can remain a decision that creates an employment relationship.
+
+### Event
+
+*Proposed record reading.* A meaningful change in simulation state. The architecture contract already exposes events. Not every event is Chronicle-worthy. Events are not a disaster subsystem.
+
+### History / Chronicle
+
+**Decided.** Objects keep history. The Chronicle records real events from simulation records ([D-012](/decisions/)). IDs are never reused; tombstones keep references resolvable ([I8](/world/model/)).
+
+### Trip
+
+**Decided.** A person's scheduled movement with purpose, path, and ticks. Walkers are trips ([I11](/world/model/)).
+
+### Service
+
+*Proposed later work.* Activity that meets a need, often capacity-constrained and sometimes network-bound: schooling, construction labour, later power or water delivery. Distinct from a good, which can be stocked or handed over. The distinction is *Open* in detail and important in kind.
+
+### Good
+
+*Proposed later.* A transferable, consumable, or stockable thing. The first playable can treat bread demand coarsely without a commodity market.
+
+### Condition (building)
+
+**Decided.** Building condition is stored state. It is distinct from occupancy, prosperity, and steward "conditions" in the agency split.
+
+### Conditions vs choices
+
+**Decided** ([D-007](/decisions/)). The steward changes conditions. Inhabitants make choices.
+
+### Derived condition
+
+**Decided** as a state-ownership category. Fields, demand, and caches are recomputed. Proposed later readings include desirability already used in scoring, neighbourhood character, prosperity, friction, resilience, and economic profile. None of these should become a universal score without a demonstrated need.
+
+### Satisfaction
+
+**Decided.** Weighted factor sum. Persistent low satisfaction can produce departure, with reasons.
+
+### Policy / deputy
+
+Delegation is decided in principle and later on the roadmap. Standing policy mechanisms remain [P-003](/decisions/) and [P-015](/decisions/proposals/2026-12-20-attention-and-intervention/). A policy changes decisions and constraints. It does not grant unexplained bonuses.
+
+### Friction / resilience
+
+*Proposed discussion terms* ([P-014](/decisions/proposals/2026-12-20-friction-and-resilience/)). Friction is a challenge to meeting needs. Resilience is multidimensional. Neither is a canonical object or a score.
+
+## Words to avoid as new types
+
+- **Actor** as a stored class that erases Household and Organization
+- **Need**, **Opportunity**, **Capacity**, **Event** as universal entities
+- **Neighbourhood**, **Prosperity**, **Economic identity** as simulation objects
+- **Friction** or **Resilience** objects or scores
+- A second Property model beside Lot and Building
+
+See [Conceptual object model](/world/object-model/) and [Complexity and scope](/world/complexity/).
+
+<RelatedDecisions ids={["D-006", "D-007", "D-012", "P-001", "P-011", "P-014", "P-017", "P-018"]} />

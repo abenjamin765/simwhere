@@ -1,0 +1,85 @@
+---
+title: Initial Simwhere backlog
+description: "Proposed projects and issues grounded in the current repository. Not a commitment until director review."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed backlog for director review. Issues are unassigned. Nothing here is marked `done`. The Valley's committed scope is unchanged. Later-horizon proposals are not implementation commitments.
+
+## How this backlog was derived
+
+Inspected on 2026-12-20:
+
+- Handbook roadmap, game design, simulation model, architecture, art direction
+- Decision register and proposals P-007 through P-018
+- Evidence pages for the M1 diorama and performance
+- `web/` M1 diorama driven by `ScriptedValleyFixture`
+- Absence of `crates/`, `desktop/`, and `tests/replays/`
+- Experiments: visual studies, art trials, Living Map laboratory
+
+The root README still describes M0 as awaiting review and M1 as future work. The working tree already contains an M1 visual diorama. This backlog treats that diorama as **appearing implemented, needing verification and remaining acceptance work**, not as a completed milestone.
+
+## Projects
+
+| ID | Outcome | Milestone | Status |
+| --- | --- | --- | --- |
+| [PROJ-m0-foundations](/workshop/projects/PROJ-m0-foundations/) | Accepted foundations | M0 | active, awaiting director review |
+| [PROJ-m1-diorama](/workshop/projects/PROJ-m1-diorama/) | M1 visual track demonstration | M1 | active |
+| [PROJ-m1-hamlet](/workshop/projects/PROJ-m1-hamlet/) | M1 headless simulation demonstration | M1 | active |
+| [PROJ-m2-first-family](/workshop/projects/PROJ-m2-first-family/) | Real sim connected to the renderer | M2 | proposed, blocked on M1 |
+| [PROJ-the-valley](/workshop/projects/PROJ-the-valley/) | First playable | M3 | proposed, blocked on M2 |
+| [PROJ-workshop](/workshop/projects/PROJ-workshop/) | Workshop itself | none | proposed, awaiting P-019 |
+
+M4 and later are not given implementation issues. Proposed items such as Living Map, founding population, and organizations stay on the decision register.
+
+## Issues
+
+### Needs director judgment
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [SIM-0001](/workshop/issues/SIM-0001/) | Record M0 foundation acceptance or remaining gaps | ready |
+| [SIM-0011](/workshop/issues/SIM-0011/) | Decide P-007 art-trials outcome | ready |
+
+### M1 visual — appears implemented, incomplete acceptance
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [SIM-0002](/workshop/issues/SIM-0002/) | Measure remaining M1 visual environments and recommend Tauri or Electron | ready |
+| [SIM-0003](/workshop/issues/SIM-0003/) | Verify M1 Track V acceptance demonstration | ready |
+
+### M1 simulation — not started
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [SIM-0004](/workshop/issues/SIM-0004/) | Scaffold `crates/sim`, `sim-wasm`, and `sim-cli` | ready |
+| [SIM-0005](/workshop/issues/SIM-0005/) | World grid, roads, designations, commands, RNG, and state hash | backlog, depends on SIM-0004 |
+| [SIM-0006](/workshop/issues/SIM-0006/) | Households, homes, jobs, and departures with Decision records | backlog, depends on SIM-0005 |
+| [SIM-0007](/workshop/issues/SIM-0007/) | Headless M1 acceptance: timeline, golden replay, invariants, WASM parity | backlog, depends on SIM-0006 |
+
+### Later committed milestones — not ready
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [SIM-0008](/workshop/issues/SIM-0008/) | Replace the scripted fixture with the WASM worker | backlog, depends on M1 |
+| [SIM-0009](/workshop/issues/SIM-0009/) | Honest walkers, lit windows, and inspector factors from sim state | backlog, depends on SIM-0008 |
+| [SIM-0010](/workshop/issues/SIM-0010/) | Save, load, undo, and speed controls on the real sim | backlog, depends on SIM-0008 |
+
+M3 Valley work is described on [PROJ-the-valley](/workshop/projects/PROJ-the-valley/) and is not decomposed into ready issues. Decomposing M3 before M2 exists would manufacture tickets.
+
+## Priority
+
+1. Director: SIM-0001, SIM-0011
+2. Parallel M1: SIM-0002 / SIM-0003 and SIM-0004
+3. Continue M1 simulation through SIM-0007
+4. M2, then Valley
+5. Workshop implementation only after P-019
+
+## What was deliberately not ticketed
+
+- Living Map adoption or production restyle
+- Founding population, Founding Register, organizations, friction, Gazette, Town Hall
+- M4 seasons and years
+- Desktop shell, except as needed for the M1 wrapper recommendation
+- Marking the existing diorama `done`

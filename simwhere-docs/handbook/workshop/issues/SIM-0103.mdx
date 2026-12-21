@@ -1,0 +1,56 @@
+---
+id: SIM-0103
+title: CLI for discovery, claim, notes, evidence, and submit
+description: Agent-facing command line over the shared library.
+project: PROJ-workshop
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/tools
+dependsOn:
+  - SIM-0102
+capabilities:
+  - typescript
+  - workshop
+paths:
+  - workshop
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Expose discovery, claim, note, evidence, and submit operations as a repository-local CLI with structured output.
+
+## Context
+
+Agents need a primary interface before a polished UI exists.
+
+## Scope
+
+CLI commands matching the first-slice tools in [tools](/workshop/tools/). JSON output.
+
+## Out of scope
+
+MCP. Inbox. Automatic dispatch.
+
+## Invariants
+
+CLI uses the shared library only.
+
+## Acceptance criteria
+
+- An agent can list ready work, claim an issue, add a note, add evidence, and submit for review from the CLI.
+- Failures return the documented error envelope.
+
+## Required evidence
+
+Scripted CLI session output covering the first slice through submit.

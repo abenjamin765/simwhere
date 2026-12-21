@@ -1,0 +1,44 @@
+:root {
+  --ink: #efe8dc;
+  --muted: #b7b0a4;
+  --panel: rgba(24, 26, 28, 0.88);
+  --line: rgba(255, 248, 235, 0.12);
+  --accent: #d4a15a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #eef2f6; color: var(--ink); font-family: "Avenir Next", "Segoe UI", sans-serif; }
+#viewport, #viewport canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#viewport.eval-grayscale canvas { filter: grayscale(1); }
+#viewport.eval-squint canvas { filter: blur(2.4px) contrast(1.05); }
+#viewport.eval-deuteranopia canvas { filter: url(#deuteranopia); }
+#viewport.eval-protanopia canvas { filter: url(#protanopia); }
+#viewport.eval-tritanopia canvas { filter: url(#tritanopia); }
+#viewport.eval-silhouette { background: #f4f1ea; }
+.filters { position: absolute; width: 0; height: 0; }
+.panel {
+  position: fixed; top: 12px; left: 12px; width: 268px; max-height: calc(100% - 24px);
+  overflow: auto; padding: 12px 12px 14px; border-radius: 10px; background: var(--panel);
+  border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: 12px;
+}
+.kicker { margin: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; color: var(--accent); }
+h1, h2 { margin: 4px 0 6px; font-family: Georgia, serif; font-weight: 600; }
+h1 { font-size: 20px; }
+.note, .hint, .stats { color: var(--muted); line-height: 1.35; }
+label { display: block; margin: 8px 0; }
+select, button, input[type="range"] { width: 100%; }
+select, button {
+  margin-top: 4px; padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line);
+  background: #2a2d31; color: var(--ink);
+}
+button { cursor: pointer; }
+.row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 8px 0; }
+.row:has(select) { grid-template-columns: 1fr 1fr; }
+.row:has(#reset) { grid-template-columns: 1fr 1fr; }
+.check { display: flex; gap: 8px; align-items: center; }
+.check input { width: auto; }
+.card {
+  position: fixed; right: 12px; bottom: 12px; width: 240px; padding: 12px;
+  border-radius: 8px; background: rgba(247, 242, 232, 0.94); color: #2c2620;
+}
+.card h2 { font-size: 18px; }
+.card p { margin: 4px 0; font-size: 12px; }

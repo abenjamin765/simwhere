@@ -1,0 +1,57 @@
+---
+id: SIM-0107
+title: MCP adapter over the shared library
+description: Second agent interface. Same rules as the CLI.
+project: PROJ-workshop
+status: backlog
+priority: normal
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/tools
+dependsOn:
+  - SIM-0102
+  - SIM-0105
+capabilities:
+  - typescript
+  - workshop
+paths:
+  - workshop
+verification: automated
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Expose the shared Workshop library through MCP without a second mutation path.
+
+## Context
+
+The assignment asks for CLI and MCP over one library.
+
+## Scope
+
+MCP tools for the documented surface. Structured results.
+
+## Out of scope
+
+Automatic agent dispatch.
+
+## Invariants
+
+MCP cannot bypass validation or revision checks.
+
+## Acceptance criteria
+
+- Claim conflict through MCP returns `revision_conflict` or `already_claimed`.
+- MCP and CLI share tests for mutation rules.
+
+## Required evidence
+
+MCP session transcript or automated adapter tests.

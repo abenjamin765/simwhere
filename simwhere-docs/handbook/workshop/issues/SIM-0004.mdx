@@ -1,0 +1,64 @@
+---
+id: SIM-0004
+title: Scaffold crates/sim, sim-wasm, and sim-cli
+description: Create the empty architectural skeleton required by D-009. No game rules beyond crate boundaries.
+project: PROJ-m1-hamlet
+status: ready
+priority: critical
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - D-009
+  - architecture
+dependsOn: []
+capabilities:
+  - rust
+  - simulation
+  - wasm
+paths:
+  - crates/sim
+  - crates/sim-wasm
+  - crates/sim-cli
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Create the three Rust crates and a native/WASM build path so later simulation issues have a legal place to land.
+
+## Context
+
+Architecture decides a pure `crates/sim` library, a thin `sim-wasm` wrapper, and a headless `sim-cli`. None of these directories exist. `web/` currently talks to `ScriptedValleyFixture`.
+
+## Scope
+
+- Workspace and crate manifests
+- `sim` with no IO, clocks, rendering, or wasm-bindgen
+- `sim-wasm` as a thin contract wrapper with no game rules
+- `sim-cli` that can invoke the library
+- A documented build command that succeeds
+
+## Out of scope
+
+Valley behaviours, golden replays, renderer integration, desktop shell.
+
+## Invariants
+
+AGENTS.md boundaries. Simulation crate must not read clocks or environment. No floats in sim state once state exists.
+
+## Acceptance criteria
+
+- The three crates exist at the architecture paths.
+- `sim` builds as a pure library.
+- `sim-cli` runs and exits successfully on a stub command.
+- Boundary review confirms `sim-wasm` contains no game rules.
+
+## Required evidence
+
+Build output, crate tree, and a short boundary note. Tests may be minimal at this scaffold stage.

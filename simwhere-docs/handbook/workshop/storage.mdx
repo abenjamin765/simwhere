@@ -1,0 +1,139 @@
+---
+title: Workshop storage
+description: "Proposed repository layout, MDX conventions, schemas, identifiers, and migration notes."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review.
+
+## Current documentation mechanics
+
+The Astro site publishes every `simwhere-docs/handbook/**/*.mdx` file through `src/pages/[...slug].astro`. Frontmatter currently needs `title` and optionally `description`. There are no Astro content collections and no runtime schema validator. Handbook components are auto-imported. New pages must be added to `src/nav.ts`.
+
+Workshop should extend this, not invent a parallel docs system.
+
+## Recommended layout
+
+*Hypothesis:* keep specifications in the Handbook, and keep operational records beside them so the existing site can publish both without a new renderer.
+
+```text
+simwhere-docs/
+├── handbook/
+│   ├── ...existing Handbook...
+│   └── workshop/
+│       ├── index.mdx
+│       ├── object-model.mdx
+│       ├── storage.mdx
+│       ├── workflow.mdx
+│       ├── tools.mdx
+│       ├── information-architecture.mdx
+│       ├── verification.mdx
+│       ├── coordination.mdx
+│       ├── onboarding.mdx
+│       ├── backlog.mdx
+│       ├── implementation.mdx
+│       ├── open-decisions.mdx
+│       ├── scenarios.mdx
+│       ├── projects/PROJ-*.mdx
+│       ├── issues/SIM-*.mdx
+│       ├── contributors/who-*.mdx
+│       ├── notes/NOTE-*.mdx
+│       ├── evidence/EV-*.mdx
+│       └── reviews/REV-*.mdx
+└── schemas/workshop/
+    ├── project.schema.json
+    ├── issue.schema.json
+    ├── contributor.schema.json
+    ├── note.schema.json
+    ├── evidence.schema.json
+    └── review.schema.json
+```
+
+*Open:* a later move of operational records to `simwhere-docs/work/` would separate "what Simwhere is" from "what we are doing." That move needs a content-loader change. It is not required for the first implementation slice. Until then, records live under `handbook/workshop/` so they remain visible with the current glob.
+
+CLI and MCP code, when implemented, should live outside the Handbook, for example `workshop/cli` and `workshop/mcp` at the repository root, sharing one library. Exact paths are an implementation choice, not a product decision.
+
+## Why not a database
+
+The current environment is a git repository, a static Astro site, and agents that edit files. Issues, notes, and evidence are documents. Git already provides history. A database would add a second source of truth before concurrent distributed claiming is even a confirmed requirement.
+
+A database or coordination service becomes justified only if the [coordination](/workshop/coordination/) evolution criteria are met.
+
+## Frontmatter versus body
+
+Use frontmatter for anything that must be validated, queried, filtered, or mutated by tools: IDs, status, relationships, capabilities, revision.
+
+Use the MDX body for objective, context, findings, and narrative that humans read.
+
+Do not hide acceptance criteria only in prose that tools cannot find. Put a short criteria list in the body under `## Acceptance criteria`, and keep the machine-checkable links in frontmatter `requirements`.
+
+## File conventions
+
+- One object per file.
+- Filename equals ID: `SIM-0004.mdx`, `PROJ-m1-hamlet.mdx`.
+- UTF-8, LF, trailing newline.
+- YAML frontmatter, then MDX.
+- Dates are `YYYY-MM-DD` or full ISO-8601 when a claim time matters.
+- Arrays are YAML lists, never comma-separated strings.
+- `null` means unset. Do not omit schema-required fields.
+
+## Stable identifiers and references
+
+References use IDs, not titles.
+
+Handbook references use the site path without a leading slash: `world/model`, `experience/game-design`. Section references append `#` and the heading slug. Decision references use `D-004` or `P-007`.
+
+When a handbook heading changes, heading-slug references can break. `validate_workspace` must report unresolved references. Durable `REQ-` IDs are the proposed long-term fix.
+
+## Schema validation
+
+Proposed JSON Schema files live in `simwhere-docs/schemas/workshop/`. They are documentation artifacts until an implementation package adds a validator. No new npm dependency is introduced by this proposal.
+
+Validation layers, when implemented:
+
+1. Frontmatter matches the schema for that object kind.
+2. IDs are unique across the Workshop tree.
+3. References resolve.
+4. Lifecycle invariants W1–W9 hold.
+5. The Astro build still succeeds.
+
+## Git diffs and editability
+
+- Prefer changing one field per logical edit.
+- Notes, evidence, and reviews are new files, so concurrent authors rarely touch the same path.
+- Issue files will conflict if two agents edit them. That conflict is useful: it exposes a double claim.
+- Keep bodies readable. Do not store base64, logs, or transcripts in Workshop records. Point at artifacts.
+
+## Backward compatibility
+
+Existing Handbook pages keep their current frontmatter. Workshop pages add fields; they do not require existing pages to change on day one.
+
+The catch-all renderer ignores unknown frontmatter, so extra Workshop fields do not break the current site.
+
+## Migrations
+
+Every schema file carries a version in its `$id` or description. A breaking change increments the version and includes a migration note on this page. Migrations rewrite records in one change and keep IDs stable.
+
+Do not silently reinterpret old status values.
+
+## Historical records
+
+`done` and `cancelled` issues stay in place. Notes, evidence, and reviews are never deleted to tidy a board. If a record was created in error, cancel it or add a superseding record.
+
+## Representative records
+
+See [SIM-0004](/workshop/issues/SIM-0004/) for a full engineering issue, and [PROJ-m1-hamlet](/workshop/projects/PROJ-m1-hamlet/) for a project.
+
+## Schemas
+
+Proposed JSON Schema files live in `simwhere-docs/schemas/workshop/`:
+
+- `project.schema.json`
+- `issue.schema.json`
+- `contributor.schema.json`
+- `note.schema.json`
+- `evidence.schema.json`
+- `review.schema.json`
+
+They are repository artifacts. The current Astro `publicDir` is `assets/`, so these files are not published as site pages. Implementation agents should read them from the repository and treat them as the validation contract.

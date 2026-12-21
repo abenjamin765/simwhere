@@ -1,0 +1,57 @@
+---
+id: SIM-0109
+title: Point AGENTS.md at Workshop onboarding
+description: After the first slice works and the director approves.
+project: PROJ-workshop
+status: backlog
+priority: normal
+type: documentation
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/onboarding
+dependsOn:
+  - SIM-0103
+  - SIM-0105
+capabilities:
+  - documentation
+paths:
+  - AGENTS.md
+  - simwhere-docs/handbook/working/index.mdx
+verification: director
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Tell arriving agents to use Workshop without weakening existing AGENTS.md rules.
+
+## Context
+
+OD-W8. AGENTS.md stays binding.
+
+## Scope
+
+A short pointer to Workshop onboarding and the claim workflow.
+
+## Out of scope
+
+Rewriting architectural boundaries.
+
+## Invariants
+
+Do not change simulation, render, or agency rules.
+
+## Acceptance criteria
+
+- A new agent reading AGENTS.md can find Workshop onboarding.
+- Existing hard rules remain.
+
+## Required evidence
+
+Diff of AGENTS.md and director acceptance.

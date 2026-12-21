@@ -1,0 +1,170 @@
+{
+  "shots": {
+    "catalog-regional-painted": {
+      "fps": 418.47611496321366,
+      "ms": 2.3896226433088192,
+      "drawCalls": 136,
+      "triangles": 3590,
+      "buildings": 21
+    },
+    "catalog-city-painted": {
+      "fps": 375.0689467605763,
+      "ms": 2.6661764687182856,
+      "drawCalls": 164,
+      "triangles": 6460,
+      "buildings": 21
+    },
+    "mixed-city-painted": {
+      "fps": 370.63563115487915,
+      "ms": 2.6980676328502415,
+      "drawCalls": 142,
+      "triangles": 7390,
+      "buildings": 15
+    },
+    "mixed-city-graphic": {
+      "fps": 356.82741601162036,
+      "ms": 2.8024752446920567,
+      "drawCalls": 120,
+      "triangles": 5206,
+      "buildings": 15
+    },
+    "mixed-city-cartographic": {
+      "fps": 257.58785932681513,
+      "ms": 3.882170544114224,
+      "drawCalls": 121,
+      "triangles": 5192,
+      "buildings": 15
+    },
+    "mixed-regional-painted": {
+      "fps": 375.49749116324784,
+      "ms": 2.6631336387950704,
+      "drawCalls": 117,
+      "triangles": 4856,
+      "buildings": 15
+    },
+    "mixed-neighborhood-painted": {
+      "fps": 382.83706320144324,
+      "ms": 2.612077293764566,
+      "drawCalls": 111,
+      "triangles": 6158,
+      "buildings": 15
+    },
+    "mixed-grayscale": {
+      "fps": 375.3203955906018,
+      "ms": 2.6643902429720248,
+      "drawCalls": 142,
+      "triangles": 7390,
+      "buildings": 15
+    },
+    "mixed-silhouette": {
+      "fps": 719.2807192807193,
+      "ms": 1.3902777777777777,
+      "drawCalls": 142,
+      "triangles": 7390,
+      "buildings": 15
+    },
+    "mixed-night": {
+      "fps": 389.8023275921875,
+      "ms": 2.5654028445058525,
+      "drawCalls": 146,
+      "triangles": 7390,
+      "buildings": 15
+    },
+    "street-epoch-0": {
+      "fps": 243.8299136291797,
+      "ms": 4.101219514521157,
+      "drawCalls": 54,
+      "triangles": 1940,
+      "buildings": 6
+    },
+    "street-epoch-4": {
+      "fps": 290.79969910320176,
+      "ms": 3.4387931042704087,
+      "drawCalls": 57,
+      "triangles": 2376,
+      "buildings": 6
+    },
+    "unequal-city": {
+      "fps": 295.1499680020814,
+      "ms": 3.3881081091391074,
+      "drawCalls": 95,
+      "triangles": 4260,
+      "buildings": 10
+    },
+    "dense-city": {
+      "fps": 209.2760182500612,
+      "ms": 4.778378374941714,
+      "drawCalls": 164,
+      "triangles": 9940,
+      "buildings": 20
+    },
+    "dense-regional": {
+      "fps": 377.35849017049594,
+      "ms": 2.650000002777692,
+      "drawCalls": 139,
+      "triangles": 5758,
+      "buildings": 20
+    },
+    "lab-hud": {
+      "fps": 343.22488345299456,
+      "ms": 2.9135416696468988,
+      "drawCalls": 142,
+      "triangles": 7390,
+      "buildings": 15
+    }
+  },
+  "perf": {
+    "mixed-city": {
+      "fpsAvg": 281.63763064844886,
+      "fpsMin": 44.46162774777021,
+      "drawCalls": 142,
+      "triangles": 7390,
+      "buildings": 15,
+      "samples": [
+        471.4342794042286,
+        145.15808295275377,
+        44.46162774777021,
+        240.28906955736224,
+        240.28906955736224,
+        346.8208087211416,
+        346.8208087211416,
+        417.82729852583105
+      ]
+    },
+    "dense-city": {
+      "fpsAvg": 323.04066530510465,
+      "fpsMin": 173.66412213740458,
+      "drawCalls": 164,
+      "triangles": 9940,
+      "buildings": 20,
+      "samples": [
+        438.1139489194499,
+        417.49900167577874,
+        417.49900167577874,
+        391.3388950657014,
+        286.27311541465957,
+        286.27311541465957,
+        173.66412213740458,
+        173.66412213740458
+      ]
+    },
+    "catalog-regional": {
+      "fpsAvg": 313.63776283678254,
+      "fpsMin": 221.7782217782218,
+      "drawCalls": 136,
+      "triangles": 3590,
+      "buildings": 21,
+      "samples": [
+        333.93321310260865,
+        401.67865738055207,
+        401.67865738055207,
+        272.58257042582176,
+        221.7782217782218,
+        221.7782217782218,
+        327.8362804241411,
+        327.8362804241411
+      ]
+    }
+  },
+  "capturedAt": "2026-12-21T00:32:51.739Z"
+}

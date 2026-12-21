@@ -1,0 +1,240 @@
+---
+title: Conceptual object model
+description: Proposed reading of persistent objects, relationships, and derived conditions. Not a second simulation.
+---
+
+<DesignStatus value="proposed" />
+
+*Proposed, not adopted.* See [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/) and the [vocabulary](/world/vocabulary/). This page classifies concepts. The [simulation model](/world/model/) remains the canonical first-playable schema.
+
+Later work must extend that model. It must not create a parallel one.
+
+## Classification
+
+| Kind | Meaning | Examples |
+| --- | --- | --- |
+| Persistent entity | Stable ID, history, never reused | Person, Household, Building, Business, Civic, later Organization |
+| Dense place data | Grid or graph, not always an "entity" in the OO sense | Tile, RoadSegment / Node |
+| Value | Immutable or replaceable facts without independent civic identity | Age band, designation, signed factor, money amount |
+| Relationship | Binding between identities, with constraints | Membership, occupancy, employment, later ownership |
+| Commitment | Reserved future obligation | *Open*; lease, construction commission, supply order |
+| Process | Cadenced behaviour over state | Job matching, shop emergence, construction progress, levies |
+| Derived condition | Recomputed reading | Demand, desirability, foot traffic, later prosperity or friction |
+| Historical record | Append-only | Decision, ChronicleEntry, ledger line, object history[] |
+| Player-facing representation | Reading of sim state | Inspector card, lit window, walker, Gazette sentence |
+
+A noun in a design conversation is not automatically an entity. Employment can be a relationship. Neighbourhood prosperity can be derived. A Gazette article is a representation.
+
+## Canonical objects, classified
+
+```text
+World
+  tiles, roads, gateways, treasury, chronicle
+  lots → buildings
+  households → people → trips
+  businesses and civics in buildings
+  decisions and history
+```
+
+| Object | Kind | Why identity matters | First-playable owner |
+| --- | --- | --- | --- |
+| World | Persistent root | Seed, tick, RNG, save identity | World / record |
+| Tile | Dense place | Terrain and designation live on the grid | World / steward |
+| RoadSegment / Node | Infrastructure | Pathfinding and later maintenance | Steward |
+| Gateway | Connection | Migration and remote work | World |
+| Lot | Place | Designation becomes an opportunity | Steward creates; derived access |
+| Building | Persistent place | Accretion, occupancy, reuse, Chronicle | Inhabitants for private change; steward for civic |
+| Household | Persistent agent | Names, reasons, attachment | Inhabitants |
+| Person | Persistent member | Walkers, jobs, school, trips | Inhabitants |
+| Business | Persistent workplace | Jobs, shop identity, mill reopening | Inhabitants |
+| Civic | Persistent public place | Schoolhouse capacity and upkeep | Steward places; sim operates |
+| Trip | Transient identified process | Honest walkers | Sim |
+| Treasury | Persistent ledger root | I9 conservation | Steward / record |
+| Decision | Historical record | Explanation | Record |
+| ChronicleEntry | Historical record | The place's story | Record |
+
+## Proposed later identities
+
+These remain proposed. They are listed so later pages can share names.
+
+| Proposed identity | Extends | Independent identity? |
+| --- | --- | --- |
+| Organization | Business, Civic, later utilities and departments | Yes, if [P-001](/decisions/) is adopted: persistent employer and operator |
+| Dwelling / occupancy unit | Building occupancy | *Open* ([P-017](/decisions/proposals/2026-12-20-residential-diversity/)) |
+| Network segment | Road graph | Yes for later utilities: connection is real |
+| Regional actor | Gateway destination | Lightweight aggregate, not a second city sim ([P-013](/decisions/proposals/2026-12-20-regional-connectivity/)) |
+| Commitment | Relationship with reserved future work | *Open* |
+| Connection record | Gateway | *Open* whether Gateway grows or a related record appears |
+
+## Object notes
+
+Each note uses the same questions: representation, identity, attributes, relationships, lifecycle, writers, decisions, history, derived traits, gameplay.
+
+### Household
+
+- **Represents:** a named home-making group.
+- **Identity:** the player remembers the Moreaus, not "household 14".
+- **Intrinsic:** surname, members, savings, satisfaction factors, wishes.
+- **Relationships:** members, home, later tenure and purchases.
+- **Lifecycle:** arrive → live → leave or persist across generations (M4).
+- **Writers:** sim step only.
+- **Decisions:** arrive, choose home, stay, leave, later invest or relocate.
+- **History:** arrivals, moves, departures, later formations.
+- **Derived:** income if coarse affordability is used; neighbourhood membership.
+- **Gameplay:** attachment, explanations, wishes.
+
+### Person
+
+- **Represents:** one inhabitant.
+- **Identity:** walkers must resolve to a real person.
+- **Intrinsic:** given name, age band, schedule.
+- **Relationships:** household, job, school, trips.
+- **Lifecycle:** born or arrived → daily life → leave or die.
+- **Writers:** sim step.
+- **Decisions:** first-playable job choice is a person-level daily decision.
+- **Derived:** commute burden, employment status.
+- **Gameplay:** click a walker, learn a reason.
+
+### Building
+
+- **Represents:** a persistent structure on a lot.
+- **Identity:** the Old Mill remains the same mill.
+- **Intrinsic:** form, additions, condition, site/occupied/vacant/abandoned, built tick.
+- **Relationships:** lot, occupants, housed business or civic, later connections.
+- **Lifecycle:** site → occupied or vacant → accretion, vacancy, abandonment, reuse, or replacement with a new identity.
+- **Writers:** inhabitants for private accretion and shops; steward for civic placement and condemnation conditions.
+- **History:** construction, conversion, vacancy, reuse.
+- **Derived:** desirability of its location; later value distinct from condition.
+- **Gameplay:** the miniature, lit windows, inspection.
+
+### Business (first playable) and Organization (later)
+
+- **Represents:** a workplace or shop; later any employing operator.
+- **Identity:** Hale & Daughters, Corner Bakery.
+- **Intrinsic:** name, kind, jobs, customers/day, owner household.
+- **Relationships:** premises, employees, owner, later suppliers and funders.
+- **Lifecycle:** form → operate → close or persist; identity remains if premises change.
+- **Writers:** inhabitants; commissioned organizations still decide their work.
+- **Decisions:** open, hire, later expand, close.
+- **Derived:** capacity from jobs and later resources.
+- **Gameplay:** local work, emergent shops, later services.
+
+### Job / employment
+
+- **Represents:** a work binding.
+- **Identity:** first playable can treat a job as a slot on a business. A separate Employment entity is unnecessary until contracts, hours, or history of tenure need their own record.
+- **Constraint:** [I6](/world/model/).
+- **History:** job changes already require Decision records.
+- **Gameplay:** local work versus off-map commute.
+
+### Lot and designation
+
+- **Represents:** an invitation to build.
+- **Identity:** lots form from designated road-access tiles.
+- **Gameplay:** painted land is opportunity, not a guaranteed building.
+
+## Relationships
+
+```text
+Person --belongs to--> Household
+Household --occupies--> Building (home)
+Person --holds--> Job --offered by--> Business
+Business --housed in--> Building
+Civic --housed in--> Building
+Building --sits on--> Lot
+Lot --fronts--> Road
+Road --meets--> Gateway
+```
+
+| Relationship | Canonical today | Needs history? | Needs own identity? | Constraint |
+| --- | --- | --- | --- | --- |
+| Membership | Person.household | Useful later for splits | No | Exactly one household |
+| Occupancy | Household.home | Yes: moves and vacancy | No for Valley; *Open* if dwellings appear | At most one home; capacity |
+| Employment | Person.job | Yes: job-change Decisions | No for Valley | I6 |
+| Siting | Building.lot | Yes if rebuilt | No | Lot access I7 |
+| Operation | Business.building | Yes if premises change | No | Premises exist |
+| Ownership | Owner household on Business | Yes later | *Open* | Distinct from occupancy |
+| Connection | Lot road access; later utilities | Yes if disconnected | Network identity later | Served because connected |
+| Funding | Treasury upkeep and levies | Ledger is the history | No | I9 |
+| Supply | Not first-playable | Later | *Open* | Real stocks and routes |
+| Settlement link | Gateway | Later | Gateway ID | Off-map work and migration |
+
+### Propagation
+
+A mill closure should travel through existing relationships:
+
+1. Employment ends for mill jobs.
+2. Persons become unemployed and search again.
+3. Household satisfaction and later income change.
+4. Some households commute or leave.
+5. Local customers/day fall if spending depends on those households.
+6. Other businesses lose custom and may close.
+7. Homes become vacant if households leave.
+8. Vacant buildings change desirability and later maintenance.
+9. Levies fall if businesses and households no longer pay.
+10. The mill building keeps identity if it stands empty or is reused.
+
+The first playable can already show job loss, commuting, satisfaction, and departure. Income, customer spending, maintenance responsibility, and municipal revenue need later financial and occupancy detail. The cascade should still be relationship propagation, not a decline script.
+
+## Lifecycles that must stay distinct
+
+| Thing | Can end while identity remains? |
+| --- | --- |
+| Person | Leaves or dies; tombstone remains |
+| Household | Leaves; history remains |
+| Building | Vacant or abandoned; identity remains |
+| Business | Closes; building may remain |
+| Job | Ends; person and business remain |
+| Trip | Completes the same day |
+| Commitment | Completes, cancels, or fails; parties remain |
+| Road | Can lose usefulness; I7 keeps unreachable buildings visible |
+
+## Who may change what
+
+State ownership in the [simulation model](/world/model/) §5 still governs.
+
+| Writer | May change | Must not change |
+| --- | --- | --- |
+| Steward commands | Roads, designations, civics, later policy and allocations | Household home, job, shop opening, private accretion |
+| World step | Terrain, weather, season, gateways | Inhabitant choices |
+| Inhabitant decisions | Homes, jobs, savings, shops, private additions, departures | Public roads and designations |
+| Derived refresh | Fields, demand, caches | Anything as a command |
+| Record append | Decisions, history, Chronicle, ledger | Silent edits of the past |
+
+## Derived versus stored
+
+| Reading | Store or derive | Notes |
+| --- | --- | --- |
+| Building condition | Stored | Canonical |
+| Occupied / vacant / abandoned | Stored | Vacancy ≠ abandonment |
+| Building capacity | Stored | I5 |
+| Desirability | Derived / cached | Used in home choice and accretion |
+| Foot traffic | Derived field | Shop emergence |
+| Housing and work demand | Derived daily | Canonical behaviours |
+| Satisfaction | Stored factors, derived total | Explainable |
+| Household income | *Open* | Coarse score now, money later |
+| Property value | Later derived | Distinct from condition and income |
+| Neighbourhood character | Derived from history and use | Not a painted class |
+| Prosperity | Derived | Not a building level |
+| Friction | *Open* | Not an object yet |
+| Economic identity | Derived profile | Not a meter |
+| Construction capacity | Later derived | Not first-playable |
+
+## Player-facing representations
+
+Representations read state. They do not own it.
+
+| Representation | Reads |
+| --- | --- |
+| Walker or cart | Live Trip |
+| Lit window | Household at home |
+| Scaffold | Building in site state |
+| Awning | Emergent shop / business |
+| Inspector | Facts + Decision factors + history |
+| Chronicle page | ChronicleEntry |
+| Wish | Household unmet need |
+| Later Gazette | Same records, editorial selection |
+
+See [Scenario coverage](/experience/scenario-coverage/) for how these readings support play.
+
+<RelatedDecisions ids={["D-006", "D-007", "D-008", "P-001", "P-011", "P-017", "P-018"]} />

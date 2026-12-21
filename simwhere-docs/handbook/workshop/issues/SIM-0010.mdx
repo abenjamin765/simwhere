@@ -1,0 +1,60 @@
+---
+id: SIM-0010
+title: Save, load, undo, and speed controls on the real sim
+description: Remaining M2 persistence and time controls.
+project: PROJ-m2-first-family
+status: backlog
+priority: normal
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - roadmap:M2
+  - architecture
+dependsOn:
+  - SIM-0008
+capabilities:
+  - typescript
+  - rust
+  - platform
+paths:
+  - crates/sim
+  - web/src/platform
+  - web/src/ui
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Provide pause/1×/3×, a short undo window, and save/load that restores an identical state hash.
+
+## Context
+
+M2 acceptance includes save → reload → identical state hash. Architecture assigns serialization to the sim and byte storage to the platform.
+
+## Scope
+
+Versioned save/load through IndexedDB on web, undo window for recent public-realm actions, speed controls.
+
+## Out of scope
+
+Desktop packaging beyond what M2 requires. M3 sandbox panel.
+
+## Invariants
+
+I1. Load restores the same hash. Undo does not invent inhabitant decisions.
+
+## Acceptance criteria
+
+- Save and reload produce the same state hash.
+- Pause, 1×, and 3× work.
+- Undo is available for the documented window.
+
+## Required evidence
+
+Hash comparison, a short interaction recording, and test output.

@@ -1,0 +1,62 @@
+---
+id: SIM-0008
+title: Replace the scripted fixture with the WASM worker
+description: M2 contract integration. Blocked on M1.
+project: PROJ-m2-first-family
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - D-009
+  - architecture
+  - architecture/integration
+  - roadmap:M2
+dependsOn:
+  - SIM-0007
+  - SIM-0003
+capabilities:
+  - wasm
+  - typescript
+  - simulation
+paths:
+  - crates/sim-wasm
+  - web/src/bridge
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Drive the existing presentation through a Web Worker running the real sim, without putting game rules in the bridge.
+
+## Context
+
+[Integration brief](/architecture/integration/) says M2 should replace `ScriptedValleyFixture` without changing render or UI if the contract holds.
+
+## Scope
+
+WASM worker adapter implementing `SimBridge`. Contract changes, if required, touch `sim-wasm` and `web/src/bridge` together.
+
+## Out of scope
+
+M3 content. Visual restyle.
+
+## Invariants
+
+I12. Presentation never mutates sim state. Bridge contains no game rules.
+
+## Acceptance criteria
+
+- The diorama runs from the real sim.
+- Render, input, and UI still talk only to `SimBridge`.
+- A recorded session can start from a fresh valley.
+
+## Required evidence
+
+Build output, a short recording or screenshot set, and a note of any contract changes.

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simwhere.workshop.issue.v1",
+  "title": "Workshop issue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "project",
+    "status",
+    "priority",
+    "type",
+    "assignee",
+    "claimedBy",
+    "claimedAt",
+    "claimRevision",
+    "revision",
+    "requirements",
+    "dependsOn",
+    "capabilities",
+    "paths",
+    "verification",
+    "created",
+    "updated"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^SIM-[0-9]{4}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "project": { "type": "string", "pattern": "^PROJ-[a-z0-9-]+$" },
+    "status": {
+      "enum": ["backlog", "ready", "in_progress", "review", "done", "cancelled"]
+    },
+    "priority": { "enum": ["critical", "high", "normal", "low"] },
+    "type": {
+      "enum": [
+        "documentation",
+        "research",
+        "design",
+        "engineering",
+        "testing",
+        "investigation",
+        "review",
+        "bugfix"
+      ]
+    },
+    "assignee": { "type": ["string", "null"] },
+    "claimedBy": { "type": ["string", "null"] },
+    "claimedAt": { "type": ["string", "null"] },
+    "claimRevision": { "type": ["integer", "null"] },
+    "revision": { "type": "integer", "minimum": 1 },
+    "requirements": { "type": "array", "items": { "type": "string" } },
+    "dependsOn": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^SIM-[0-9]{4}$" }
+    },
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "paths": { "type": "array", "items": { "type": "string" } },
+    "verification": {
+      "enum": ["validation", "automated", "independent", "director"]
+    },
+    "created": { "type": "string" },
+    "updated": { "type": "string" }
+  }
+}

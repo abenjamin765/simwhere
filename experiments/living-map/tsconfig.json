@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "typeRoots": ["../../web/node_modules/@types", "../../web/node_modules/vite"],
+    "types": [],
+    "baseUrl": ".",
+    "paths": {
+      "three": ["../../web/node_modules/@types/three"],
+      "three/*": ["../../web/node_modules/three/*"]
+    }
+  },
+  "include": ["src"]
+}

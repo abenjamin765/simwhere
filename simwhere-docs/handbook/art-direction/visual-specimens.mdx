@@ -1,0 +1,212 @@
+---
+title: Visual experiment briefs
+description: Living Map laboratory spike and four specimen briefs. Not validated findings.
+---
+
+<DesignStatus value="hypothesis" />
+
+A laboratory spike now exists in `experiments/living-map/`. The briefs below remain hypotheses. The spike is not a completed human evaluation, does not approve a production renderer, and does not change The Valley.
+
+All four specimens should use the proposed [Living Map](/art-direction/living-map/) language, if that language is being tested. Existing M1 and trials evidence remains on [visual studies](/art-direction/visual-studies/) and [art trials](/art-direction/trials/).
+
+## Visual contrast laboratory
+
+*Hypothesis.* A later spike could place one neighborhood fixture under The Living Map language and vary one perceptual decision at a time. The purpose is to isolate contrast, not to stage another contest of unrelated art styles.
+
+The earlier Mill Road and Orchard Lane fixture in `experiments/art-trials/` is a useful precedent for a shared scene. The Living Map laboratory in `experiments/living-map/` is a first spike against this brief. It uses authored fixtures, not The Valley.
+
+Potential adjustable variables: terrain saturation and value; road saturation and value; architectural colour separation; roof geometry; material complexity; surface texture; vegetation density; shadow intensity; ambient occlusion; edge definition; lighting; camera distance; architectural detail; condition-related change.
+
+**Method, if later approved:**
+
+1. Freeze one neighborhood fixture with known functions, densities, conditions, and occupancies.
+2. Render a baseline Living Map treatment.
+3. Change one variable, or one named pair if interaction is the question.
+4. Capture the same cameras, times, and zooms.
+5. Run the perceptual tests in [The Living Map](/art-direction/living-map/).
+6. Record what the change did *not* prove.
+
+**Intended observations:** whether roads survive density; whether function survives grayscale and night; whether condition and occupancy separate; whether identity survives accretion.
+
+**Evaluation criteria:** the existing art-direction tests plus the proposed perceptual tests. Performance remains part of the record. A beautiful still that fails recognition is not a pass.
+
+Do not treat a laboratory screenshot as director approval.
+
+The spike records its method, captures, and author observations in `experiments/living-map/README.md` and `experiments/living-map/FINDINGS.md`. Recommended laboratory settings for further inspection: painted architectural model, roofs + accents, city scale, terrain lightness about 0.79, road contrast about 0.90. Graphic architecture is the clearer functional read in the laboratory; painted keeps more architectural warmth. That recommendation is not an adopted art direction. Inspiration images used during the spike were treated as information-design references, not as assets or a style to copy. A later laboratory restyle moved closer to supplied isometric illustrations without adopting them as production art direction.
+
+## Specimen A — The Mixed Neighborhood
+
+### 1. Research question
+
+Can functional categories be recognized without interface overlays?
+
+### 2. Controlled scene
+
+One neighborhood containing detached homes, commercial buildings, industrial buildings, civic buildings, agricultural elements, roads and paths, water, vegetation, people, and vehicles.
+
+### 3. Architectural vocabulary
+
+Residential pitched roofs; shopfronts and awnings; industrial massing; civic entrances; barns, fields, and fences. These are hypotheses.
+
+### 4. Simulation conditions
+
+Each building has a real function. Occupancy and trips match visible people and lights. Agricultural elements appear only if the fixture includes that use.
+
+### 5. Variables to manipulate
+
+Semantic colour strength; silhouette exaggeration; terrain quietness; overlay on or off.
+
+### 6. Variables to hold constant
+
+Camera set, time of day set, fixture layout, population, and lighting recipe.
+
+### 7. Evaluation tasks
+
+Name each category. Trace the road network. Distinguish water from terrain. Identify a civic building and a shop without clicking.
+
+### 8. Expected challenges
+
+Mixed-use corners; industrial and civic both reading as "large"; agriculture reading as green terrain; vegetation hiding frontages.
+
+### 9. Success criteria
+
+*Hypothesis:* categories remain recognizable with overlays hidden, including in a squint and a grayscale pass.
+
+### 10. Open questions
+
+How much colour is needed if silhouette is strong? Does agriculture belong in the first Living Map fixture?
+
+## Specimen B — The Street Through Time
+
+### 1. Research question
+
+Can the player recognize the same properties across history and infer meaningful change?
+
+### 2. Controlled scene
+
+The same street at several illustrative moments: original buildings, renovation, extension, occupancy change, deterioration, repair, landscaping, and conversion.
+
+### 3. Architectural vocabulary
+
+Persistent cores with porches, extensions, shopfront conversion, repair patches, and garden change.
+
+### 4. Simulation conditions
+
+Each change corresponds to a recorded building history. Occupancy and condition are independent. A conversion keeps recognizable original fabric where the history says it remains.
+
+### 5. Variables to manipulate
+
+Which modifications are visible at city view versus neighborhood view; how strongly identity cues persist.
+
+### 6. Variables to hold constant
+
+Street layout, building IDs, camera, and the sequence of recorded events.
+
+### 7. Evaluation tasks
+
+Match later buildings to earlier ones. Describe what changed. Distinguish repair from replacement.
+
+### 8. Expected challenges
+
+A shop conversion that erases the cottage; deterioration that hides identity; too little change to notice; too much change to recognize.
+
+### 9. Success criteria
+
+*Hypothesis:* testers can re-identify most properties and name at least one real change without reading the Chronicle first.
+
+### 10. Open questions
+
+When does conversion create a new building identity? How much history must remain visible at city view?
+
+## Specimen C — The Unequal City
+
+### 1. Research question
+
+Can prosperity, investment, condition, occupancy, density, and amenities be read as independent dimensions without stereotypes?
+
+### 2. Controlled scene
+
+Contrasting cases in one view:
+
+- a modest but immaculately maintained home
+- an expensive but neglected mansion
+- a luxurious apartment
+- a well-maintained affordable apartment building
+- a vacant but recently renovated property
+- an occupied building undergoing deterioration
+
+### 3. Architectural vocabulary
+
+Detached houses, apartments, gardens, repairs, vacancy signs, and ordinary occupancy cues.
+
+### 4. Simulation conditions
+
+Each case has separate recorded values for investment, condition, occupancy, and density. Wealth is a household or owner fact, not a moral label.
+
+### 5. Variables to manipulate
+
+Which cues carry investment versus condition; whether vacancy uses boarding, darkness, or both.
+
+### 6. Variables to hold constant
+
+Neighborhood amenities baseline, camera, light, and the six named cases.
+
+### 7. Evaluation tasks
+
+Sort the six cases by condition, occupancy, and apparent investment separately. Explain why a vacant renovated building is not abandoned.
+
+### 8. Expected challenges
+
+Equating neatness with wealth; equating apartments with poverty; equating vacancy with ruin; night lighting hiding neglect.
+
+### 9. Success criteria
+
+*Hypothesis:* testers can distinguish the six cases on more than one dimension and do not treat density or housing form as a proxy for worth.
+
+### 10. Open questions
+
+How should prosperity appear without gold trim or dirt-as-poverty? Which cues belong only at neighborhood zoom?
+
+## Specimen D — The Dense Neighborhood
+
+### 1. Research question
+
+Can residential diversity and infrastructure remain readable at higher density?
+
+### 2. Controlled scene
+
+Detached homes, duplexes, terraces, small apartments, mixed-use buildings, residential complexes, mid-rise or high-rise housing, shared public space, and transportation infrastructure.
+
+### 3. Architectural vocabulary
+
+The exploratory housing forms in [P-017](/decisions/proposals/2026-12-20-residential-diversity/). Not a committed asset list.
+
+### 4. Simulation conditions
+
+Density, wealth, condition, and occupancy vary independently. Roads and paths remain continuous. Mixed-use buildings have more than one real function.
+
+### 5. Variables to manipulate
+
+Building spacing, colour separation, roof variety, vegetation, and camera distance.
+
+### 6. Variables to hold constant
+
+Network layout, fixture population rules, and lighting set.
+
+### 7. Evaluation tasks
+
+Separate residential from non-residential. Distinguish housing forms. Judge density without using wealth. Separate condition from occupancy. Identify individual properties. Trace infrastructure.
+
+### 8. Expected challenges
+
+Merged roofscapes; towers hiding streets; mixed-use reading as only shops; property edges disappearing.
+
+### 9. Success criteria
+
+*Hypothesis:* at city view, networks and functional families remain readable, and at neighborhood view individual properties remain identifiable.
+
+### 10. Open questions
+
+Should property boundaries be visible in ordinary play? How far can height grow before city-view recognition fails?
+
+<RelatedDecisions ids={["D-010", "D-011", "P-016", "P-017"]} />

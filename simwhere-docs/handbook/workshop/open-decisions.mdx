@@ -1,0 +1,64 @@
+---
+title: Workshop open decisions
+description: "Consequential Workshop questions requiring director approval."
+---
+
+<DesignStatus value="open" />
+
+> These questions are unresolved. Recommendations are proposals, not adopted architecture.
+
+## OD-W1 — Adopt Workshop foundations
+
+**Question.** Should Workshop become the project's work system?  
+**Recommendation.** Adopt the object model, lifecycle, and repository-native storage after review. Do not implement tools before that decision.  
+**Alternatives.** Continue with implicit work packages in `AGENTS.md` only.
+
+## OD-W2 — Record location
+
+**Question.** Keep operational records under `handbook/workshop/`, or move them to `simwhere-docs/work/`?  
+**Recommendation.** Start under `handbook/workshop/` so the current Astro glob publishes them. Revisit if the Handbook and the work log become hard to distinguish.  
+**Tradeoff.** Purity of "Handbook versus Workshop" versus zero loader changes.
+
+## OD-W3 — Durable requirement IDs
+
+**Question.** Add stable `REQ-` IDs to Handbook pages?  
+**Recommendation.** Yes, as a later Handbook change, because heading slugs break when titles change.  
+**Consequence.** Requires director-approved edits to canonical pages. Do not do this silently.
+
+## OD-W4 — Who may mark issues ready
+
+**Question.** May agents promote `backlog` to `ready`?  
+**Recommendation.** Agents may draft issues in `backlog`. Promotion to `ready` is planner or director, except for Workshop implementation issues after P-019 is accepted and the issue already contains a complete assignment.
+
+## OD-W5 — Claim expiration
+
+**Question.** Should claims expire automatically?  
+**Recommendation.** No, initially. Use handoff notes and director force-release.  
+**Revisit** if abandoned claims become common.
+
+## OD-W6 — Authoritative claim workspace
+
+**Question.** Which checkout or branch is authoritative for claims?  
+**Recommendation.** The director's primary workspace, or `main` after push, until multi-clone claiming is real.  
+**Limitation.** Documented in [coordination](/workshop/coordination/).
+
+## OD-W7 — Review authority for simulation work
+
+**Question.** Can an independent agent accept M1 Track S issues, or must the director accept them?  
+**Recommendation.** Independent review may accept ordinary engineering issues. Milestone demonstrations remain director acceptance, as the roadmap already says.
+
+## OD-W8 — Update AGENTS.md
+
+**Question.** When should `AGENTS.md` point at Workshop?  
+**Recommendation.** After P-019 is accepted and the first implementation slice works. Until then, Workshop pages stay proposed.
+
+## OD-W9 — M0 acceptance
+
+**Question.** Are M0 foundations accepted?  
+**Context.** The README still says M0 awaits review. M1 visual work already exists.  
+**Recommendation.** Director records M0 acceptance or names remaining gaps. Workshop should not invent that acceptance.
+
+## OD-W10 — P-007 and visual direction before further M1 visual polish
+
+**Question.** Should remaining M1 visual work wait for a trials decision?  
+**Recommendation.** Verification of the existing diorama can proceed. Production renderer restyles should wait for P-007 / P-016 judgment.

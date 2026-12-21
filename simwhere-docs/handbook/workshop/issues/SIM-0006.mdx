@@ -1,0 +1,64 @@
+---
+id: SIM-0006
+title: Implement households, homes, jobs, and departures with Decision records
+description: Core M1 Track S behaviours from the simulation model.
+project: PROJ-m1-hamlet
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - world/model
+  - D-002
+  - D-006
+  - I5
+  - I6
+  - I10
+  - roadmap:M1
+dependsOn:
+  - SIM-0005
+capabilities:
+  - rust
+  - simulation
+  - deterministic-systems
+paths:
+  - crates/sim
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Enable households to arrive, occupy homes, take jobs locally or off-map, and leave with stored reasons.
+
+## Context
+
+M1 Track S requires households arriving from the gateway, homes developing, job matching, and departures with Decision records. Inhabitants decide. The steward only changes conditions.
+
+## Scope
+
+Lots and home development on designated land with road access, household generation at gateways, home choice, job matching including off-map commutes, satisfaction and departure, Decision records with factors.
+
+## Out of scope
+
+Emergent shops, schoolhouse, naming, Chronicle UI, renderer.
+
+## Invariants
+
+I5, I6, I10, I13. Decisions store real factors. No steward command picks a household's home or job.
+
+## Acceptance criteria
+
+- A run with homes painted produces arrivals.
+- Without Work land, adults can commute off-map.
+- With Work land, local jobs can be taken.
+- Departures, if they occur in the scenario, carry Decision factors.
+
+## Required evidence
+
+`sim-cli` timeline excerpt, tests for I5/I6/I10, and sample Decision records.

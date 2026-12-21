@@ -1,0 +1,40 @@
+---
+title: Workshop implementation backlog
+description: "Dependency-aware issues for implementing Workshop after director approval."
+---
+
+<DesignStatus value="proposed" />
+
+> Do not start these issues until the director accepts [P-019](/decisions/proposals/2026-12-20-workshop/). All are `backlog` and unassigned.
+
+## Smallest end-to-end slice
+
+```text
+Create issue → discover issue → claim issue → record a note
+    → attach evidence → submit for review → inspect the result in Astro
+```
+
+That slice is SIM-0101 through SIM-0105. MCP, coverage views, and the inbox come after the slice works.
+
+## Sequence
+
+| ID | Title | Depends on |
+| --- | --- | --- |
+| [SIM-0101](/workshop/issues/SIM-0101/) | Load and validate Workshop records | P-019 accepted |
+| [SIM-0102](/workshop/issues/SIM-0102/) | Shared read and mutate library with revision checks | SIM-0101 |
+| [SIM-0103](/workshop/issues/SIM-0103/) | CLI for discovery, claim, notes, evidence, and submit | SIM-0102 |
+| [SIM-0104](/workshop/issues/SIM-0104/) | Astro project list, issue list, and issue detail | SIM-0101 |
+| [SIM-0105](/workshop/issues/SIM-0105/) | Review recording and acceptance mutations | SIM-0102, SIM-0103 |
+| [SIM-0106](/workshop/issues/SIM-0106/) | Traceability queries and coverage view | SIM-0101, SIM-0104 |
+| [SIM-0107](/workshop/issues/SIM-0107/) | MCP adapter over the shared library | SIM-0102, SIM-0105 |
+| [SIM-0108](/workshop/issues/SIM-0108/) | Derived director inbox | SIM-0104, SIM-0105 |
+| [SIM-0109](/workshop/issues/SIM-0109/) | Point AGENTS.md at Workshop onboarding | SIM-0103, SIM-0105, director approval |
+| [SIM-0110](/workshop/issues/SIM-0110/) | Durable Handbook requirement IDs | OD-W3 |
+
+## Order rationale
+
+Schemas and validation come first because every later tool depends on them. The shared library comes before CLI or MCP. Astro views can read records as soon as they validate. Review mutations complete the first slice. MCP is an adapter, not a second system. Inbox and AGENTS.md updates wait until the workflow is real.
+
+## Out of scope for implementation
+
+Database, hosted service, automatic dispatch, visual redesign, and game features.

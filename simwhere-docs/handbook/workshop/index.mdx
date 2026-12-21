@@ -1,0 +1,75 @@
+---
+title: Workshop
+description: "Proposed repository-native operating system for agent-led development. Not adopted."
+---
+
+<DesignStatus value="proposed" />
+
+> **Proposed foundations, pending director review.** This section does not change accepted gameplay requirements, The Valley's committed scope, or the binding rules in the repository-root `AGENTS.md`. Do not implement Workshop until the director records a decision on [P-019](/decisions/proposals/2026-12-20-workshop/).
+
+The Handbook defines Simwhere.
+
+**The Workshop is where we build it.**
+
+## Purpose
+
+Workshop is a lightweight, repository-native project system for a director and a collection of AI agents. An agent arriving with no conversation history should be able to understand the product, find work that matches its capabilities, claim an assignment, perform it, record evidence, and hand it off for verification.
+
+The director's attention stays on creative judgment, consequential decisions, and the quality of the product.
+
+The repository is the project's institutional memory.
+
+## Relationship to existing knowledge
+
+Workshop connects existing mechanisms. It does not replace them.
+
+| Kind of knowledge | Authoritative home | Workshop's job |
+| --- | --- | --- |
+| Product vision and accepted requirements | Handbook pages marked **Decided** / Established | Cite them. Never rewrite them from an issue or note. |
+| Proposed requirements | Proposals `P-xxx` and later-horizon pages | Keep them out of committed project scope until adopted. |
+| Design decisions | [Decision register](/decisions/) | Link issues and projects to `D-xxx` / `P-xxx`. |
+| Open questions | Owning handbook pages and [Ideas](/ideas/) | Surface them as blockers when they prevent work. |
+| Experimental findings | `experiments/<name>/` READMEs and handbook evidence summaries | Point evidence records at those artifacts. |
+| Implementation work | Currently implicit in git history and `AGENTS.md` work packages | Make it explicit as issues. |
+| Verification evidence | [Evidence](/evidence/diorama/) pages, experiment findings, tests | Attach structured evidence to issues and requirements. |
+| Agent rules | `AGENTS.md` | Remain binding. Workshop onboarding adds workflow, not a second constitution. |
+
+Accepted requirements, proposed requirements, decisions, open questions, experiments, implementation, and verification stay distinct.
+
+## Principles
+
+1. **The Handbook is authoritative.** Notes, issues, and agent reports cannot silently change a Decided item.
+2. **Work is traceable.** A significant issue names the requirements that authorize it. A requirement can be followed to issues and evidence.
+3. **Completion is not acceptance.** An agent reporting done does not establish that a requirement is satisfied.
+4. **Readiness is not a percentage of closed issues.** Product readiness is judged against milestone acceptance criteria and evidence.
+5. **Attention scales with consequence.** Routine agent activity stays ambient or discoverable. The director's inbox holds intervention items only.
+6. **One workflow.** No configurable workflow engine, story points, sprints, or velocity.
+7. **Repository-native storage.** Structured frontmatter plus MDX bodies. No database unless a concrete requirement cannot be met otherwise.
+8. **Smallest sufficient context.** An agent receives the issue, its project, cited requirements, relevant decisions, invariants, dependencies, evidence, and recent notes — with provenance and authority preserved.
+9. **Honest concurrency.** Git and local files do not provide distributed mutual exclusion. The initial coordination model states that plainly.
+10. **Original, simple, economical.** Prefer a relationship, a validated file, or a tool operation over a new object or service.
+
+## Scope of this proposal
+
+This assignment produces specifications, proposed schemas, representative records, tool contracts, and an initial backlog. It does not implement the Workshop UI, CLI, MCP server, coordination infrastructure, or game features.
+
+Read next:
+
+- [Object model](/workshop/object-model/)
+- [Storage](/workshop/storage/)
+- [Workflow](/workshop/workflow/)
+- [Tool contracts](/workshop/tools/)
+- [Information architecture](/workshop/information-architecture/)
+- [Verification and traceability](/workshop/verification/)
+- [Coordination](/workshop/coordination/)
+- [Onboarding](/workshop/onboarding/)
+- [Initial backlog](/workshop/backlog/)
+- [Implementation backlog](/workshop/implementation/)
+- [Open decisions](/workshop/open-decisions/)
+- [Scenario stress tests](/workshop/scenarios/)
+
+## Explicit exclusions
+
+Workshop does not initially need multiple organizations, billing, accounts, enterprise permissions, sprints, story points, velocity, custom workflows, notification preferences, real-time collaborative editing, third-party tracker integrations, hosted SaaS, automatic agent dispatch, elaborate dashboards, or AI productivity scores.
+
+Assignment is not dispatch. Claiming an issue does not launch an agent session.

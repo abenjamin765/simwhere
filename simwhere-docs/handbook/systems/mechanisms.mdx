@@ -1,0 +1,252 @@
+---
+title: Shared simulation mechanisms
+description: Proposed reusable patterns for needs, decisions, resources, capacity, commitments, and organizations. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+*Proposed, not adopted.* See [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/). These are design patterns for later work. They are not a framework to implement before The Valley is proven. First-playable behaviours remain the ordered list in the [simulation model](/world/model/) §4.
+
+No mechanism here may use an LLM, wall-clock time, or floating-point state. Decisions stay deterministic and inspectable ([D-006](/decisions/), [D-013](/decisions/), [I1–I3](/world/model/)).
+
+## 1. Need, opportunity, decision
+
+A living city depends on actors responding to circumstances. The shared loop is conceptual:
+
+```text
+recognize need
+  → discover opportunities
+  → evaluate feasible alternatives
+  → decide, recording factors
+  → optionally commit resources
+  → act on the appropriate cadence
+  → experience consequences
+  → reevaluate
+```
+
+| Step | Shared | Domain-specific |
+| --- | --- | --- |
+| Recognize need | Compare current relationships and resources with what the actor requires to continue | What counts as "enough housing", "suitable work", or "enough bread demand" |
+| Discover opportunities | Look at reachable vacancies, jobs, premises, lots, later contracts | Search radius, information limits, later skills |
+| Evaluate | Score feasible alternatives; drop infeasible ones | Factor sets differ by decision kind |
+| Decide | Store Decision with ≥1 factor | Thresholds and weights live in data |
+| Commit | Optional later reservation of capacity or money | Lease terms, construction queues, supply orders |
+| Act | Trips, construction progress, production, occupancy change | Cadence: tick, daily, seasonal |
+| Consequences | Update relationships, stocks, satisfaction, history | Who is affected follows relationships |
+| Reevaluate | Next cadence, or sooner if a relationship breaks | Departure already waits K days of low satisfaction |
+
+### Existing first-playable instances
+
+| Actor | Need | Opportunities | Decision |
+| --- | --- | --- | --- |
+| Gateway pool / household | Housing | Ready homes | Arrive and choose a home |
+| Adult | Work | Local jobs, mill, gateway jobs | Take the best job |
+| Household | Acceptable daily life | Stay or leave | Departure after persistent low satisfaction |
+| Resident household | Unmet demand + busy corner | Convert ground floor | Open a shop |
+| Occupied desirable building | Room to grow / demand | Add porch, extension, storey | Accretion |
+
+### Later examples, same loop
+
+| Example | Need | Opportunities | Likely decision-maker |
+| --- | --- | --- | --- |
+| Affordable housing | Occupancy that fits household and means | Vacant homes, later other dwellings, relocation | Household |
+| Employment | Suitable job | Local orgs, later skills match, region | Person |
+| Additional premises | Capacity or location | Vacant buildings, conversion, new lot | Organization or owner household |
+| Renovation | Condition or space | Accretion, repair, later contractor | Owner or occupying household |
+| Construction expansion | Unfilled project demand | Hire, tools, regional help | Construction organization |
+| Public service | Aggregated wishes or uncovered need | Commission, contract, wait | Steward changes conditions; provider still works |
+| Utility extension | Unconnected demand | Corridor, labour, materials, funds | Provider under later policy |
+| Relocation | Home no longer fits | Other homes in town or departure | Household |
+
+### Why not a universal utility function
+
+A single numeric utility would hide unlike concerns: affection for a home, commute pain, bread, school, and civic duty. It would also make inspection harder: the player needs the actual factors, not a collapsed score.
+
+The canonical model already uses **decision-kind factor lists**. Satisfaction is a weighted sum for stay-or-leave, and even that stores factors. Later decisions should keep kind-specific factors. Shared machinery is the loop, the feasibility filter, the RNG source, and the Decision record. Shared machinery is not one global objective.
+
+Feasibility comes before scoring. A household cannot choose a home that exceeds capacity. A person cannot take a filled job. An organization cannot start work it cannot staff or fund. Infeasible options never enter the scored set.
+
+## 2. Resources and capacity
+
+Believable causality matters more than commodity realism.
+
+| Thing | Representation | Conserved? | Renewed? | Geographic? | First playable |
+| --- | --- | --- | --- | --- | --- |
+| Treasury money | Balance + ledger | Yes, I9 | Levies and spending | Held by treasury | Yes |
+| Household money | Savings; income *Open* | If explicit money exists | Wages, later rent | Held by household | Coarse score allowed |
+| Labour | Persons with jobs and schedules | People persist; hours renew | Daily | Commute and later region | Jobs yes |
+| Time | Tick / day / season | Cadence | Always | No | Yes |
+| Land | Tiles, lots | Spatial | No | Yes | Yes |
+| Housing availability | Vacancy vs demand | Occupancy constrained | When homes ready or vacated | Local | Yes, coarse |
+| Goods | Later coarse stocks | If modelled | Production and trade | Premises and routes | Demand only, no stocks required |
+| Materials | Later coarse stocks | If modelled | Delivery | Sites and suppliers | No; construction is timed |
+| Electricity | Later network capacity | Instantaneous; little storage | Generation / import | Connected properties | No |
+| Water | Later stock + network | Yes if modelled | Weather, sources | Wells, pipes, region | No |
+| Transport capacity | Road graph, trips; later modes | Utilization derived | Daily | Graph | Roads and trips yes |
+| Service capacity | Staff, premises, later equipment | Occupancy of slots | Daily / seasonal | Coverage or network | Schoolhouse capacity yes |
+
+### Distinctions that change gameplay
+
+- **Money** can move through a ledger and wait in savings. It explains delay after job loss.
+- **Labour-time** cannot be stockpiled overnight. Unused hours vanish. That is why construction bottlenecks appear.
+- **Land** is exclusive and located. Designation creates opportunity.
+- **Electricity** is a connected flow with capacity. Nearness is not service.
+- **Water** can be stored and depleted. Drought is a stock and weather story.
+- **Housing availability** is occupancy against capacity, not a market minigame.
+- **Goods** can stay coarse: bread, grain, timber. SKU-level simulation is out of budget.
+
+Avoid a single Resource class that pretends these are the same. Shared ideas are holder, quantity, transfer cause, and whether a use consumes, reserves, or merely requires presence.
+
+### Capacity
+
+Capacity answers: how much can this place, organization, or network do or hold right now?
+
+```text
+capacity ≈ f(workers present, premises, equipment, money, materials, connections, policy)
+```
+
+The function is domain-specific. A bakery needs an oven, a worker, and later flour. A school needs rooms and staff. A railway needs track, vehicles, and an operator. The shared claim is that capacity is explained by those inputs, not by a hidden level.
+
+Occupancy capacity and civic capacity may remain stored integers. Production and service capacity should stay derived unless a stored cache is required for performance, in which case it is still derived state.
+
+## 3. Commitments
+
+Many later stories are about reserved futures: accepted jobs, leases, commissioned building, ordered materials, service requests, regional utility capacity, scheduled maintenance, funded expansion.
+
+| Concept | Time | Binding | Example |
+| --- | --- | --- | --- |
+| Intention | Future | No | A household thinking of moving |
+| Decision | Now | Choice recorded | Household chooses to leave |
+| Relationship | Ongoing | Yes, until ended | Employment, occupancy |
+| Commitment | Future | Yes, with reserved capacity or resources | Builder accepts a house; capacity is held |
+| Transaction | Now | Completed transfer | Levy paid; later goods purchased |
+| Event | Past | Happened | Shop opened; mill closed |
+
+A commitment, if adopted later, would name participants, promised outcome, required resources, reserved capacity, time bounds, dependencies, and terminal states: complete, cancel, fail. Failure needs consequences that inspection can show: delay, lost deposit, vacancy, damaged reliability.
+
+### Whether commitments should be first-class
+
+| Approach | Strength | Cost |
+| --- | --- | --- |
+| Relationships with start/end ticks | Enough for Valley jobs and homes | Weak explanation of queues and reserved builders |
+| Commitment records without a new civic identity | Explains delay and competing projects | Extra state and lifecycle |
+| Full contract objects with negotiation | Rich later economy | Premature for hamlet play |
+
+*Hypothesis:* first-playable employment and occupancy can remain relationships created by decisions. Commitments become useful when construction capacity, leases, and regional contracts appear. That question stays *Open*.
+
+Commitments would explain:
+
+- unfinished sites waiting on a busy builder
+- a household that cannot take a home already promised
+- a utility crew booked on another street
+- a mill that closed because a supply agreement failed
+
+They should not become a player quest log.
+
+## 4. Shared organizational behaviour
+
+Later organizations can share an operational skeleton and still differ in what they do.
+
+### Shared skeleton
+
+- persistent identity and history
+- ownership, funding, and operation relationships ([P-011](/decisions/proposals/2026-12-20-emergent-economic-identity/))
+- premises or a service area
+- employees as labour capacity
+- money and later materials
+- operating costs
+- demand or need served
+- capacity
+- decisions with factors
+- dependencies on other organizations, networks, or the region
+- later commitments and operating policies
+
+Formation remains [P-010](/decisions/proposals/2026-12-20-organization-formation/): emergent, commissioned, contracted. Dissolution should end operations, release jobs, and keep identity in history.
+
+### Comparison
+
+| Organization | Serves | Capacity bound by | Spatial form | Funding sketch | Distinct behaviour |
+| --- | --- | --- | --- | --- | --- |
+| Bakery | Household demand for bread | Worker, oven, later flour, premises | Shopfront, customers arrive | Sales; owner household | Goods, foot traffic, hours |
+| Construction company | Building and repair need | Crew, tools, later materials, queue | Sites across town | Project payments | Commitments, competing jobs, delays |
+| Farm | Food supply | Land, season, later water and labour | Fields | Sales | Season and weather |
+| Power company | Connected demand for electricity | Generation, network, crew | Network | Fees, treasury, contract | Connection, not proximity |
+| Water utility | Connected demand for water | Source, storage, pipes, crew | Network + stock | Fees or treasury | Drought, rationing |
+| School | Children's education need | Rooms, staff | Civic premises, daily trips | Levy / treasury | Attendance, wishes, age |
+| Hospital | Care need | Staff, beds, supplies | Premises + catchment | Mixed | Later; not Valley |
+| Fire department | Response need | Crew, equipment, route, readiness | Coverage + travel time | Treasury or contract | Readiness, not daily customers |
+| Railway operator | Passenger and freight movement | Track, vehicles, staff | Regional network | Fares, freight, subsidy | Gateway capabilities |
+| Housing cooperative | Member housing need | Land, capital, construction, maintenance | Shared property | Member funds | Collective ownership and occupancy |
+| Public works | Public-realm maintenance | Crew, materials, treasury | Roads and later networks | Treasury | Steward-funded, still capacity-bound |
+
+A school is not a bakery. Both still need premises, people, funding, capacity, and a need. Specialization belongs in what is produced or delivered, how demand appears, and how space works: shop visit, classroom trip, network connection, emergency route, or field season.
+
+Shared mechanisms: employment, premises, funding, capacity, history, formation origins, ownership/funding/operation splits.
+
+Necessary specialization: goods versus service versus network versus readiness; customer visit versus membership versus civic entitlement; seasonal production; emergency response.
+
+### Service versus good
+
+*Open* in detail. Working distinction:
+
+- A **good** can be produced, stocked, moved, and consumed. Shortage appears as empty shelves or later prices.
+- A **service** is performed for a recipient and is limited by capacity and often by place or connection. Shortage appears as queues, uncovered homes, dark windows, or delayed sites.
+
+Construction is a service that changes a place. Bread is a good. Schooling is a service. Electricity is a network service. A bakery may later buy goods and sell goods. A fire crew sells no good; it holds readiness capacity.
+
+## 5. Time and causality
+
+The canonical cadences remain: tick, daily, seasonal. They are enough for The Valley.
+
+| Scale | Examples | Likely cadence | Notes |
+| --- | --- | --- | --- |
+| Tick | Trip advance, construction progress | Tick | Already canonical |
+| Day | Job search, shop demand, departures check, schedules | Daily | Already canonical |
+| Days to seasons | Building a house, later contractor queues | Tick progress + daily assignment | Valley uses N ticks, not labour |
+| Season | Levies, aging, chronicle summary, accretion | Seasonal | Already canonical |
+| Season to year | Household budgets, maintenance, business investment | Later daily or seasonal | Savings buffer delay |
+| Season | Drought, harvest | World weather + later stocks | Not Valley |
+| Years | Aging, births, household formation | M4 seasonal / yearly | Roadmap M4 |
+| Generations | Succession, building reuse | M4 and later | Persistent identity |
+| Years to decades | Infrastructure, rail, heritage | Later project commitments | Steward conditions + providers |
+
+### Understandable delay
+
+A household that loses a job should not always leave the next morning. Possible buffers, some already present:
+
+- satisfaction must stay low for K days
+- other local or gateway jobs
+- later savings and household sharing
+- later existing occupancy commitment
+- wishes that name the missing work
+
+Effects at different speeds stay understandable when inspection shows the current buffer: still employed elsewhere, still housed, savings remaining, or satisfaction falling. Do not prescribe coefficients here.
+
+### Scheduling caution
+
+Do not add a second clock. Later systems should attach to existing cadences unless a demonstrated need appears. Event-driven interruption is useful for relationship breaks (job ended, home condemned) so daily search can run with a recorded cause.
+
+## 6. Relationships as the causal fabric
+
+Shared rule: **consequences travel along relationships**. Systems should not emit a "neighbourhood decline" event that writes unrelated state.
+
+Examples:
+
+- Employment ending frees a person to search and changes household factors.
+- Occupancy ending makes a building vacant and may start a vacancy history.
+- A lost road connection makes a building unreachable ([I7](/world/model/)).
+- A later supply relationship failing reduces a bakery's capacity.
+- A later funding relationship failing stops a commissioned provider's expansion.
+
+History records the relationship change. Derived readings such as local custom or desirability update afterward.
+
+## 7. What this page does not authorize
+
+- A generic ECS, plugin organization framework, or utility AI library
+- First-playable commitments, goods stocks, or utility networks
+- Steward commands that assign jobs, shops, or household moves
+- Numeric coefficients or cadence changes
+
+See [Complexity and scope](/world/complexity/) for what belongs in The Valley.
+
+<RelatedDecisions ids={["D-002", "D-006", "D-007", "D-013", "P-001", "P-010", "P-011", "P-018"]} />

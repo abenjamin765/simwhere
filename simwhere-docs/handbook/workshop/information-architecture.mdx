@@ -1,0 +1,106 @@
+---
+title: Workshop information architecture
+description: "Proposed human-facing views, attention layers, and director inbox. Not a visual design."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review. This page specifies information, not visual design. A later visual package owns layout and appearance.
+
+Workshop applies the same attention philosophy as the game: as the project grows, the scale of the director's decisions should grow, not the number of decisions.
+
+## Attention layers
+
+| Layer | What it holds | Where it appears |
+| --- | --- | --- |
+| Ambient | Current milestone, active projects, counts of ready / in progress / review | Overview |
+| Discoverable | Issue histories, notes, dependencies, evidence | Issue, project, notes, coverage views |
+| Editorial | Meaningful summaries of what changed, risks, and readiness | Overview editorial block |
+| Intervention | Items that need director judgment | Director's inbox |
+
+Routine progress notes do not enter the inbox.
+
+## Views
+
+### Overview
+
+**Purpose.** Answer: what is the current milestone, what is actually ready, what changed, what needs me.  
+**Objects.** Roadmap milestone, active projects, ready and in-progress issues, open blockers, inbox items.  
+**Hierarchy.** Milestone and readiness first. Then inbox. Then active work. Then recent meaningful notes.  
+**Actions.** Open inbox, open project, open issue.  
+**States.** Empty inbox is a success state, not a missing widget.  
+**Navigation.** To projects, issues, inbox, coverage.  
+**Remain discoverable.** Full note streams, closed issues, experiment internals.
+
+### Projects
+
+**Purpose.** See outcomes, not ticket piles.  
+**Objects.** Projects, cited requirements, issues, open decisions, evidence of readiness.  
+**Hierarchy.** Objective, committed scope, exclusions, acceptance, then issues.  
+**Actions.** Open project, open related Handbook pages. Creating or rescoping a project is a director/planner act.  
+**States.** Proposed, active, paused, complete.  
+**Do not show.** A percent-complete bar derived from closed issues.
+
+### Issues
+
+**Purpose.** Find work.  
+**Objects.** Issues.  
+**Hierarchy.** Filters for project, status, blocked, capability, assignee. List first. A board is an optional second representation of the same states.  
+**Actions.** Open issue. Claiming from the UI is allowed only through the same mutation rules as the tools.  
+**States.** The six lifecycle states, plus a blocked marker.
+
+### Issue detail
+
+**Purpose.** The authoritative assignment.  
+**Objects.** Issue, project, requirements, dependencies, contributor, notes, evidence, reviews.  
+**Hierarchy.** Objective and status. Then scope and invariants. Then acceptance and evidence. Then notes and reviews.  
+**Actions.** Claim, release, add note, add evidence, submit, record review — all capability-gated.  
+**States.** Blocked banner if derived-blocked. Review findings visible after submission.
+
+### My work
+
+**Purpose.** What a selected contributor has been assigned or has claimed.  
+**Objects.** Issues where `assignee` or `claimedBy` matches.  
+**Actions.** Open, release, continue.  
+**Not required** for the first implementation slice.
+
+### Notes
+
+**Purpose.** Find research, handoffs, and director feedback.  
+**Objects.** Notes.  
+**Hierarchy.** Filter by kind and related object.  
+**Remain discoverable.** Notes are not the Overview's main content.
+
+### Requirements coverage
+
+**Purpose.** Trace accepted requirements to issues and evidence.  
+**Objects.** Handbook requirements, issues, evidence, gaps from `find_gaps`.  
+**Hierarchy.** Requirement → issues → evidence → unresolved gaps.  
+**Actions.** Open the Handbook page, open an issue.  
+**Forbidden.** A single coverage percentage presented as readiness.
+
+### Director's inbox
+
+**Purpose.** Consequential judgment only.  
+**Qualifies.**
+- Proposals requiring approval
+- Contradictory accepted requirements
+- Completed work whose `verification` is `director`
+- Blockers that need a design decision
+- Proposed changes to committed scope
+- Verification failures that agents cannot resolve
+- Conflicting architectural recommendations
+
+**Does not qualify.** Routine progress, successful claims, ordinary notes, speculative ideas already parked on [Ideas](/ideas/).
+
+**Resolution.** The director records a decision, accepts or returns work, or writes a director-feedback note. The inbox item disappears because the underlying condition is gone.
+
+**Repeated notifications.** Inbox items are derived from current conditions. There is no notification log to dismiss. If the condition remains, the item remains.
+
+## Navigation
+
+Add a Workshop group to the Handbook sidebar after director approval of the information architecture, or earlier if the director wants to review these proposed pages on the site. Spec pages and record indexes should be reachable. Individual notes need not fill the sidebar.
+
+## First slice views
+
+The smallest useful human surface is: project list, issue list, issue detail, and a rendered evidence/review history. Overview, coverage, and inbox can follow once records exist.

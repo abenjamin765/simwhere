@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simwhere.workshop.contributor.v1",
+  "title": "Workshop contributor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "status",
+    "capabilities",
+    "limitations",
+    "reviewAuthority"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^who-[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "kind": { "enum": ["human", "agent-role", "agent-session"] },
+    "status": { "enum": ["active", "unavailable", "retired"] },
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "reviewAuthority": { "enum": ["none", "advisory", "director"] }
+  }
+}

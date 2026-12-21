@@ -1,0 +1,89 @@
+---
+title: Attention and intervention
+description: Proposed attention levels, surface responsibilities, and standing policy. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+As the city grows, the scale of the player's decisions should grow. The number of routine decisions should not. Vision principle 9 already requires respect for attention: no nagging, no notification spam, no punishment for walking away.
+
+The city, inspector, and Chronicle are decided surfaces. The [Gazette](/experience/gazette/) and [Town Hall](/experience/town-hall/) remain proposed. [P-005](/decisions/) still says not to commit to a separate Town Hall screen before testing the flow. Deputies and standing policy are decided in principle and later in the roadmap; detailed mechanisms remain [P-003](/decisions/).
+
+This is **not adopted**. It does not add chrome to the first playable.
+
+## Proposal
+
+### Four levels of attention
+
+These are attention categories, not mandatory sequential stages. A sudden emergency may warrant immediate intervention. An ordinary event may remain ambient throughout its lifecycle.
+
+**Ambient — things you notice.** Developments communicated through the world itself: scaffolding, busy shops, lit windows, congestion, emergency vehicles, deteriorating infrastructure.
+
+**Discoverable — things you investigate.** Information available through inspection: why a household moved away, why a business closed, why a property lacks electricity, why a neighbourhood is desirable.
+
+**Editorial — things worth knowing.** Meaningful developments summarized through the Gazette or another appropriate editorial surface: trends, recurring problems, achievements, public concerns, competing proposals.
+
+**Intervention — things that need judgment.** Exceptional situations where existing institutions, resources, or standing policies cannot adequately respond, or where a meaningful public decision is required: major infrastructure, consequential policy, emergency funding, competing public priorities.
+
+### Attention criteria
+
+Explore understandable criteria for future evaluation. Do not introduce an opaque scoring algorithm at this stage.
+
+Potential considerations: severity; number of affected inhabitants; duration; rate of deterioration; existing response capacity; reversibility; financial consequences; whether meaningful player action is available; whether existing policy already resolves the situation; whether the development is a significant departure from normal conditions.
+
+Illustrative thresholds for later playtest, not requirements:
+
+- A single household departure remains discoverable through the cart and inspector.
+- A recurring service backlog that standing policy already handles stays ambient or editorial.
+- A fire that exceeds local and contracted capacity, or a proposal to fund a new provider, may warrant intervention.
+
+### Responsibilities of existing surfaces
+
+| Surface | Responsibility |
+| --- | --- |
+| World | Communicates visible conditions and activity |
+| Inspector | Explains specific objects, conditions, and causes |
+| Gazette | Interprets and summarizes significant developments |
+| Town Hall | Presents meaningful public decisions and proposals |
+| Deputies | Execute standing policies and manage delegated responsibilities |
+| Chronicle | Preserves significant historical developments |
+
+These surfaces should reference the same simulation facts. They should not maintain independent versions of reality. Avoid duplicating every event across every surface.
+
+If Gazette or Town Hall is never adopted as a separate screen, editorial and intervention work still needs a home that respects the city as the interface.
+
+### Standing policy
+
+An individual decision can become a reusable standing policy. After approving an electricity expansion, the steward might establish a policy to expand capacity as demand arises, anticipate future demand, prioritize existing customers and minimize expenditure, or require approval for major expansions.
+
+The selected policy changes actual organizational decisions and resource allocation. It does not grant unexplained bonuses. Routine operations continue under reasonable defaults when the player chooses not to engage.
+
+### Interruption budget
+
+Explore a limited player attention budget. The game should consolidate related developments, avoid repeated notices for the same underlying problem, and distinguish urgent situations from merely interesting ones.
+
+Do not commit to fixed notification quotas before playtesting. The player should be able to investigate any accessible condition without being obligated to monitor every system.
+
+See [Policy](/systems/policy/), [Gazette](/experience/gazette/), [Town Hall](/experience/town-hall/), [Chronicle](/experience/chronicle/), and the [design specimens](/experience/specimens/). Visual hierarchy in [The Living Map](/art-direction/living-map/), if adopted, should support these attention categories rather than compete with them.
+
+## Consequences
+
+This proposal must not add persistent chrome, tutorial pop-ups, or a notification inbox. New on-screen elements still need the city-is-the-interface review in the repository-root `AGENTS.md`.
+
+Urgent alerts remain exceptional. Ordinary friction should stay on the miniature or in inspection.
+
+Attention categories must not become unlock levels or a required escalation ladder.
+
+## Unresolved questions
+
+These remain *Open*. This proposal does not answer them.
+
+- When does a condition warrant a Gazette article or direct intervention?
+- How can attention remain manageable in very large settlements?
+- Where do editorial and intervention surfaces live if Gazette or Town Hall is never a separate screen?
+- How are related problems consolidated without hiding causes the inspector must still explain?
+- What defaults apply when the player never sets a standing policy?
+
+<RelatedDecisions ids={["D-001", "D-003", "D-012", "P-003", "P-004", "P-005", "P-015"]} />

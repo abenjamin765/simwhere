@@ -1,0 +1,465 @@
+---
+title: Ontology scenario coverage
+description: Proposed tests of the shared vocabulary against ten gameplay situations. Not playtest evidence.
+---
+
+<DesignStatus value="hypothesis" />
+
+These scenarios test [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/). They have **not** been simulated or playtested. They do not change The Valley or M3. Existing [design specimens](/experience/specimens/) remain the earlier sketches for fire, drought, and mill closure.
+
+A scenario **succeeds** when the proposed vocabulary can name the actors, relationships, needs, decisions, and visible consequences without a bespoke subsystem. A scenario **exposes a gap** when a required distinction is missing or still *Open*.
+
+## Coverage summary
+
+| Scenario | Horizon | Vocabulary result |
+| --- | --- | --- |
+| A. First bakery | Valley-adjacent | Mostly explained by existing shop emergence; supplies and revenue stay coarse |
+| B. Construction bottleneck | After Valley | Needs later construction capacity and probably commitments |
+| C. Growing family | M4 and later housing | Needs household change over time; dwelling model still *Open* |
+| D. Apartment conversion | Later property | Needs occupancy units or an equivalent; [P-017](/decisions/proposals/2026-12-20-residential-diversity/) remains *Open* |
+| E. Mill closes | Valley mill identity + later economy | Job and departure propagation works; money and customer cascades are thin today |
+| F. Railway arrives | Later region | Needs capable connections ([P-013](/decisions/proposals/2026-12-20-regional-connectivity/)) |
+| G. Drought | Later friction | Needs water stocks, weather, and later farms; not Valley |
+| H. Housing cooperative | Later institutions | Needs collective ownership; representation *Open* |
+| I. Abandoned property | M4 reuse | Vacancy and identity exist; maintenance responsibility is thin |
+| J. Overwhelmed town | Town scale | Shared needs and capacity help; simultaneous utilities need later providers and policy |
+
+## Perception key
+
+Used in each scenario:
+
+- **Immediate:** visible on the miniature
+- **Discoverable:** inspector, later Gazette
+- **Historical:** Chronicle when the event is significant
+- **Steward:** Town Hall or another intervention surface, only if judgment is required ([P-015](/decisions/proposals/2026-12-20-attention-and-intervention/))
+
+---
+
+## Scenario A — The first bakery
+
+### Initial conditions
+
+A hamlet has homes, morning foot traffic on a corner, and unmet resident demand for bread. No nearby seller exists. This is already a first-playable behaviour.
+
+### Actors, objects, relationships
+
+Resident household, its home building, later customers as households making shop trips, the new Business housed in the building, jobs if the shop employs anyone.
+
+### Needs and opportunities
+
+Need: bread, currently a coarse unmet demand. Opportunity: busy corner, eligible home, no competitor in radius R.
+
+### Resources and capacity
+
+First playable: owner household, premises, customers/day. Later: labour hours, oven capacity, flour.
+
+### Decisions and commitments
+
+Shop-opening Decision with factors. No commitment object required. Later a flour order could be a commitment.
+
+### State changes and observable consequences
+
+Ground floor converts. Awning appears. A queue forms at dawn. Walkers path to the shop. Inspector: opened by a named resident because people pass and nobody sells bread.
+
+### Steward interventions
+
+None required. The player made the corner possible with roads and homes.
+
+### Historical significance
+
+First shop is already a milestone ChronicleEntry.
+
+### Gaps
+
+The Valley can explain formation, premises, customers, and surprise. It does not yet explain flour, wholesale supply, or cash revenue. That coarseness is acceptable for M3 if inspection stays honest about the factors actually used.
+
+---
+
+## Scenario B — The construction bottleneck
+
+### Initial conditions
+
+Housing demand is high. Several lots are eligible. Local households cannot raise homes as fast as newcomers want them.
+
+### Actors, objects, relationships
+
+Households seeking homes, lots, buildings in site state, later a construction organization, later a regional contractor, steward designations and roads.
+
+### Needs and opportunities
+
+Need: housing. Opportunity: designated lots, later a builder with spare capacity, later a costlier regional crew.
+
+### Resources and capacity
+
+Later: builder labour-time, materials, money. First playable currently uses a development rate cap and N ticks, without labour.
+
+### Decisions and commitments
+
+Households wait, choose another home, or leave. A builder accepts projects up to capacity. Later commitments reserve crews. Competing projects queue.
+
+### State changes and observable consequences
+
+Scaffolds linger. Carts wait. Household wishes may name delay. Growth slows. A new workshop or contractor may appear if conditions allow.
+
+### Steward interventions
+
+Make room for Work land, commission a provider, contract regional help, or do nothing. Delay is a story.
+
+### Historical significance
+
+First local builder; a winter of unfinished cottages.
+
+### Gaps
+
+The Valley's automatic construction cannot express contractor expansion, reserved crews, or material shortage. This scenario is a later-horizon test. It is a primary reason commitments and construction capacity may matter after M3. Game design §9 already treats this as proposed growing pains, not M3 scope.
+
+---
+
+## Scenario C — The growing family
+
+### Initial conditions
+
+A household gains members or children age into needing space. The current home is tight. M4 introduces aging and household formation; The Valley does not.
+
+### Actors, objects, relationships
+
+Household, members, home building, owner if tenure exists, other vacant homes, later builders.
+
+### Needs and opportunities
+
+Need: suitable housing. Opportunities: remain, later renovate or add an accessory dwelling, relocate in town, leave.
+
+### Resources and capacity
+
+Savings, later construction capacity, available homes, preferences.
+
+### Decisions and commitments
+
+Household chooses among feasible housing options. Remaining in unsuitable housing is a valid outcome if alternatives fail feasibility or score worse.
+
+### State changes and observable consequences
+
+Crowding stays inspectable. A porch or later addition may appear. A cart may move the household. Another family may take the old home.
+
+### Steward interventions
+
+Make room for more Homes land. Do not assign the family a larger house.
+
+### Historical significance
+
+The Moreaus added a room; or the Moreaus moved across the lane.
+
+### Gaps
+
+Valley households do not grow. "Room to grow" exists as a wish and as the meadow hook. Renovation, accessory dwellings, and multi-room suitability need M4 and a resolved dwelling model. The decision loop still fits: need, opportunities, stay or move.
+
+---
+
+## Scenario D — The apartment conversion
+
+### Initial conditions
+
+A large house is under-occupied. Demand for smaller homes is high. An owner can fund work.
+
+### Actors, objects, relationships
+
+Owner, building, later dwellings, tenant households, builder, steward policy if later adopted.
+
+### Needs and opportunities
+
+Owner opportunity: rental income or housing provision. Household need: a home. Building opportunity: conversion without replacement.
+
+### Resources and capacity
+
+Owner money, construction capacity, later materials. Building identity remains.
+
+### Decisions and commitments
+
+Owner decides to convert. Builder commits capacity. Households decide to occupy units. Steward may later set conversion policy; inhabitants still choose.
+
+### State changes and observable consequences
+
+Work on the same house. Several lit windows where one household lived. New names on inspection. Architectural continuity: the house is still itself.
+
+### Steward interventions
+
+Later planning controls remain *Open*. Clear/condemn still follows displacement rules if used.
+
+### Historical significance
+
+"The Hale house became three dwellings."
+
+### Gaps
+
+Canonical occupancy is household-home on a building, with capacity. Multiple households in one building, ownership distinct from occupancy, and rental income are not first-playable state. [P-017](/decisions/proposals/2026-12-20-residential-diversity/) must be resolved before this scenario is honestly simulable. The vocabulary can name the needed relationships; it cannot pretend they already exist.
+
+---
+
+## Scenario E — The mill closes
+
+### Initial conditions
+
+A mill employs many local adults. Households live nearby. Shops depend on their custom. The Valley already has an abandoned mill that may reopen; this scenario is the reverse shock, closer to [specimen C](/experience/specimens/).
+
+### Actors, objects, relationships
+
+Mill business, employees, their households, local shops, mill building, gateway jobs, treasury levies.
+
+### Needs and opportunities
+
+Workers need jobs. Households need income and a reason to stay. Former workers may see opportunities to open small businesses. The building may be reused.
+
+### Resources and capacity
+
+Lost wages, later savings, remaining local jobs, gateway capacity, mill premises.
+
+### Decisions and commitments
+
+Owner or business closes for inspectable reasons. Workers rematch jobs. Households stay, commute, or leave. No decline script.
+
+### State changes and observable consequences
+
+Wheel stops. Fewer walkers to the mill. More walkers to the gateway. Dark windows if households leave. Later reuse if someone chooses it.
+
+### Steward interventions
+
+Repair public conditions the mill used, designate other Work land, ease commuting, or preserve heritage. No guaranteed stimulus.
+
+### Historical significance
+
+Closure, commuting, vacancy, and reuse belong in the Chronicle if they happened.
+
+### Gaps
+
+First-playable job matching, satisfaction, departure, and building identity already propagate part of the shock. Explicit wages, shop revenue, maintenance responsibility, and levy sensitivity are thin while household money remains *Open*. The scenario succeeds as a relationship cascade and exposes the financial-detail question.
+
+---
+
+## Scenario F — The railway arrives
+
+### Initial conditions
+
+A town is reachable by country road. Freight is slow or costly. A regional operator could extend a line if demand and land allow.
+
+### Actors, objects, relationships
+
+Settlement, gateway, later railway operator, industrial organizations, households, steward for land and funding.
+
+### Needs and opportunities
+
+Need: cheaper bulk movement, wider labour market. Opportunity: a capable connection, not a technology unlock.
+
+### Resources and capacity
+
+Construction capacity, land corridor, operator capacity, later rolling stock.
+
+### Decisions and commitments
+
+Operator proposes or accepts extension. Steward approves land or funds. Organizations decide whether new industry is viable. Households migrate or commute if opportunities appear.
+
+### State changes and observable consequences
+
+New track, freight movement, workshops, changed land demand near the station, noise or severance.
+
+### Steward interventions
+
+Corridor, funding, conditions, or refusal. Routine operation stays with the operator.
+
+### Historical significance
+
+The year the railway came.
+
+### Gaps
+
+Valley gateways store position and name only. This scenario needs [P-013](/decisions/proposals/2026-12-20-regional-connectivity/) connection capabilities and later organizations. The vocabulary's connection, capacity, and opportunity terms fit; the canonical objects are not yet rich enough.
+
+---
+
+## Scenario G — The drought
+
+### Initial conditions
+
+A settlement depends on wells, later pipes, gardens or farms, and possibly regional food. Weather turns dry for a long period. Neighbours may be dry too.
+
+### Actors, objects, relationships
+
+World weather, water sources, later utility, farms, grocers, households, regional suppliers, roads or rail.
+
+### Needs and opportunities
+
+Need: water and food. Opportunity: remaining stocks, another source, imports if the region still has supply, reduced consumption.
+
+### Resources and capacity
+
+Water as stock, farm yield, household savings, transport capacity, utility crew.
+
+### Decisions and commitments
+
+Households buy less or leave. Farmers change planting later. Utility rations by capacity. Carriers move food if paid and routes exist. Steward may fund a source or set temporary policy.
+
+### State changes and observable consequences
+
+Dry ground, thin markets, idle wheels, queues, later a deepened well.
+
+### Steward interventions
+
+Public works, contracts, rationing policy. Connectivity cannot invent grain the region does not have.
+
+### Historical significance
+
+The dry year.
+
+### Gaps
+
+Weather is world-owned, but drought, water stocks, agriculture, and food prices are not Valley systems. [P-014](/decisions/proposals/2026-12-20-friction-and-resilience/) already sketches this cascade. The ontology can host it as resources, capacity, relationships, and decisions. It cannot claim The Valley supports it.
+
+---
+
+## Scenario H — The housing cooperative
+
+### Initial conditions
+
+Several households share an unmet housing need and some savings. Private homes are scarce or unsuitable. Land or a convertible building might be available.
+
+### Actors, objects, relationships
+
+Member households, later cooperative organization, land or building, builder, steward designations.
+
+### Needs and opportunities
+
+Shared need: housing. Opportunity: pool funds, form an organization, commission construction, occupy as members.
+
+### Resources and capacity
+
+Member savings, later credit or public land conditions, construction capacity, maintenance labour.
+
+### Decisions and commitments
+
+Households decide to join. The cooperative decides to build or convert. Members occupy under cooperative rules. Maintenance is a continuing obligation.
+
+### State changes and observable consequences
+
+A shared house or court rises. Several households live there. Inspection shows member occupancy and shared responsibility.
+
+### Steward interventions
+
+Make land available, later recognize the organization, or decline public support. Do not assign members.
+
+### Historical significance
+
+The court the five households built together.
+
+### Gaps
+
+Collective ownership is *Open*. [P-011](/decisions/proposals/2026-12-20-emergent-economic-identity/) allows community ownership as a relationship, not a new economy. The scenario fails if cooperatives require a separate housing subsystem. It remains unsimulable until ownership, organization formation, and multi-household occupancy are resolved. That is an honest gap.
+
+---
+
+## Scenario I — The abandoned property
+
+### Initial conditions
+
+A household leaves. The home remains. No new occupant arrives immediately.
+
+### Actors, objects, relationships
+
+Departed household, vacant building, lot, later owner, later occupant, neighbours whose desirability may change.
+
+### Needs and opportunities
+
+Vacancy is an opportunity for another household. Neglect is a later maintenance failure. Redevelopment is a later owner decision.
+
+### Resources and capacity
+
+Later: owner money for upkeep, construction capacity for repair or replacement.
+
+### Decisions and commitments
+
+Household already decided to leave, with reasons. Later an owner decides whether to maintain, sell, convert, or ignore. Another household decides whether to occupy.
+
+### State changes and observable consequences
+
+Dark windows. Condition may fall. Garden goes wild. Eventually a new family, a board, or a ruin. Building identity remains unless replaced, in which case history stays and the new structure gets a new ID.
+
+### Steward interventions
+
+Clear follows condemnation rules if the structure is unsafe. The steward does not assign a new occupant.
+
+### Historical significance
+
+The empty house on the mill lane; later the family who reopened it.
+
+### Gaps
+
+Canonical building states already distinguish vacant and abandoned. Valley departure already leaves a home. Maintenance responsibility, property value, and long vacancy deterioration are later. Vacancy must stay distinct from abandonment. The scenario is partly supported and partly waiting on tenure and maintenance.
+
+---
+
+## Scenario J — The overwhelmed town
+
+### Initial conditions
+
+Population grows. Housing, school places, later electricity, and road capacity all tighten at once. Standing policy and deputies may exist. The player is not at the desk.
+
+### Actors, objects, relationships
+
+Households, school civic or later education provider, later utility, road network, treasury, deputies, regional providers.
+
+### Needs and opportunities
+
+Several needs at once. Opportunities: local expansion within capacity, regional contracts, slower growth, household adaptation or departure.
+
+### Resources and capacity
+
+Homes, classrooms, later network capacity, road throughput, treasury, labour.
+
+### Decisions and commitments
+
+Inhabitants keep deciding homes, jobs, and stays. Providers expand or queue work under capacity and later standing policy. Steward is interrupted only when judgment is required.
+
+### State changes and observable consequences
+
+Crowded school, unfinished homes, later dark streets, busy roads. Inspection names the missing capacity. The town may stabilize smaller.
+
+### Steward interventions
+
+Fund capacity, contract the region, set policy, or accept a slower town. A stable village remains success.
+
+### Historical significance
+
+The year the school filled; the streets that finally got lamps.
+
+### Gaps
+
+Valley already has housing demand, jobs, wishes, and a schoolhouse token. Simultaneous utility and transport overload is M5 and later. The attention proposal matters here: routine overload should not become a notification storm. The ontology supports the situation as competing needs against capacity. It does not add those town systems to M3.
+
+---
+
+## Scenarios that expose weaknesses
+
+1. **B, D, H** need distinctions the canonical model does not yet have: construction labour, occupancy units, collective ownership.
+2. **E** shows that relationship propagation is the right causal story, and that coarse money limits how far the cascade can be inspected.
+3. **F and G** need later world and regional state. Shared vocabulary is not the same as implemented support.
+4. **A** succeeds only if we accept coarse goods. If play later requires flour shortages, stocks must be added without a full commodity market.
+5. **C** needs time: households must be able to change. That is M4, not a new ontology.
+
+Do not simplify these scenarios to claim the current model already covers town-scale play.
+
+## Player perception by concept
+
+| Concept | Immediate | Discoverable | Historical |
+| --- | --- | --- | --- |
+| Household | Cart, lit window, figures | Names, factors, wishes | Arrival, departure |
+| Employment | Walkers to work or gateway | Job, commute, reasons | Mill reopening, closures later |
+| Shop / business | Awning, queue | Owner, demand, competition | First shop |
+| Construction capacity | Lingering scaffold, waiting carts | Why a site is unfinished | A slow building season |
+| Occupancy / vacancy | Lit or dark windows | Who lives here, why empty | Long vacancy |
+| Building investment | Porch, storey, repair | Who changed it and why | Significant conversion |
+| Road / connection | Continuous road, carts | Access, later mode and capacity | Bridge, later railway |
+| Service shortage | Queue, idle schoolyard, later dark lamps | Missing capacity or connection | A hard winter |
+| Steward conditions | New road, painted lots, schoolhouse | What the player changed | Public works |
+| Derived decline | Closures, vacancy, fewer walkers | Relationship causes | A mill's silence |
+
+Deputies, if later present, report standing public-realm work. They do not replace inspection.
+
+<RelatedDecisions ids={["D-004", "D-006", "D-012", "P-013", "P-014", "P-015", "P-017", "P-018"]} />

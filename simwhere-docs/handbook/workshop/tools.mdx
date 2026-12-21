@@ -1,0 +1,242 @@
+---
+title: Workshop tool contracts
+description: "Proposed shared programmatic interface for CLI, MCP, and later server-side use."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review. Do not implement these tools until P-019 is accepted.
+
+CLI, MCP, and any Astro server-side helper must share one library, one validator, and one mutation path. Three independent implementations are forbidden.
+
+Responses are structured. Agents must not parse a paragraph to learn whether an operation succeeded.
+
+## Common envelope
+
+Success:
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "warnings": []
+}
+```
+
+Failure:
+
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "revision_conflict",
+    "message": "Issue SIM-0004 is at revision 3, not 2.",
+    "details": { "id": "SIM-0004", "expectedRevision": 2, "actualRevision": 3 }
+  }
+}
+```
+
+Error codes: `not_found`, `validation_failed`, `illegal_transition`, `revision_conflict`, `blocked`, `unauthorized`, `already_claimed`, `missing_evidence`, `reference_unresolved`, `cycle_detected`.
+
+Mutations that change an issue require `expectedRevision` and increment `revision` on success.
+
+Idempotency: repeating a successful read is free. Repeating `claim_issue` with the same claimant and the post-claim revision returns the current claim. Repeating `add_note` creates a new note unless the caller supplies a client `idempotencyKey` that already exists.
+
+## Consolidated surface
+
+The candidate list in the assignment was reduced where operations overlapped.
+
+| Candidate | Disposition |
+| --- | --- |
+| `get_project_context` | Folded into `get_context` |
+| `link_requirement`, `add_dependency` | Folded into `update_issue` |
+| `assign_issue` | Folded into `update_issue` (`assignee`) |
+| `report_blocker` | Folded into `add_note` with `kind: blocker` |
+| `request_changes`, `accept_issue` | Folded into `record_review` verdicts |
+| `find_uncovered_requirements`, `find_conflicts` | Folded into `find_gaps` |
+
+## Discovery
+
+### `list_projects`
+
+**Purpose.** List projects.  
+**Input.** `{ "status?": "active" }`  
+**Output.** `{ "projects": [{ "id", "title", "status", "milestone" }] }`  
+**Preconditions.** None.  
+**Mutations.** None.  
+**Idempotent.** Yes.
+
+### `get_project`
+
+**Purpose.** Return one project and its issue IDs.  
+**Input.** `{ "id": "PROJ-m1-hamlet" }`  
+**Output.** Project record plus `issueIds`.  
+**Failure.** `not_found`.
+
+### `list_issues`
+
+**Purpose.** Filter issues.  
+**Input.** `{ "project?", "status?", "assignee?", "capability?", "blocked?" }`  
+**Output.** `{ "issues": [summary] }`  
+**Mutations.** None.
+
+### `get_issue`
+
+**Purpose.** Return the full issue, derived blocked flag, and related note/evidence/review IDs.  
+**Input.** `{ "id": "SIM-0004" }`  
+**Output.** Full record.
+
+### `get_ready_work`
+
+**Purpose.** Issues a contributor may claim.  
+**Input.** `{ "contributorId": "who-simulation", "capabilities?": ["rust"] }`  
+**Output.** Ready, unblocked issues whose required capabilities are a subset of the contributor's capabilities.  
+**Notes.** Matching is advisory. The tool does not claim.
+
+### `get_dependencies`
+
+**Purpose.** Show dependency status for an issue or project.  
+**Input.** `{ "id": "SIM-0007" }`  
+**Output.** `{ "dependsOn": [{ "id", "status", "blocked" }] }`
+
+### `get_context`
+
+**Purpose.** Assemble the smallest sufficient context package.  
+**Input.** `{ "id": "SIM-0004", "detail?": "brief" | "standard" | "full" }`  
+**Output.**
+
+```json
+{
+  "issue": {},
+  "project": {},
+  "requirements": [{ "ref": "world/model", "authority": "accepted", "excerpt": "..." }],
+  "decisions": [{ "id": "D-008", "authority": "accepted" }],
+  "invariants": ["I1", "I2"],
+  "dependencies": [],
+  "evidence": [],
+  "notes": [],
+  "blockers": [],
+  "authorityOrder": ["AGENTS.md", "handbook", "decisions", "issue", "project", "evidence", "notes", "proposals"]
+}
+```
+
+**Detail levels.** `brief` is the issue, blockers, and requirement titles. `standard` adds excerpts, decisions, recent notes, and evidence summaries. `full` adds longer excerpts. The repository remains available; context assembly ranks what matters.
+
+**Provenance.** Every excerpt names its source and authority. Proposals are labelled proposed.
+
+### `list_contributors`
+
+**Purpose.** List contributor records.  
+**Input.** `{}`  
+**Output.** Contributor summaries.
+
+## Planning
+
+### `create_project` / `create_issue`
+
+**Purpose.** Create a record.  
+**Input.** Full object minus server-assigned timestamps.  
+**Validation.** Schema, unique ID, resolvable references, no dependency cycles.  
+**Mutations.** Writes a new file.  
+**Failure.** `validation_failed`, `cycle_detected`.
+
+### `update_issue`
+
+**Purpose.** Edit planning fields: title, priority, requirements, dependsOn, capabilities, paths, assignee, body sections.  
+**Input.** `{ "id", "expectedRevision", "patch": {} }`  
+**Preconditions.** Caller is planner or director, or the issue is still `backlog`/`ready` and the patch does not claim or accept.  
+**Forbidden.** Setting `status: done`; clearing evidence; expanding Valley committed scope.  
+**Concurrency.** Revision check.
+
+## Execution
+
+### `claim_issue`
+
+**Purpose.** Take responsibility for ready work.  
+**Input.** `{ "id", "contributorId", "expectedRevision" }`  
+**Preconditions.** See [workflow](/workshop/workflow/).  
+**Mutations.** Status, claim fields, revision.  
+**Failure.** `already_claimed`, `blocked`, `revision_conflict`, `illegal_transition`.  
+**Idempotency.** Same claimant, already in progress, returns current state.
+
+### `release_issue`
+
+**Purpose.** Relinquish a claim.  
+**Input.** `{ "id", "contributorId", "expectedRevision", "note?" }`  
+**Preconditions.** Caller is `claimedBy` or director.  
+**Mutations.** Clears claim; status → `ready` unless director specifies otherwise.
+
+### `add_note`
+
+**Purpose.** Append institutional memory.  
+**Input.** `{ "kind", "author", "relatesTo", "body", "idempotencyKey?" }`  
+**Mutations.** Creates `NOTE-####`. A `blocker` note makes the related issue derived-blocked.  
+**Forbidden.** Editing Handbook requirements through a note.
+
+### `add_evidence`
+
+**Purpose.** Attach an evidence record.  
+**Input.** Evidence fields including `artifactRefs` and `limitations`.  
+**Validation.** At least one artifact or an explicit observation method; related issue exists.  
+**Forbidden.** Empty or fabricated observations.
+
+## Review
+
+### `submit_for_review`
+
+**Purpose.** Claimant reports completion.  
+**Input.** `{ "id", "contributorId", "expectedRevision" }`  
+**Preconditions.** Status `in_progress`; caller is claimant; required evidence present.  
+**Mutations.** Status → `review`. Claim remains until acceptance or release.  
+**Failure.** `missing_evidence`.
+
+### `record_review`
+
+**Purpose.** Record an evaluation.  
+**Input.** `{ "issue", "reviewer", "verdict", "findings", "evidenceConsidered" }`  
+**Effects.**
+- `accept` → issue `done` if reviewer authority is sufficient
+- `request-changes` → issue `in_progress` or `ready`
+- `reject` → issue `cancelled` or `ready`, as the review states
+- `needs-director` → stays `review`, appears in the director's inbox
+
+**Failure.** `unauthorized` if the reviewer cannot accept this verification level.
+
+### `reopen_issue`
+
+**Purpose.** Return accepted work to an actionable state.  
+**Input.** `{ "id", "directorId", "reason", "expectedRevision" }`  
+**Preconditions.** Director. Status `done`.  
+**Mutations.** Status → `ready`; claim cleared; reason stored as a note.
+
+## Maintenance
+
+### `validate_workspace`
+
+**Purpose.** Check schemas, IDs, references, cycles, and lifecycle invariants.  
+**Input.** `{}`  
+**Output.** `{ "ok", "errors": [], "warnings": [] }`  
+**Mutations.** None.
+
+### `find_gaps`
+
+**Purpose.** Discover traceability problems without inventing coverage percentages.  
+**Input.** `{ "kind?": "uncovered-requirements" | "issues-without-context" | "insufficient-evidence" | "blocked-by-decision" | "scope-leaks" | "stale-verification" }`  
+**Output.** Lists of IDs and reasons.  
+**Notes.** A count may be returned as the length of a list. It is not a readiness score.
+
+## Example
+
+```text
+claim_issue { "id": "SIM-0004", "contributorId": "who-simulation", "expectedRevision": 1 }
+→ { "ok": true, "data": { "id": "SIM-0004", "status": "in_progress", "revision": 2 } }
+```
+
+```text
+claim_issue { "id": "SIM-0004", "contributorId": "who-visual", "expectedRevision": 1 }
+→ { "ok": false, "error": { "code": "revision_conflict", ... } }
+```
+
+## Implementation note
+
+Until the shared library exists, agents may edit records by hand only if they follow the same rules. Hand edits are a bootstrap concession, not the long-term interface.

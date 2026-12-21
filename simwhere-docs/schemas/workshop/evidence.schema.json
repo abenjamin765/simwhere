@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simwhere.workshop.evidence.v1",
+  "title": "Workshop evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "issue",
+    "requirements",
+    "artifactRefs",
+    "method",
+    "performer",
+    "created"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^EV-[0-9]{4}$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "kind": {
+      "enum": [
+        "test-result",
+        "build-result",
+        "screenshot",
+        "performance",
+        "playtest",
+        "research-report",
+        "implementation-ref",
+        "docs-validation",
+        "human-review",
+        "agent-review"
+      ]
+    },
+    "issue": { "type": "string", "pattern": "^SIM-[0-9]{4}$" },
+    "requirements": { "type": "array", "items": { "type": "string" } },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "string" } },
+    "artifactRefs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "revision": { "type": ["string", "null"] },
+    "method": { "type": "string" },
+    "performer": { "type": "string" },
+    "created": { "type": "string" }
+  }
+}

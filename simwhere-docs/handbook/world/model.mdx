@@ -135,4 +135,20 @@ Consequences for clearing and demolition: `Clear` on an occupied private buildin
 - *Open:* Whether demolishing an occupied building should require a grace period (households given notice) or be immediate with displacement. (Leaning: notice period, visible on the building.)
 - *Open:* Storage strategy at scale (struct-of-arrays vs. ECS crate). Plain `Vec`s indexed by ID until profiling says otherwise.
 
-<RelatedDecisions ids={["D-006", "D-007", "D-008"]} />
+## 9. Later proposals (not adopted)
+
+The objects and behaviours above remain the canonical first-playable model. Later handbook proposals must extend this model; they must not create a parallel one.
+
+- Founding household characteristics such as skills, tools, and aspirations are **not** current Person or Household state. See [P-008](/decisions/proposals/2026-12-20-founding-population/).
+- Organizations as a common later actor remain proposed. See [P-001](/decisions/) and [P-010](/decisions/proposals/2026-12-20-organization-formation/).
+- Ownership, funding, and operation splits are proposed economic relationships, not new object classes. See [P-011](/decisions/proposals/2026-12-20-emergent-economic-identity/).
+- Gateways currently store a position and destination name. Richer connection characteristics remain proposed. See [P-013](/decisions/proposals/2026-12-20-regional-connectivity/).
+- Friction is **not** a canonical object. Whether it is state, a derived condition, a recorded event, or a combination remains open. See [P-014](/decisions/proposals/2026-12-20-friction-and-resilience/).
+- Attention categories and standing-policy examples are proposed experience rules, not new simulation objects. See [P-015](/decisions/proposals/2026-12-20-attention-and-intervention/).
+- A dwelling or occupancy unit is **not** current state. Whether it should become an object, a specialization, or a derived representation remains open. See [P-017](/decisions/proposals/2026-12-20-residential-diversity/).
+- Building condition, occupancy, prosperity, and density are not a single canonical quality score. First-playable Building state remains form, condition, and site/occupied/vacant/abandoned.
+- A shared simulation vocabulary is proposed in [P-018](/decisions/proposals/2026-12-20-minimum-viable-ontology/). Needs, opportunities, capacity, and commitments are not new canonical objects. The objects in §3 remain the first-playable model.
+
+Any adopted change must keep I1–I15 intact, including deterministic seeding and inhabitant-owned state.
+
+<RelatedDecisions ids={["D-006", "D-007", "D-008", "P-008", "P-010", "P-011", "P-013", "P-014", "P-015", "P-017", "P-018"]} />

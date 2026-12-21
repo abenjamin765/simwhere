@@ -1,0 +1,57 @@
+---
+id: SIM-0108
+title: Derived director inbox
+description: Surface intervention items only.
+project: PROJ-workshop
+status: backlog
+priority: normal
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - P-019
+  - workshop/information-architecture
+dependsOn:
+  - SIM-0104
+  - SIM-0105
+capabilities:
+  - astro
+  - workshop
+paths:
+  - simwhere-docs
+verification: validation
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Show the director only consequential items: proposals, director-level reviews, scope changes, and decision blockers.
+
+## Context
+
+Routine notes must not flood the inbox.
+
+## Scope
+
+Derived inbox view. No notification log.
+
+## Out of scope
+
+Email, badges, preference settings.
+
+## Invariants
+
+Inbox items disappear when the underlying condition is resolved.
+
+## Acceptance criteria
+
+- SIM-0001 and SIM-0011 appear while they need director judgment.
+- A progress note does not appear.
+
+## Required evidence
+
+Docs build and a screenshot or HTML excerpt of the inbox.

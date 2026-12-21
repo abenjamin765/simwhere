@@ -1,0 +1,118 @@
+---
+title: Workshop verification and traceability
+description: "Proposed evidence conventions, review levels, requirement coverage, and product readiness."
+---
+
+<DesignStatus value="proposed" />
+
+> Proposed. Pending director review.
+
+Workshop should make it difficult to confuse activity with accomplishment.
+
+## Traceability chain
+
+```text
+Vision and accepted Handbook requirements
+    → implementation issues
+        → artifacts and evidence
+            → verification / review
+                → project readiness against milestone acceptance
+```
+
+Relationships are many-to-many. One requirement may need several issues. One issue may serve several requirements.
+
+## Requirement references
+
+Until durable requirement IDs exist, cite:
+
+- Decision IDs: `D-004`
+- Invariants: `I11`
+- Milestones: `roadmap:M1`
+- Pages: `world/model`
+- Sections: `experience/game-design` plus a heading slug, once slug stability is confirmed
+
+`validate_workspace` reports broken references. It does not invent missing Handbook IDs.
+
+## Evidence record
+
+Every evidence record identifies:
+
+- What was evaluated
+- Which artifact or revision was evaluated
+- How the evaluation was performed
+- Who or what performed it
+- What was observed
+- Limitations
+- Which acceptance criteria or requirements it supports
+
+Existing Handbook evidence pages and experiment READMEs remain the artifacts. Workshop evidence indexes them and ties them to issues.
+
+## Kinds of proof
+
+| Kind | Typical use |
+| --- | --- |
+| Automated tests | Simulation invariants, replay hashes |
+| Build results | Docs build, web typecheck |
+| Screenshots / recordings | Visual milestones |
+| Performance measurements | FPS and later sim timings |
+| Playtest observations | M3 acceptance |
+| Research reports | Experiment READMEs |
+| Implementation references | Paths and commits |
+| Documentation validation | Handbook build and link checks |
+| Human review | Director judgment |
+| Independent agent review | Advisory evaluation |
+
+## Proportionate verification
+
+| Work | Minimum |
+| --- | --- |
+| Documentation typo | Docs validation |
+| Research spike | Experiment README: question, method, result, what it does not prove |
+| Simulation change | Tests, `sim-cli` demonstration, replay hashes if behaviour changed |
+| Visual change | Screenshots or recording at specified times and zooms, plus FPS when the roadmap requires it |
+| Consequential design | Director acceptance |
+
+Never manufacture evidence.
+
+## Completion versus acceptance
+
+| Stage | Meaning |
+| --- | --- |
+| Contributor-reported completion | `submit_for_review` |
+| Automated verification | Tests or builds recorded as evidence |
+| Independent evaluation | Review by someone who did not do the work |
+| Director acceptance | Required for milestone demonstrations and `verification: director` issues |
+
+An issue is `done` only after the acceptance appropriate to its verification level.
+
+## Coverage without fake metrics
+
+`find_gaps` may list:
+
+- Accepted requirements without associated work
+- Issues without authoritative context
+- Requirements with implementation claims but insufficient evidence
+- Requirements affected by a proposed change
+- Issues blocked by unresolved decisions
+- Proposed features appearing in committed scope
+- Previously verified requirements that later changes may have affected
+
+If a tool returns a count, the count is the length of that list. It does not establish product readiness.
+
+## Product readiness
+
+A project is ready when its acceptance demonstration has been accepted. Nine closed cosmetic issues and one unresolved foundational requirement do not make a project ready.
+
+The [roadmap](/roadmap/) remains the milestone authority. Workshop projects point at those milestones. They do not replace them.
+
+## Current coverage gaps (as of this proposal)
+
+These are observations from inspecting the repository on 2026-12-20, not a complete audit:
+
+- M1 Track S has no `crates/` implementation and no headless evidence.
+- M1 Track V has diorama screenshots, a recording, and Chrome / M1 Max FPS. Safari, Firefox, Tauri, Windows, Linux, and the integrated-GPU baseline remain untested.
+- M0 is documented; README still says foundations await review. Director acceptance of M0 is not recorded as a Workshop review.
+- M2 and M3 have no implementation evidence. The web app still uses `ScriptedValleyFixture`.
+- Art trials evidence exists; [P-007](/decisions/) still awaits director approval.
+- Living Map laboratory findings exist and do not adopt [P-016](/decisions/).
+- Handbook pages lack durable requirement IDs, so section-level traceability is fragile.

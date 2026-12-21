@@ -1,0 +1,38 @@
+---
+title: Workshop as the repository-native work system
+description: Proposed foundations for coordinating agent-led development. Not adopted.
+---
+
+<DesignStatus value="proposed" />
+
+## Context
+
+Simwhere already has a Handbook, a decision register, evidence pages, experiment READMEs, and `AGENTS.md` work-package rules. It does not have a shared, queryable record of issues, claims, evidence, and reviews. Agents currently depend on conversation history and implicit assignments.
+
+The director asked for foundations of Workshop: a lightweight, repository-native system that connects requirements, work, evidence, and verification. This proposal does not change gameplay, The Valley, or accepted architecture decisions D-001 through D-013.
+
+## Proposal
+
+Adopt Workshop as specified under [Workshop](/workshop/):
+
+- Handbook remains authoritative for product requirements.
+- Projects, issues, contributors, notes, evidence, and reviews become versioned MDX records.
+- Assignment is fields on an issue, not a separate object.
+- Blockers and inbox items are derived conditions.
+- One lifecycle: backlog, ready, in progress, review, done, cancelled.
+- CLI and MCP, when built, share one validation and mutation library.
+- Initial coordination is a single authoritative workspace plus revision checks. Distributed mutual exclusion is not claimed.
+
+Workshop implementation stays blocked until this proposal is accepted.
+
+## Consequences
+
+- Agents can discover and hand off work without reconstructing conversation history.
+- The director gains an inbox of consequential items rather than a stream of routine updates.
+- Handbook pages may later need durable requirement IDs.
+- `AGENTS.md` should point at Workshop only after the first implementation slice works.
+- If multi-clone claiming becomes common, coordination must evolve. The initial model will not be enough.
+
+## Not decided by this proposal
+
+Visual design of Workshop views, exact CLI package layout, durable `REQ-` IDs, and M0/M1 milestone acceptance.

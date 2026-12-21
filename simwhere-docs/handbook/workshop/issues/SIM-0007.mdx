@@ -1,0 +1,65 @@
+---
+id: SIM-0007
+title: Demonstrate M1 headless acceptance
+description: Timeline, golden replay, invariant tests, and native/WASM hash parity.
+project: PROJ-m1-hamlet
+status: backlog
+priority: high
+type: testing
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - roadmap:M1
+  - architecture
+  - D-008
+  - I1
+dependsOn:
+  - SIM-0006
+capabilities:
+  - rust
+  - simulation
+  - wasm
+  - deterministic-systems
+paths:
+  - crates/sim
+  - crates/sim-cli
+  - crates/sim-wasm
+  - tests/replays
+verification: director
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Produce the M1 Track S demonstration required by the roadmap.
+
+## Context
+
+Acceptance is a readable `sim-cli` timeline, identical golden hashes natively and under WASM, I1–I15 property tests, and the Work-land commuting assertion.
+
+## Scope
+
+Add `tests/replays/first_road.json`, run the 20-day valley scenario, record hashes, run property tests, and write evidence.
+
+## Out of scope
+
+Declaring M1 complete without director acceptance. Renderer work.
+
+## Invariants
+
+Any hash-changing behaviour must update golden files in the same change, with a reason.
+
+## Acceptance criteria
+
+- The roadmap command prints arrivals, jobs, and departures with reasons.
+- Native and WASM hashes match at checkpoints.
+- I1–I15 property tests pass.
+- The Work-land scenario assertion holds.
+
+## Required evidence
+
+Command, output excerpt, hash table, test results. Director acceptance of the demonstration.

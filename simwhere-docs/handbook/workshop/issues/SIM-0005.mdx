@@ -1,0 +1,64 @@
+---
+id: SIM-0005
+title: Implement world grid, roads, designations, commands, RNG, and state hash
+description: First simulation state slice for the headless hamlet.
+project: PROJ-m1-hamlet
+status: backlog
+priority: high
+type: engineering
+assignee: null
+claimedBy: null
+claimedAt: null
+claimRevision: null
+revision: 1
+requirements:
+  - world/model
+  - D-007
+  - D-008
+  - I1
+  - I2
+  - I3
+  - I4
+dependsOn:
+  - SIM-0004
+capabilities:
+  - rust
+  - simulation
+  - deterministic-systems
+paths:
+  - crates/sim
+  - crates/sim-cli
+verification: independent
+created: 2026-12-20
+updated: 2026-12-20
+---
+
+## Objective
+
+Represent the valley world, apply steward road and designation commands, and hash state deterministically.
+
+## Context
+
+The [simulation model](/world/model/) defines World, Tile, roads, gateways, lots, treasury, and command application at tick start. M1 Track S needs this before households can arrive.
+
+## Scope
+
+48×48 valley tiles, country road and gateways, `BuildRoad` and `Designate`, seeded RNG in World, command log, state hash, versioned save/load skeleton.
+
+## Out of scope
+
+Household decisions, shops, renderer, sandbox tools beyond what save headers require.
+
+## Invariants
+
+I1–I4, I7, I9, I12, I13. Ordered storage. No wall clock.
+
+## Acceptance criteria
+
+- Same seed and commands produce the same hash.
+- Steward commands cannot write inhabitant state, even if inhabitants are still stubs.
+- `sim-cli` can apply a short command log and print the hash.
+
+## Required evidence
+
+Unit tests, a `sim-cli` run excerpt, and hash output for two identical runs.
