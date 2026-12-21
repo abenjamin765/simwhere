@@ -13,9 +13,11 @@ requirements:
   - world/model
 dependsOn:
   - PROJ-m0-foundations
+parallelWith:
+  - PROJ-m0-foundations
 openDecisions: []
-created: 2026-12-20
-updated: 2026-12-20
+created: "2026-12-20"
+updated: "2026-12-20"
 ---
 
 ## Objective
@@ -34,6 +36,10 @@ Renderer integration. M3 shops, schoolhouse, wishes, naming, and Chronicle. Late
 
 `sim-cli run valley --seed 1 --commands tests/replays/first_road.json --days 20` prints a readable timeline. Golden replay hashes match natively and under WASM. Property tests for I1–I15 pass. A scenario assertion shows off-map commuting without Work land and local work with it.
 
+## Parallel work
+
+This project depends on PROJ-m0-foundations for completion. `parallelWith` records explicit permission for Track S work to proceed while M0 awaits director acceptance.
+
 ## Readiness
 
-`crates/` does not exist. No headless evidence exists. The project is not ready.
+`crates/` does not exist. No headless evidence exists. Completing SIM-0007 would not complete this project. The project is not ready.

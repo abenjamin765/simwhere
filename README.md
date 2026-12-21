@@ -8,7 +8,7 @@ You play an **unseen, enduring steward**. You lay roads, designate land and buil
 
 ## Status
 
-**M0 Foundations: design complete, awaiting review.** There is no code yet. The next milestone (M1) runs two parallel tracks: a visual diorama and a headless simulation.
+**M0 Foundations: design complete, awaiting formal director acceptance.** An M1 visual diorama exists in `web/`, with screenshots, a recording, and Chrome / M1 Max FPS evidence. Other M1 environments remain untested. `crates/` is absent, so the M1 simulation track has not started. M1 is not accepted.
 
 ## Documents (authoritative)
 

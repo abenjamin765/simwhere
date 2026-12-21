@@ -11,11 +11,13 @@ requirements:
   - art-direction
 dependsOn:
   - PROJ-m0-foundations
+parallelWith:
+  - PROJ-m0-foundations
 openDecisions:
   - P-007
   - OD-W10
-created: 2026-12-20
-updated: 2026-12-20
+created: "2026-12-20"
+updated: "2026-12-20"
 ---
 
 ## Objective
@@ -34,6 +36,10 @@ Real simulation. Living Map adoption. Production restyle from art trials.
 
 Roadmap M1 Track V acceptance, including screenshot tests, a 60-second recording, FPS on the named environments, and a Tauri versus Electron recommendation.
 
+## Parallel work
+
+This project depends on PROJ-m0-foundations for completion. `parallelWith` records explicit permission for Track V work to proceed while M0 awaits director acceptance.
+
 ## Readiness
 
-A diorama exists in `web/` with screenshots, a recording, and Chrome / M1 Max FPS. Several required environments are untested. The project is not ready.
+A diorama exists in `web/`. Screenshots, a recording, and Chrome / M1 Max FPS evidence exist. Safari, Firefox, Tauri, Windows, Linux, and the integrated-GPU baseline remain untested. Completing SIM-0002 or SIM-0003 would not complete this project. Director acceptance of the M1 demonstration is still required. The project is not ready.

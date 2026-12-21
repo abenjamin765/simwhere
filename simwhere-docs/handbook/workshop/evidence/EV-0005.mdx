@@ -1,0 +1,27 @@
+---
+id: EV-0005
+title: Evidence for SIM-0102
+kind: test-result
+issue: SIM-0102
+requirements:
+  - P-019
+  - workshop/tools
+  - workshop/coordination
+acceptanceCriteria: []
+artifactRefs:
+  - workshop/src/library.ts
+  - workshop/test/mutate.test.ts
+revision: null
+revisionUnknown: true
+method: Ran mutation tests for stale claims, illegal transitions, and append-only notes.
+performer: who-workshop
+created: "2026-12-21"
+---
+
+## Observed
+
+A stale claim fails. A successful claim increments revision and sets claimedBy. Notes and evidence are new files.
+
+## Limitations
+
+Independent acceptance has not been recorded.

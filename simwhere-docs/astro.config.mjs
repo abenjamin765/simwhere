@@ -25,6 +25,11 @@ export default defineConfig({
 		'/evidence/m1-diorama-perf': '/evidence/performance/',
 	},
 	vite: {
+		server: {
+			fs: {
+				allow: ['..'],
+			},
+		},
 		plugins: [autoImportHandbookComponents()],
 		resolve: {
 			alias: {

@@ -1,0 +1,20 @@
+{
+  "capabilities": [
+    "rust",
+    "simulation",
+    "deterministic-systems",
+    "wasm",
+    "typescript",
+    "threejs",
+    "vue",
+    "visual-design",
+    "art-direction",
+    "documentation",
+    "astro",
+    "research",
+    "review",
+    "playtest",
+    "platform",
+    "workshop"
+  ]
+}

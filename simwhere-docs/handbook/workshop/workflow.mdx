@@ -5,7 +5,7 @@ description: "Proposed issue lifecycle, claiming, blockers, review, acceptance, 
 
 <DesignStatus value="proposed" />
 
-> Proposed. Pending director review.
+> Proposed. Not adopted.
 
 ## Lifecycle states
 
@@ -19,13 +19,15 @@ backlog → ready → in_progress → review → done
 | State | Meaning |
 | --- | --- |
 | `backlog` | The work is known and not yet claimable. |
-| `ready` | The assignment is complete enough to claim. Dependencies that must finish first are `done`. |
+| `ready` | The assignment is complete enough to claim. Dependencies that must finish first are satisfied. |
 | `in_progress` | A contributor has claimed the issue and is authorized to perform the scoped work. |
 | `review` | The claimant has submitted evidence and stopped claiming completion as acceptance. |
-| `done` | An authorized reviewer accepted the work. |
+| `done` | An authorized reviewer accepted the current submission. |
 | `cancelled` | The work will not be done. The record remains. |
 
 There is one workflow. It is not configurable.
+
+Completing an issue is not milestone acceptance. A `done` investigation may list outstanding requirements. Dependent milestone work stays unclaimable until the required project is director-accepted and `complete`.
 
 ## Conditions that are not states
 
@@ -33,11 +35,11 @@ There is one workflow. It is not configurable.
 | --- | --- |
 | Unassigned | `assignee: null`, `claimedBy: null` |
 | Assigned | `assignee` set; status may still be `ready` |
-| Claimed | `claimedBy` set; status `in_progress` |
-| Blocked | Derived, or an open blocker note. Status stays where it is. |
+| Claimed | `claimedBy` set; status `in_progress` or `review` |
+| Blocked | Derived. Status stays where it is. |
 | Deferred | Remains `backlog` with a note explaining why |
-| Rejected submission | Review verdict `request-changes`; status returns to `in_progress` if the same claimant continues, otherwise `ready` |
-| Reopened | `done` → `ready` or `in_progress`, with a note and a new review cycle |
+| Rejected submission | Review verdict `request-changes` or `reject`; status returns to `in_progress` if the same claimant continues, otherwise `ready`. `reject` does not cancel the issue. |
+| Reopened | `done` → `ready` through `reopen_issue`, with a note and a new review cycle. Previous acceptance remains in history and no longer establishes current readiness. |
 
 Blocking does not replace lifecycle state. An issue may be `in_progress` and blocked.
 
@@ -49,26 +51,32 @@ These are different acts:
 2. **Claim.** A contributor takes responsibility and moves the issue to `in_progress`.
 3. **Report completion.** The contributor submits for review. This is a claim about the work, not a product fact.
 4. **Verify.** Evidence is inspected. Automated checks may run.
-5. **Accept.** An authorized reviewer records `accept` and the issue becomes `done`.
+5. **Accept.** An authorized reviewer records `accept` against the current submission and the issue becomes `done`.
 
 Assignment is not dispatch. Workshop does not launch agent sessions.
 
+Project completion is a sixth act: the director accepts the project's demonstration. Closed issues are not that acceptance.
+
 ## Permitted transitions
 
-| From | To | Who | Required information |
-| --- | --- | --- | --- |
-| — | `backlog` or `ready` | Planner, director | Valid issue record |
-| `backlog` | `ready` | Planner, director | Objective, scope, acceptance, evidence, requirements |
-| `ready` | `in_progress` | Contributor claiming | Matching `revision`; issue not blocked; capabilities recorded on the contributor or session |
-| `in_progress` | `ready` | Claimant releasing, or director force-release | Handoff note if work started |
-| `in_progress` | `review` | Claimant | Required evidence attached; progress or handoff note |
-| `review` | `in_progress` | Reviewer requesting changes | Review record with findings |
-| `review` | `ready` | Reviewer or director | Review record; claim cleared |
-| `review` | `done` | Authorized reviewer | Accepting review; evidence cited |
-| any open state | `cancelled` | Director | Note explaining why |
-| `done` | `ready` | Director | Reopen note; previous acceptance remains in history |
+Every permitted transition has one programmatic operation and an authorization rule.
+
+| From | To | Operation | Who | Required information |
+| --- | --- | --- | --- | --- |
+| — | `backlog` or `ready` | `create_issue` | Planner, director | Valid issue record |
+| `backlog` | `ready` | `promote_issue` | Planner, director | Objective, scope, acceptance, evidence, requirements; `expectedRevision` |
+| `ready` | `in_progress` | `claim_issue` | Contributor claiming | Matching `revision`; issue not blocked; capabilities recorded on the contributor or session |
+| `in_progress` | `ready` | `release_issue` | Claimant releasing, or director force-release | `expectedRevision`; handoff note if work started |
+| `in_progress` | `review` | `submit_for_review` | Claimant | Required evidence attached; progress or handoff note; `expectedRevision` |
+| `review` | `in_progress` | `record_review` | Reviewer requesting changes or rejecting the submission, same claimant continues | Review record with findings; `expectedRevision`; `submissionRevision` |
+| `review` | `ready` | `record_review` | Reviewer or director | Review record; claim cleared; `expectedRevision`; `submissionRevision` |
+| `review` | `done` | `record_review` | Authorized reviewer | Accepting review of the current submission; evidence cited; `expectedRevision` |
+| any open state | `cancelled` | `cancel_issue` | Director | Note explaining why; `expectedRevision` |
+| `done` | `ready` | `reopen_issue` | Director | Reopen note; previous acceptance remains in history; `expectedRevision` |
 
 Illegal transitions fail. Tools return a structured error. They do not "fix up" the state.
+
+Planning edits that do not change status use `update_issue` and still require `expectedRevision`. Only a planner or the director may call `update_issue`.
 
 ## Claiming
 
@@ -79,6 +87,10 @@ Preconditions:
 - `claimedBy` is null.
 - If `assignee` is set, the claimant is that contributor or a session acting for that role.
 - The caller supplies `expectedRevision` equal to the issue `revision`.
+- Every `requiresAccepted` item is accepted.
+- Every `dependsOn` issue is `done`.
+- Every `dependsOn` project is `complete`.
+- The parent project's incomplete `dependsOn` projects are either complete or listed in that project's `parallelWith`.
 
 Effects:
 
@@ -105,9 +117,22 @@ A recoverable interrupted assignment has: the issue body, a handoff or progress 
 
 ## Blockers
 
-Report a blocker with a `blocker` note and, if useful, `dependsOn` or a cited proposal. Do not invent a blocker object.
+Report a blocker with `add_note` and `kind: blocker`. Do not invent a blocker object. Do not add a lifecycle state for blocking.
 
-While blocked, the claimant may continue investigation that does not violate scope, or release the issue. Implementation that requires an unadopted proposal is out of scope.
+Resolve a blocker by appending a `blocker-resolution` note whose `resolves` field is the original blocker note ID. Do not edit or delete the historical blocker note.
+
+Who may resolve:
+
+- The director may resolve any blocker.
+- A planner may resolve a planning blocker.
+- The claimant may resolve a blocker they can clear without changing accepted requirements, by appending the resolution note.
+- A contributor who is not the claimant may report that a blocker looks cleared; the claimant, planner, or director records the resolution.
+
+An unresolved blocker is a `blocker` note related to the issue for which no `blocker-resolution` note has `resolves` equal to that note's ID.
+
+Multiple simultaneous unresolved blockers each keep the issue blocked. The issue becomes unblocked only when every unresolved blocker note is resolved and every other derived blocking condition is gone.
+
+While blocked, the claimant may continue investigation that does not violate scope, or release the issue. Implementation that requires an item in `requiresAccepted` is out of scope until that item is accepted. Citing a proposal in `requirements` or `resolves` does not by itself block the issue.
 
 ## Review responsibilities
 
@@ -122,6 +147,14 @@ Advisory GPT reviews remain advisory, as `AGENTS.md` already says. The director 
 
 A submission that passes tests and fails a product requirement is `request-changes` or `needs-director`. The findings stay on the review record.
 
+`record_review` requires `expectedRevision` and `submissionRevision`. `submissionRevision` must equal the issue revision of the current submission. An `accept` verdict that names a stale submission fails.
+
+`record_review` writes the review and applies the issue transition in one atomic operation.
+
+A reviewer cannot cancel an issue by recording `reject`. `reject` returns the submission; `cancel_issue` remains director-only.
+
+Reopening a `done` issue preserves historical reviews. Those reviews no longer establish current readiness.
+
 ## Proportionate workflow
 
 A documentation typo may go `ready` → `in_progress` → `review` → `done` with docs-validation evidence.
@@ -132,7 +165,7 @@ Not every issue needs all four of: contributor report, automated verification, i
 
 ## Autonomous work loop
 
-The intended session instruction is: find suitable ready work, claim it, understand it, do it, record evidence, submit for review.
+The intended session instruction, after P-019 is accepted and tools exist, is: find suitable ready work, claim it, understand it, do it, record evidence, submit for review.
 
 1. Identify the contributor or session and its capabilities.
 2. `get_ready_work` filtered by capabilities.
@@ -142,12 +175,14 @@ The intended session instruction is: find suitable ready work, claim it, underst
 6. `get_context` for that issue.
 7. Perform only the authorized paths and scope.
 8. `add_note` for meaningful progress.
-9. `report_blocker` if needed.
+9. `add_note` with `kind: blocker` if needed.
 10. Produce required evidence. Do not invent it.
 11. `submit_for_review`.
 12. Respond to `request-changes`, or hand off.
 
 If no suitable work exists, stop and say so. Do not create speculative Valley scope.
+
+Until P-019 is accepted, do not implement Workshop tools and do not claim Workshop implementation issues.
 
 ## Exceptional situations
 

@@ -5,7 +5,7 @@ description: "How a new contributor discovers, claims, performs, and hands off w
 
 <DesignStatus value="proposed" />
 
-> Proposed. `AGENTS.md` remains binding. This page does not replace it.
+> Proposed. `AGENTS.md` remains binding. This page does not replace it. Do not implement or run Workshop tools from this proposal. P-019 is not adopted.
 
 ## Before any Workshop action
 
@@ -15,13 +15,16 @@ description: "How a new contributor discovers, claims, performs, and hands off w
 
 If a task conflicts with a Handbook doc, stop and raise it.
 
+Until the director accepts P-019, follow `AGENTS.md` work packages. The steps below describe the proposed Workshop system.
+
 ## Discover work
 
 1. Identify yourself as a contributor or session. Know your capabilities and limitations.
 2. List ready work that matches those capabilities.
-3. Skip blocked issues, unadopted proposals, and work outside the issue's `paths`.
+3. Skip blocked issues, work whose `requiresAccepted` items are unaccepted, and work outside the issue's `paths`.
 4. Open the issue. Read objective, scope, invariants, acceptance criteria, and required evidence.
 5. Load context for that issue. Treat Handbook and `D-xxx` as higher authority than notes.
+6. Distinguish context citations from decisions the issue exists to resolve and from decisions that must already be accepted.
 
 ## Claim
 
@@ -29,17 +32,21 @@ Claim only `ready`, unblocked work. Supply the current revision. If the claim fa
 
 Do not claim an issue assigned to someone else.
 
+Do not treat a completed investigation as milestone acceptance. M2 work waits for M1 project acceptance.
+
 ## Perform
 
-Change only authorized paths. Do not expand The Valley's committed scope. Do not implement a `P-xxx` proposal unless the issue explicitly says the director adopted it.
+Change only authorized paths. Do not expand The Valley's committed scope. Do not implement a `P-xxx` proposal unless the issue's `requiresAccepted` list includes it and the director has adopted it.
 
 Record progress notes when another contributor would need them. Do not paste transcripts.
 
-If you find a possible design change, write a note or a proposal. Do not edit a Decided requirement.
+If you find a possible design change, write a note or a proposal. Do not edit a Decided requirement. Do not rewrite your own assignment or acceptance criteria.
+
+If you report a blocker, do it with a `blocker` note. Resolve a blocker with a later `blocker-resolution` note. Do not edit the original note.
 
 ## Evidence and handoff
 
-Produce the evidence the issue requires. State limitations. If you cannot verify, say so.
+Produce the evidence the issue requires. Identify the artifact revision when it is known. If the revision is unknown, say so. State limitations. If you cannot verify, say so.
 
 Submit for review. You are reporting completion, not accepting the requirement.
 
@@ -47,8 +54,8 @@ If you must stop, write a handoff note: what is done, what remains, what failed,
 
 ## Reviewers
 
-Read the issue, the evidence, and the cited requirements. Record a review. Request changes when a product requirement fails, even if tests pass.
+Read the issue, the evidence, and the cited requirements. Record a review of the current submission revision, with `expectedRevision`. Request changes when a product requirement fails, even if tests pass. A reject verdict returns the submission. It does not cancel the issue.
 
 ## Director
 
-Use the inbox for consequential items. Accept milestone demonstrations. Adopt or reject proposals in the owning Handbook doc and the decision register.
+Use the inbox for consequential items. Accept milestone demonstrations. Adopt or reject proposals in the owning Handbook doc and the decision register. Completing issues does not complete a project.

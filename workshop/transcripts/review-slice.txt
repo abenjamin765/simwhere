@@ -1,0 +1,61 @@
+=== record_review request-changes ===
+{
+  "ok": true,
+  "data": {
+    "id": "REV-0001",
+    "issue": "SIM-0111",
+    "status": "in_progress",
+    "revision": 4,
+    "verdict": "request-changes"
+  },
+  "warnings": []
+}
+
+=== get_issue after request-changes ===
+{
+  "ok": true,
+  "data": {
+    "id": "SIM-0111",
+    "title": "First-slice sample: inspect Workshop records",
+    "project": "PROJ-workshop",
+    "status": "in_progress",
+    "priority": "normal",
+    "type": "documentation",
+    "assignee": null,
+    "claimedBy": "who-workshop",
+    "claimedAt": "2026-12-21T01:07:10.244Z",
+    "claimRevision": 1,
+    "revision": 4,
+    "requirements": [
+      "workshop/storage",
+      "workshop/tools"
+    ],
+    "dependsOn": [],
+    "capabilities": [
+      "workshop",
+      "documentation"
+    ],
+    "paths": [
+      "workshop",
+      "simwhere-docs"
+    ],
+    "verification": "validation",
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "body": "## Objective\n\nDemonstrate create, discover, claim, note, evidence, submit, and Astro inspection.\n\n## Context\n\nSample issue created for the Workshop first-slice demonstration.\n\n## Scope\n\nExercise the shared library through the CLI and inspect the result on the docs site.\n\n## Out of scope\n\nGame features. Accepting Workshop implementation issues.\n\n## Invariants\n\nHandbook Decided items stay unchanged. Notes and evidence are append-only.\n\n## Acceptance criteria\n\n- The issue can be claimed, annotated, evidenced, and submitted.\n- The submitted issue is visible in Astro with notes and evidence.\n\n## Required evidence\n\nCLI transcript and Astro HTML excerpt.\n",
+    "blocked": false,
+    "blockers": [],
+    "related": {
+      "notes": [
+        "NOTE-0003"
+      ],
+      "evidence": [
+        "EV-0003"
+      ],
+      "reviews": [
+        "REV-0001"
+      ]
+    }
+  },
+  "warnings": []
+}

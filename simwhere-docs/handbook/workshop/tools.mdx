@@ -1,11 +1,11 @@
 ---
 title: Workshop tool contracts
-description: "Proposed shared programmatic interface for CLI, MCP, and later server-side use."
+description: "Shared programmatic interface for CLI, MCP, and later server-side use."
 ---
 
 <DesignStatus value="proposed" />
 
-> Proposed. Pending director review. Do not implement these tools until P-019 is accepted.
+> Proposed. Not adopted. When implemented, CLI and MCP share the Workshop library.
 
 CLI, MCP, and any Astro server-side helper must share one library, one validator, and one mutation path. Three independent implementations are forbidden.
 
@@ -38,9 +38,23 @@ Failure:
 
 Error codes: `not_found`, `validation_failed`, `illegal_transition`, `revision_conflict`, `blocked`, `unauthorized`, `already_claimed`, `missing_evidence`, `reference_unresolved`, `cycle_detected`.
 
-Mutations that change an issue require `expectedRevision` and increment `revision` on success.
+Every operation that mutates an issue requires `expectedRevision` and increments `revision` on success. That includes `record_review`, `promote_issue`, `cancel_issue`, and `reopen_issue`.
 
 Idempotency: repeating a successful read is free. Repeating `claim_issue` with the same claimant and the post-claim revision returns the current claim. Repeating `add_note` creates a new note unless the caller supplies a client `idempotencyKey` that already exists.
+
+## Authorization
+
+| Operation class | Who |
+| --- | --- |
+| Discovery and reads | Any contributor |
+| `create_project`, `create_issue`, `update_issue`, `update_project`, `promote_issue` | Planner or director |
+| `claim_issue`, `release_issue` by claimant, `add_note`, `add_evidence`, `submit_for_review` | Eligible contributor |
+| `record_review` | Reviewer with sufficient `reviewAuthority` for the verdict and verification level |
+| `cancel_issue`, `reopen_issue`, `complete_project`, director force-release | Director |
+
+A contributor cannot call `update_issue` to rewrite assignment, scope, requirements, acceptance criteria, dependencies, or priority. Those changes are planner or director acts. Contributors propose them with notes.
+
+There is no exception that lets a non-planner patch a `backlog` or `ready` issue.
 
 ## Consolidated surface
 
@@ -52,6 +66,7 @@ The candidate list in the assignment was reduced where operations overlapped.
 | `link_requirement`, `add_dependency` | Folded into `update_issue` |
 | `assign_issue` | Folded into `update_issue` (`assignee`) |
 | `report_blocker` | Folded into `add_note` with `kind: blocker` |
+| Resolve blocker | Folded into `add_note` with `kind: blocker-resolution` and `resolves` |
 | `request_changes`, `accept_issue` | Folded into `record_review` verdicts |
 | `find_uncovered_requirements`, `find_conflicts` | Folded into `find_gaps` |
 
@@ -91,13 +106,14 @@ The candidate list in the assignment was reduced where operations overlapped.
 **Purpose.** Issues a contributor may claim.  
 **Input.** `{ "contributorId": "who-simulation", "capabilities?": ["rust"] }`  
 **Output.** Ready, unblocked issues whose required capabilities are a subset of the contributor's capabilities.  
-**Notes.** Matching is advisory. The tool does not claim.
+**Notes.** Matching is advisory. The tool does not claim. Completing an investigation does not make later-milestone work ready.
 
 ### `get_dependencies`
 
 **Purpose.** Show dependency status for an issue or project.  
 **Input.** `{ "id": "SIM-0007" }`  
-**Output.** `{ "dependsOn": [{ "id", "status", "blocked" }] }`
+**Output.** `{ "dependsOn": [{ "id", "status", "blocked" }] }`  
+**Notes.** A project dependency is satisfied only when the project is `complete`.
 
 ### `get_context`
 
@@ -110,7 +126,9 @@ The candidate list in the assignment was reduced where operations overlapped.
   "issue": {},
   "project": {},
   "requirements": [{ "ref": "world/model", "authority": "accepted", "excerpt": "..." }],
-  "decisions": [{ "id": "D-008", "authority": "accepted" }],
+  "decisions": [{ "id": "D-008", "authority": "accepted", "role": "context" }],
+  "resolves": [],
+  "requiresAccepted": [],
   "invariants": ["I1", "I2"],
   "dependencies": [],
   "evidence": [],
@@ -122,7 +140,7 @@ The candidate list in the assignment was reduced where operations overlapped.
 
 **Detail levels.** `brief` is the issue, blockers, and requirement titles. `standard` adds excerpts, decisions, recent notes, and evidence summaries. `full` adds longer excerpts. The repository remains available; context assembly ranks what matters.
 
-**Provenance.** Every excerpt names its source and authority. Proposals are labelled proposed.
+**Provenance.** Every excerpt names its source and authority. Proposals are labelled proposed. Context citations, resolution targets, and implementation gates are labelled separately.
 
 ### `list_contributors`
 
@@ -136,17 +154,40 @@ The candidate list in the assignment was reduced where operations overlapped.
 
 **Purpose.** Create a record.  
 **Input.** Full object minus server-assigned timestamps.  
+**Authorization.** Planner or director.  
 **Validation.** Schema, unique ID, resolvable references, no dependency cycles.  
 **Mutations.** Writes a new file.  
-**Failure.** `validation_failed`, `cycle_detected`.
+**Failure.** `validation_failed`, `cycle_detected`, `unauthorized`.
 
 ### `update_issue`
 
-**Purpose.** Edit planning fields: title, priority, requirements, dependsOn, capabilities, paths, assignee, body sections.  
+**Purpose.** Edit planning fields: title, priority, requirements, resolves, requiresAccepted, dependsOn, capabilities, paths, assignee, body sections.  
 **Input.** `{ "id", "expectedRevision", "patch": {} }`  
-**Preconditions.** Caller is planner or director, or the issue is still `backlog`/`ready` and the patch does not claim or accept.  
-**Forbidden.** Setting `status: done`; clearing evidence; expanding Valley committed scope.  
+**Authorization.** Planner or director only.  
+**Forbidden.** Setting `status: done`; clearing evidence; expanding Valley committed scope; contributor self-edits of assignment or acceptance criteria.  
 **Concurrency.** Revision check.
+
+### `update_project`
+
+**Purpose.** Edit project descriptive fields, `dependsOn`, `parallelWith`, and readiness notes.  
+**Input.** `{ "id", "expectedRevision?", "patch": {} }`  
+**Authorization.** Planner or director. Scope expansion requires a proposal.  
+**Forbidden.** Marking `complete`. That is `complete_project`.
+
+### `promote_issue`
+
+**Purpose.** Move `backlog` → `ready`.  
+**Input.** `{ "id", "expectedRevision" }`  
+**Authorization.** Planner or director.  
+**Preconditions.** Objective, scope, acceptance criteria, required evidence, and requirements are present.
+
+### `complete_project`
+
+**Purpose.** Record director acceptance of a project demonstration.  
+**Input.** `{ "id", "directorId", "evidenceConsidered", "reason" }`  
+**Authorization.** Director.  
+**Preconditions.** Project acceptance criteria are supported by evidence. `dependsOn` projects are `complete`. Closed issues are not sufficient.  
+**Mutations.** Project `status` → `complete`.
 
 ## Execution
 
@@ -169,15 +210,15 @@ The candidate list in the assignment was reduced where operations overlapped.
 ### `add_note`
 
 **Purpose.** Append institutional memory.  
-**Input.** `{ "kind", "author", "relatesTo", "body", "idempotencyKey?" }`  
-**Mutations.** Creates `NOTE-####`. A `blocker` note makes the related issue derived-blocked.  
-**Forbidden.** Editing Handbook requirements through a note.
+**Input.** `{ "kind", "author", "relatesTo", "resolves?", "body", "idempotencyKey?" }`  
+**Mutations.** Creates `NOTE-####`. A `blocker` note makes the related issue derived-blocked. A `blocker-resolution` note with `resolves` naming that blocker ends that note's blocking effect.  
+**Forbidden.** Editing Handbook requirements through a note. Editing or deleting a historical blocker note.
 
 ### `add_evidence`
 
 **Purpose.** Attach an evidence record.  
-**Input.** Evidence fields including `artifactRefs` and `limitations`.  
-**Validation.** At least one artifact or an explicit observation method; related issue exists.  
+**Input.** Evidence fields including `artifactRefs`, `revision`, `revisionUnknown`, and `limitations`.  
+**Validation.** At least one artifact or an explicit observation method; related issue exists; unknown historical revisions are marked `revisionUnknown: true` rather than given an invented SHA.  
 **Forbidden.** Empty or fabricated observations.
 
 ## Review
@@ -187,33 +228,41 @@ The candidate list in the assignment was reduced where operations overlapped.
 **Purpose.** Claimant reports completion.  
 **Input.** `{ "id", "contributorId", "expectedRevision" }`  
 **Preconditions.** Status `in_progress`; caller is claimant; required evidence present.  
-**Mutations.** Status → `review`. Claim remains until acceptance or release.  
+**Mutations.** Status → `review`. Claim remains until acceptance or release. The submission revision is the issue revision after this mutation.  
 **Failure.** `missing_evidence`.
 
 ### `record_review`
 
-**Purpose.** Record an evaluation.  
-**Input.** `{ "issue", "reviewer", "verdict", "findings", "evidenceConsidered" }`  
-**Effects.**
-- `accept` → issue `done` if reviewer authority is sufficient
+**Purpose.** Record an evaluation and apply the matching issue transition.  
+**Input.** `{ "issue", "reviewer", "verdict", "findings", "evidenceConsidered", "expectedRevision", "submissionRevision" }`  
+**Preconditions.** Status `review`; `expectedRevision` matches; `submissionRevision` identifies the current submission.  
+**Effects.** One atomic write of the review plus:
+- `accept` → issue `done` if reviewer authority is sufficient and the review applies to the current submission
 - `request-changes` → issue `in_progress` or `ready`
-- `reject` → issue `cancelled` or `ready`, as the review states
+- `reject` → issue `in_progress` or `ready`; does not cancel the issue
 - `needs-director` → stays `review`, appears in the director's inbox
 
-**Failure.** `unauthorized` if the reviewer cannot accept this verification level.
+**Failure.** `unauthorized` if the reviewer cannot accept this verification level. `revision_conflict` if `expectedRevision` is stale. `validation_failed` if `submissionRevision` is not the current submission. `illegal_transition` if the caller attempts to cancel through `reject`.
+
+### `cancel_issue`
+
+**Purpose.** Mark work that will not be done.  
+**Input.** `{ "id", "directorId", "reason", "expectedRevision" }`  
+**Authorization.** Director.  
+**Mutations.** Status → `cancelled`; claim cleared; reason stored as a note.
 
 ### `reopen_issue`
 
 **Purpose.** Return accepted work to an actionable state.  
 **Input.** `{ "id", "directorId", "reason", "expectedRevision" }`  
 **Preconditions.** Director. Status `done`.  
-**Mutations.** Status → `ready`; claim cleared; reason stored as a note.
+**Mutations.** Status → `ready`; claim cleared; reason stored as a note. Historical reviews remain. Previous acceptance no longer establishes current readiness.
 
 ## Maintenance
 
 ### `validate_workspace`
 
-**Purpose.** Check schemas, IDs, references, cycles, and lifecycle invariants.  
+**Purpose.** Check schemas, IDs, references, cycles, lifecycle invariants, claim fields, and decision-dependency fields.  
 **Input.** `{}`  
 **Output.** `{ "ok", "errors": [], "warnings": [] }`  
 **Mutations.** None.
@@ -223,7 +272,7 @@ The candidate list in the assignment was reduced where operations overlapped.
 **Purpose.** Discover traceability problems without inventing coverage percentages.  
 **Input.** `{ "kind?": "uncovered-requirements" | "issues-without-context" | "insufficient-evidence" | "blocked-by-decision" | "scope-leaks" | "stale-verification" }`  
 **Output.** Lists of IDs and reasons.  
-**Notes.** A count may be returned as the length of a list. It is not a readiness score.
+**Notes.** A count may be returned as the length of a list. It is not a readiness score. `blocked-by-decision` lists issues whose `requiresAccepted` items are unaccepted. Context citations of unadopted proposals are not gaps of that kind.
 
 ## Example
 
@@ -239,4 +288,4 @@ claim_issue { "id": "SIM-0004", "contributorId": "who-visual", "expectedRevision
 
 ## Implementation note
 
-Until the shared library exists, agents may edit records by hand only if they follow the same rules. Hand edits are a bootstrap concession, not the long-term interface.
+Until P-019 is accepted and the shared library exists, agents follow `AGENTS.md` work packages. Hand edits of proposed Workshop records are a documentation activity, not authorization to implement tools. After adoption, hand edits remain a bootstrap concession only if they follow these same rules.

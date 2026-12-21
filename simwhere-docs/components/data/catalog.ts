@@ -398,6 +398,13 @@ export const decisions: Record<string, Decision> = {
 		rationale: 'Extend the canonical model; do not add a parallel Actor or Need framework.',
 		href: '/decisions/proposals/2026-12-20-minimum-viable-ontology/',
 	},
+	'P-019': {
+		id: 'P-019',
+		title: 'Workshop as the repository-native work system.',
+		status: 'proposed',
+		rationale: 'Proposed; does not change gameplay or The Valley.',
+		href: '/decisions/proposals/2026-12-20-workshop/',
+	},
 };
 
 export function getObject(id: string): HandbookObject {

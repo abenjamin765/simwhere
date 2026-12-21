@@ -1,7 +1,7 @@
 ---
 id: SIM-0008
 title: Replace the scripted fixture with the WASM worker
-description: M2 contract integration. Blocked on M1.
+description: M2 contract integration. Blocked on M1 project acceptance.
 project: PROJ-m2-first-family
 status: backlog
 priority: high
@@ -10,15 +10,19 @@ assignee: null
 claimedBy: null
 claimedAt: null
 claimRevision: null
-revision: 1
+revision: 2
 requirements:
   - D-009
   - architecture
   - architecture/integration
   - roadmap:M2
+resolves: []
+requiresAccepted: []
 dependsOn:
   - SIM-0007
   - SIM-0003
+  - PROJ-m1-diorama
+  - PROJ-m1-hamlet
 capabilities:
   - wasm
   - typescript
@@ -27,8 +31,8 @@ paths:
   - crates/sim-wasm
   - web/src/bridge
 verification: independent
-created: 2026-12-20
-updated: 2026-12-20
+created: "2026-12-20"
+updated: "2026-12-20"
 ---
 
 ## Objective
@@ -38,6 +42,8 @@ Drive the existing presentation through a Web Worker running the real sim, witho
 ## Context
 
 [Integration brief](/architecture/integration/) says M2 should replace `ScriptedValleyFixture` without changing render or UI if the contract holds.
+
+This issue depends on SIM-0007 and SIM-0003 as implementation prerequisites, and on PROJ-m1-diorama and PROJ-m1-hamlet being director-accepted and `complete`. Completing those investigation or demonstration issues does not make this issue claimable.
 
 ## Scope
 

@@ -10,9 +10,9 @@ description: "Objects, behaviours, state ownership, and invariants."
 ## 1. Principles
 
 - **People first.** Households are the primary agents. Buildings, businesses and roads exist to serve them.
-- **Persistent identity.** Every meaningful object has a stable ID, a name where it makes sense, and a history log. IDs are never reused.
+- <span id="REQ-MODEL-IDENTITY"></span>**Persistent identity.** Every meaningful object has a stable ID, a name where it makes sense, and a history log. IDs are never reused.
 - **Decisions carry reasons.** Every agent decision (arrive, choose a home, take a job, open a shop, leave) records its top contributing factors with signed weights. Inspection reads these records. It never makes up an explanation after the fact.
-- **Honest presentation.** Everything rendered corresponds to sim state. Walkers are scheduled trips. Lit windows are households at home.
+- <span id="REQ-MODEL-HONESTY"></span>**Honest presentation.** Everything rendered corresponds to sim state. Walkers are scheduled trips. Lit windows are households at home.
 - **Conditions vs. choices.** The player (steward) owns the public realm and sets conditions. Inhabitants own their lives and make choices. The model enforces this split through state ownership (§5).
 - **Cheap by construction.** Most work happens on daily or seasonal cadences, not every tick. Fields (desirability, foot traffic) update incrementally or on a slower cadence.
 
@@ -79,6 +79,8 @@ Every behaviour is a pure function of state plus the RNG drawn from world state,
 
 ## 5. Agency: player commands vs. autonomous behaviour
 
+<span id="REQ-MODEL-AGENCY"></span>
+
 **Decided.** All state has exactly one owner category, and only that owner may write it.
 
 | Owner | State it writes | Written by |
@@ -99,27 +101,27 @@ Consequences for clearing and demolition: `Clear` on an occupied private buildin
 ## 6. Invariants (must always hold; enforced by tests)
 
 **Determinism**
-- I1. Same scenario + seed + command log ⇒ identical state hash at every tick, on every platform.
-- I2. The sim never reads wall-clock time, OS randomness, locale or environment. All randomness comes from the RNG stored in World state.
-- I3. Sim arithmetic uses integers or fixed-point. No floating point in state or decisions (*Decided*. Floats are allowed only in presentation).
-- I4. Iteration order is defined: entity storage is ordered by ID. Hash-map iteration order never affects outcomes.
+- <span id="REQ-MODEL-I1"></span>I1. Same scenario + seed + command log ⇒ identical state hash at every tick, on every platform.
+- <span id="REQ-MODEL-I2"></span>I2. The sim never reads wall-clock time, OS randomness, locale or environment. All randomness comes from the RNG stored in World state.
+- <span id="REQ-MODEL-I3"></span>I3. Sim arithmetic uses integers or fixed-point. No floating point in state or decisions (*Decided*. Floats are allowed only in presentation).
+- <span id="REQ-MODEL-I4"></span>I4. Iteration order is defined: entity storage is ordered by ID. Hash-map iteration order never affects outcomes.
 
 **Integrity**
-- I5. Every person belongs to exactly one household. A household has at most one home. A building's occupants never exceed its capacity.
-- I6. A job is held by at most one person. A person holds at most one job.
-- I7. Every lot has road access when created. If access is lost, its building becomes "unreachable" (visible state), and it is never silently deleted.
-- I8. IDs are never reused. A deleted entity leaves a tombstone so history references still resolve.
-- I9. Treasury balance == sum of ledger entries.
+- <span id="REQ-MODEL-I5"></span>I5. Every person belongs to exactly one household. A household has at most one home. A building's occupants never exceed its capacity.
+- <span id="REQ-MODEL-I6"></span>I6. A job is held by at most one person. A person holds at most one job.
+- <span id="REQ-MODEL-I7"></span>I7. Every lot has road access when created. If access is lost, its building becomes "unreachable" (visible state), and it is never silently deleted.
+- <span id="REQ-MODEL-I8"></span>I8. IDs are never reused. A deleted entity leaves a tombstone so history references still resolve.
+- <span id="REQ-MODEL-I9"></span>I9. Treasury balance == sum of ledger entries.
 
 **Explainability & honesty**
-- I10. Every arrival, departure, job change, shop opening and building change has a Decision record with ≥1 factor.
-- I11. Every rendered walker/cart corresponds to a live Trip. Every lit window corresponds to a household at home.
+- <span id="REQ-MODEL-I10"></span>I10. Every arrival, departure, job change, shop opening and building change has a Decision record with ≥1 factor.
+- <span id="REQ-MODEL-I11"></span>I11. Every rendered walker/cart corresponds to a live Trip. Every lit window corresponds to a household at home.
 
 **Boundaries & agency**
-- I12. State changes only through Commands (player) or the sim's own step. Presentation never mutates sim state.
-- I13. No steward command writes inhabitant-owned state (§5). Tests assert this per command type.
-- I14. Sandbox commands and interventions go through the same command log and preserve I1–I13. Every intervention yields a Decision with the `StewardIntervention` factor.
-- I15. `World.sandbox_used` is set permanently once any sandbox command is applied, and is serialized in the save header.
+- <span id="REQ-MODEL-I12"></span>I12. State changes only through Commands (player) or the sim's own step. Presentation never mutates sim state.
+- <span id="REQ-MODEL-I13"></span>I13. No steward command writes inhabitant-owned state (§5). Tests assert this per command type.
+- <span id="REQ-MODEL-I14"></span>I14. Sandbox commands and interventions go through the same command log and preserve I1–I13. Every intervention yields a Decision with the `StewardIntervention` factor.
+- <span id="REQ-MODEL-I15"></span>I15. `World.sandbox_used` is set permanently once any sandbox command is applied, and is serialized in the save header.
 
 ## 7. Scaling plan (*Hypothesis*)
 

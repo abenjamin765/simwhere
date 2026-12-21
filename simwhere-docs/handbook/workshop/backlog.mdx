@@ -12,26 +12,28 @@ description: "Proposed projects and issues grounded in the current repository. N
 Inspected on 2026-12-20:
 
 - Handbook roadmap, game design, simulation model, architecture, art direction
-- Decision register and proposals P-007 through P-018
+- Decision register and proposals P-007 through P-019
 - Evidence pages for the M1 diorama and performance
 - `web/` M1 diorama driven by `ScriptedValleyFixture`
 - Absence of `crates/`, `desktop/`, and `tests/replays/`
 - Experiments: visual studies, art trials, Living Map laboratory
 
-The root README still describes M0 as awaiting review and M1 as future work. The working tree already contains an M1 visual diorama. This backlog treats that diorama as **appearing implemented, needing verification and remaining acceptance work**, not as a completed milestone.
+The root README describes M0 as awaiting formal director acceptance. The working tree already contains an M1 visual diorama in `web/`, with screenshots, a recording, and Chrome / M1 Max FPS. Other M1 environments remain untested. This backlog treats that diorama as **existing implementation with partial evidence, outstanding verification, and no formal milestone acceptance**.
 
 ## Projects
 
 | ID | Outcome | Milestone | Status |
 | --- | --- | --- | --- |
 | [PROJ-m0-foundations](/workshop/projects/PROJ-m0-foundations/) | Accepted foundations | M0 | active, awaiting director review |
-| [PROJ-m1-diorama](/workshop/projects/PROJ-m1-diorama/) | M1 visual track demonstration | M1 | active |
-| [PROJ-m1-hamlet](/workshop/projects/PROJ-m1-hamlet/) | M1 headless simulation demonstration | M1 | active |
-| [PROJ-m2-first-family](/workshop/projects/PROJ-m2-first-family/) | Real sim connected to the renderer | M2 | proposed, blocked on M1 |
+| [PROJ-m1-diorama](/workshop/projects/PROJ-m1-diorama/) | M1 visual track demonstration | M1 | active; may proceed in parallel with pending M0 acceptance |
+| [PROJ-m1-hamlet](/workshop/projects/PROJ-m1-hamlet/) | M1 headless simulation demonstration | M1 | active; may proceed in parallel with pending M0 acceptance |
+| [PROJ-m2-first-family](/workshop/projects/PROJ-m2-first-family/) | Real sim connected to the renderer | M2 | proposed, blocked on M1 project acceptance |
 | [PROJ-the-valley](/workshop/projects/PROJ-the-valley/) | First playable | M3 | proposed, blocked on M2 |
-| [PROJ-workshop](/workshop/projects/PROJ-workshop/) | Workshop itself | none | proposed, awaiting P-019 |
+| [PROJ-workshop](/workshop/projects/PROJ-workshop/) | Workshop itself | none | proposed, P-019 unadopted |
 
 M4 and later are not given implementation issues. Proposed items such as Living Map, founding population, and organizations stay on the decision register.
+
+M1 projects depend on M0 for completion, and they record `parallelWith: [PROJ-m0-foundations]` so M1 work may proceed while M0 awaits acceptance. That permission is explicit.
 
 ## Issues
 
@@ -40,14 +42,16 @@ M4 and later are not given implementation issues. Proposed items such as Living 
 | ID | Title | Status |
 | --- | --- | --- |
 | [SIM-0001](/workshop/issues/SIM-0001/) | Record M0 foundation acceptance or remaining gaps | ready |
-| [SIM-0011](/workshop/issues/SIM-0011/) | Decide P-007 art-trials outcome | ready |
+| [SIM-0011](/workshop/issues/SIM-0011/) | Decide P-007 art-trials outcome | ready; exists to resolve P-007 |
 
-### M1 visual — appears implemented, incomplete acceptance
+### M1 visual — implemented in part, incomplete acceptance
 
 | ID | Title | Status |
 | --- | --- | --- |
 | [SIM-0002](/workshop/issues/SIM-0002/) | Measure remaining M1 visual environments and recommend Tauri or Electron | ready |
 | [SIM-0003](/workshop/issues/SIM-0003/) | Verify M1 Track V acceptance demonstration | ready |
+
+Completing SIM-0002 or SIM-0003 does not complete PROJ-m1-diorama and does not make M2 claimable.
 
 ### M1 simulation — not started
 
@@ -58,11 +62,13 @@ M4 and later are not given implementation issues. Proposed items such as Living 
 | [SIM-0006](/workshop/issues/SIM-0006/) | Households, homes, jobs, and departures with Decision records | backlog, depends on SIM-0005 |
 | [SIM-0007](/workshop/issues/SIM-0007/) | Headless M1 acceptance: timeline, golden replay, invariants, WASM parity | backlog, depends on SIM-0006 |
 
+Completing SIM-0007 does not complete PROJ-m1-hamlet and does not make M2 claimable.
+
 ### Later committed milestones — not ready
 
 | ID | Title | Status |
 | --- | --- | --- |
-| [SIM-0008](/workshop/issues/SIM-0008/) | Replace the scripted fixture with the WASM worker | backlog, depends on M1 |
+| [SIM-0008](/workshop/issues/SIM-0008/) | Replace the scripted fixture with the WASM worker | backlog, depends on M1 project acceptance |
 | [SIM-0009](/workshop/issues/SIM-0009/) | Honest walkers, lit windows, and inspector factors from sim state | backlog, depends on SIM-0008 |
 | [SIM-0010](/workshop/issues/SIM-0010/) | Save, load, undo, and speed controls on the real sim | backlog, depends on SIM-0008 |
 
@@ -71,9 +77,9 @@ M3 Valley work is described on [PROJ-the-valley](/workshop/projects/PROJ-the-val
 ## Priority
 
 1. Director: SIM-0001, SIM-0011
-2. Parallel M1: SIM-0002 / SIM-0003 and SIM-0004
+2. Parallel M1: SIM-0002 / SIM-0003 and SIM-0004, permitted while M0 awaits acceptance
 3. Continue M1 simulation through SIM-0007
-4. M2, then Valley
+4. M2, then Valley, after M1 project acceptance
 5. Workshop implementation only after P-019
 
 ## What was deliberately not ticketed

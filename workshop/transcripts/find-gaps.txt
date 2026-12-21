@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "data": {
+    "kind": "uncovered-requirements",
+    "items": [
+      {
+        "ref": "D-001",
+        "title": "D-001",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "D-003",
+        "title": "D-003",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "D-004",
+        "title": "D-004",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "D-005",
+        "title": "D-005",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "D-012",
+        "title": "D-012",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "D-013",
+        "title": "D-013",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I12",
+        "title": "I12",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I13",
+        "title": "I13",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I14",
+        "title": "I14",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I15",
+        "title": "I15",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I7",
+        "title": "I7",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I8",
+        "title": "I8",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "I9",
+        "title": "I9",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "roadmap:M3",
+        "title": "Milestone M3",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "roadmap:M4",
+        "title": "Milestone M4",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "roadmap:M5",
+        "title": "Milestone M5",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "vision",
+        "title": "Vision",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "principles",
+        "title": "Principles",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "experience/game-design",
+        "title": "Game design",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "roadmap",
+        "title": "Roadmap",
+        "reason": "Accepted requirement has no issue and no evidence"
+      },
+      {
+        "ref": "roadmap:M1",
+        "title": "M1 Track S",
+        "reason": "M1 Track S has issues SIM-0004 through SIM-0007, but crates/ is absent and no headless evidence is attached",
+        "issues": [
+          "SIM-0004",
+          "SIM-0005",
+          "SIM-0006",
+          "SIM-0007"
+        ]
+      }
+    ],
+    "count": 21
+  },
+  "warnings": []
+}

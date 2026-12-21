@@ -1,0 +1,12 @@
+{
+  "name": "simwhere-workshop",
+  "private": true,
+  "type": "module",
+  "description": "Shared Workshop library, CLI, and MCP adapter. No runtime dependencies.",
+  "scripts": {
+    "cli": "node src/cli.ts",
+    "mcp": "node src/mcp.ts",
+    "validate": "node src/cli.ts validate_workspace",
+    "test": "node --test test/*.test.ts"
+  }
+}

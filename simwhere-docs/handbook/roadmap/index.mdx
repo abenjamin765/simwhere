@@ -7,11 +7,15 @@ description: "Milestones with observable acceptance criteria."
 
 > Each milestone ends with a **demonstration**, not a checklist: a build someone can play, a recording, and/or a headless run whose output proves the claim. A milestone is complete only when the director (and periodic GPT review) accepts the demonstration. Dates are deliberately absent; scope is the commitment.
 
-## M0 — Foundations ✅
+## M0 — Foundations
+
+<span id="REQ-ROADMAP-M0"></span>
 Authoritative docs: vision, game design, model, architecture, art direction, roadmap, agent guide.
 **Accepted when:** reviewed and approved by the project owners.
 
 ## M1 — The Diorama + The Headless Hamlet (two parallel tracks)
+
+<span id="REQ-ROADMAP-M1"></span>
 
 **Track V: visual (render/ui/input, `web/`, `desktop/`).** The valley as a beautiful, touchable miniature, driven by a scripted stub instead of the real sim.
 - 48×48 valley on a plinth: terrain, river, stone bridge, forest edge, country road, the Old Mill.
@@ -27,6 +31,8 @@ Authoritative docs: vision, game design, model, architecture, art direction, roa
 - **Acceptance:** `sim-cli run valley --seed 1 --commands tests/replays/first_road.json --days 20` prints a readable timeline (arrivals, jobs, departures *with reasons*). The golden replay produces identical hashes natively and under WASM. Property tests for I1–I15 pass. A scenario assertion shows that without Work land, adults commute off-map, and with it, they work locally.
 
 ## M2 — First Family (integration)
+
+<span id="REQ-ROADMAP-M2"></span>
 Connect the real sim to the renderer through the worker contract.
 - Arrivals by cart, real trips as walkers, inspector cards with real factors, the Old Mill reopening, lit windows tied to real occupancy.
 - Undo window, pause/1×/3×, autosave and load (IndexedDB + Tauri file).
@@ -34,6 +40,8 @@ Connect the real sim to the renderer through the worker contract.
 - **Acceptance:** a recorded session from a fresh valley in which every visible walker and lit window can be clicked and traced to sim state. Save → reload → identical state hash. Main-thread bridge cost &lt; 2 ms/frame with 500 trips.
 
 ## M3 — The Valley (first playable)
+
+<span id="REQ-ROADMAP-M3"></span>
 The complete first ten minutes from [Game design](/experience/game-design/) §5.
 - Emergent shops, nuisance and departures, the Schoolhouse as a situational tool, wishes, naming request, Chronicle, Bridge hook.
 - Polish pass on the six exceptional moments.

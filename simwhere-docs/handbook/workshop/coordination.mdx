@@ -5,7 +5,7 @@ description: "Proposed initial concurrency model, its limitations, and when it m
 
 <DesignStatus value="proposed" />
 
-> Proposed. Pending director review.
+> Proposed. Not adopted.
 
 ## The problem
 
@@ -27,7 +27,7 @@ Workshop must not pretend otherwise.
 **Single authoritative workspace for claims.**
 
 1. Claims, releases, and status transitions happen in one designated workspace, or are serialized by pushing to one agreed branch before work begins.
-2. Every issue mutation carries `expectedRevision`. A mismatch fails.
+2. Every issue mutation carries `expectedRevision`, including `record_review`. A mismatch fails.
 3. Notes, evidence, and reviews are new files, which reduces edit conflicts.
 4. If two clones still claim the same issue, git merge conflict on `SIM-####.mdx` is the detection mechanism. The second claim is invalid until a human or a later tool resolves it.
 5. Interrupted sessions leave `claimedBy` set. Recovery is explicit release, not timeout.
@@ -53,6 +53,8 @@ The next step, if needed, should still be small: a single claim ledger that must
 
 ## Tool implications
 
-`claim_issue` must be atomic inside the authoritative workspace: read revision, check preconditions, write, increment revision. The CLI and MCP server must use that one path.
+`claim_issue` must be atomic inside the authoritative workspace: read revision, check preconditions, write, increment revision. `record_review` must likewise write the review and apply the issue transition in one atomic operation. The CLI and MCP server must use that one path.
 
-Hand-editing a claim is allowed only during bootstrap, and only in the authoritative workspace.
+Only a planner or the director may change assignment, scope, requirements, acceptance criteria, dependencies, or priority. Contributors claim, release, note, evidence, and submit. Reviewers evaluate; they do not cancel work by rejecting a submission.
+
+Hand-editing a claim is allowed only during bootstrap after P-019 is accepted, and only in the authoritative workspace. Until then, `AGENTS.md` remains the binding workflow.

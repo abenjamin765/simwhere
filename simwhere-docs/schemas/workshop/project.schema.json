@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "simwhere.workshop.project.v1",
+  "$id": "simwhere.workshop.project.v2",
   "title": "Workshop project",
+  "description": "Project frontmatter. Date fields are quoted YAML strings. v2 adds parallelWith for explicit parallel-start permission.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +12,7 @@
     "milestone",
     "requirements",
     "dependsOn",
+    "parallelWith",
     "created",
     "updated"
   ],
@@ -23,9 +25,24 @@
     },
     "milestone": { "type": ["string", "null"] },
     "requirements": { "type": "array", "items": { "type": "string" } },
-    "dependsOn": { "type": "array", "items": { "type": "string" } },
+    "dependsOn": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^PROJ-[a-z0-9-]+$" },
+      "description": "Projects that must be director-accepted and complete before this project may be marked complete."
+    },
+    "parallelWith": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^PROJ-[a-z0-9-]+$" },
+      "description": "Subset of dependsOn whose pending acceptance does not block claiming this project's issues."
+    },
     "openDecisions": { "type": "array", "items": { "type": "string" } },
-    "created": { "type": "string" },
-    "updated": { "type": "string" }
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
   }
 }

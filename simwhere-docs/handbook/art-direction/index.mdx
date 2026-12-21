@@ -15,7 +15,7 @@ Three words: **crafted, inhabited, legible.**
 
 ## 2. Pillars
 
-1. **Legibility first (classic isometric heritage).** Fixed-angle orthographic camera with four 90° rotations and smooth zoom. Every object reads clearly at gameplay zoom: silhouettes, distinct roof colours by use, clear road and lot edges. *Decided:* orthographic projection, ~30° elevation (*Hypothesis* on the exact angle).
+1. <span id="REQ-ART-ORTHO"></span>**Legibility first (classic isometric heritage).** Fixed-angle orthographic camera with four 90° rotations and smooth zoom. Every object reads clearly at gameplay zoom: silhouettes, distinct roof colours by use, clear road and lot edges. *Decided:* orthographic projection, ~30° elevation (*Hypothesis* on the exact angle).
 2. **Handcrafted materials, not polygons.** Surfaces suggest painted wood, plaster, card, felt meadows, clay roof tiles and glassy resin water. Soft bevels and slight irregularity: rooflines not perfectly level, windows not perfectly aligned, trees each a little different. Never flat-shaded faceted low-poly.
 3. **Warmth of imperfection.** Lived-in detail: washing lines, a cart left out, worn paths across grass where people actually walk (driven by the foot-traffic field), weathering that follows a building's real age and condition.
 4. **Modern light, gently used.** A warm key light that moves with the time of day, soft shadows, ambient occlusion, subtle bloom on windows and lanterns, seasonal colour grading. Optional gentle tilt-shift at close zoom. Effects scale down on weak hardware without losing legibility.
@@ -23,6 +23,8 @@ Three words: **crafted, inhabited, legible.**
 6. **Information painted onto the model.** Overlays are light, mist and tint *on the miniature*, not charts on top of it: desirability as warm/cool ground wash, nuisance as faint haze, foot traffic as brightness on paths, wishes as small icon "thoughts" above homes when hovered.
 
 ## 3. Buildings: procedural, accreting, persistent
+
+<span id="REQ-ART-GRAMMAR"></span>
 
 **Decided:** buildings are generated from a small set of **parametric architectural grammars** (cottage, terrace, workshop, mill, shopfront, civic), seeded by the building's ID. The same building always looks the same, and it changes only through its history.
 

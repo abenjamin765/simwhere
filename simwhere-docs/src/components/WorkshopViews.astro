@@ -1,0 +1,275 @@
+---
+import {
+  workshopCoverage,
+  workshopEvidence,
+  workshopInbox,
+  workshopIssue,
+  workshopIssues,
+  workshopNotes,
+  workshopProject,
+  workshopProjects,
+  workshopReviews,
+} from '../workshop';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const issueMatch = slug.match(/^workshop\/issues\/(SIM-\d{4})$/);
+const projectMatch = slug.match(/^workshop\/projects\/(PROJ-[a-z0-9-]+)$/);
+const issueView = issueMatch ? workshopIssue(issueMatch[1]) : null;
+const projectView = projectMatch ? workshopProject(projectMatch[1]) : null;
+const issues = workshopIssues();
+const projectIssues = projectMatch
+  ? issues.filter((issue) => issue.project === projectMatch[1])
+  : [];
+---
+
+{
+  slug === 'workshop/projects' && (
+    <section class="workshop-panel">
+      <h2>Projects</h2>
+      <p>Outcomes and committed scope. Readiness is a narrative, not a closed-issue percentage.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Milestone</th>
+          </tr>
+        </thead>
+        <tbody>
+          {workshopProjects().map((project) => (
+            <tr>
+              <td>
+                <a href={`/workshop/projects/${project.id}/`}>{project.id}</a>
+              </td>
+              <td>{project.title}</td>
+              <td>{project.status}</td>
+              <td>{project.milestone ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/issues' && (
+    <section class="workshop-panel">
+      <h2>Issues</h2>
+      <p>Filter by opening a project. Blocked is a derived condition, not a lifecycle state.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Project</th>
+            <th>Blocked</th>
+          </tr>
+        </thead>
+        <tbody>
+          {issues.map((issue) => (
+            <tr>
+              <td>
+                <a href={`/workshop/issues/${issue.id}/`}>{issue.id}</a>
+              </td>
+              <td>{issue.title}</td>
+              <td>{issue.status}</td>
+              <td>
+                <a href={`/workshop/projects/${issue.project}/`}>{issue.project}</a>
+              </td>
+              <td>{issue.blocked ? 'yes' : 'no'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+{
+  projectView && (
+    <section class="workshop-panel">
+      <h2>Project record</h2>
+      <dl class="workshop-meta">
+        <div><dt>Status</dt><dd>{String(projectView.status)}</dd></div>
+        <div><dt>Milestone</dt><dd>{projectView.milestone ? String(projectView.milestone) : '—'}</dd></div>
+      </dl>
+      <h3>Issues</h3>
+      <ul>
+        {projectIssues.map((issue) => (
+          <li>
+            <a href={`/workshop/issues/${issue.id}/`}>{issue.id}</a>
+            {' '}{issue.title} · {issue.status}{issue.blocked ? ' · blocked' : ''}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  issueView && (
+    <section class="workshop-panel">
+      {issueView.issue.blocked && (
+        <p class="workshop-blocked">This issue is blocked. Blocking does not replace lifecycle state.</p>
+      )}
+      <h2>Assignment</h2>
+      <dl class="workshop-meta">
+        <div><dt>Status</dt><dd>{String(issueView.issue.status)}</dd></div>
+        <div><dt>Revision</dt><dd>{String(issueView.issue.revision)}</dd></div>
+        <div><dt>Project</dt><dd><a href={`/workshop/projects/${issueView.issue.project}/`}>{String(issueView.issue.project)}</a></dd></div>
+        <div><dt>Assignee</dt><dd>{issueView.issue.assignee ? String(issueView.issue.assignee) : 'unassigned'}</dd></div>
+        <div><dt>Claimed by</dt><dd>{issueView.issue.claimedBy ? String(issueView.issue.claimedBy) : '—'}</dd></div>
+        <div><dt>Verification</dt><dd>{String(issueView.issue.verification)}</dd></div>
+        <div><dt>Requirements</dt><dd>{(issueView.issue.requirements as string[]).join(', ') || '—'}</dd></div>
+        <div><dt>Depends on</dt><dd>{(issueView.issue.dependsOn as string[]).join(', ') || '—'}</dd></div>
+      </dl>
+      <h3>Notes</h3>
+      {issueView.notes.length === 0 ? <p>No notes yet.</p> : (
+        <ul>
+          {issueView.notes.map((note) => (
+            <li>
+              <a href={`/workshop/notes/${note?.data.id}/`}>{String(note?.data.id)}</a>
+              {' '}{String(note?.data.kind)} · {String(note?.data.title)}
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3>Evidence</h3>
+      {issueView.evidence.length === 0 ? <p>No evidence yet.</p> : (
+        <ul>
+          {issueView.evidence.map((item) => (
+            <li>
+              <a href={`/workshop/evidence/${item?.data.id}/`}>{String(item?.data.id)}</a>
+              {' '}{String(item?.data.kind)} · {String(item?.data.title)}
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3>Reviews</h3>
+      {issueView.reviews.length === 0 ? <p>No reviews yet.</p> : (
+        <ul>
+          {issueView.reviews.map((review) => (
+            <li>
+              <a href={`/workshop/reviews/${review?.data.id}/`}>{String(review?.data.id)}</a>
+              {' '}{String(review?.data.verdict)} · {String(review?.data.reviewer)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/coverage' && (
+    <section class="workshop-panel">
+      <h2>Requirement coverage</h2>
+      <p>Each accepted requirement lists related issues and evidence. Gap lists are not a readiness score.</p>
+      {workshopCoverage().requirements.map((requirement) => (
+        <article class="workshop-coverage-item">
+          <h3>{requirement.ref}</h3>
+          <p>{requirement.title}</p>
+          <p>
+            Issues:{' '}
+            {requirement.issues.length === 0
+              ? 'none'
+              : requirement.issues.map((issue) => (
+                  <a href={`/workshop/issues/${issue.id}/`}>{issue.id}</a>
+                ))}
+          </p>
+          <p>
+            Evidence:{' '}
+            {requirement.evidence.length === 0
+              ? 'none'
+              : requirement.evidence.map((item) => (
+                  <a href={`/workshop/evidence/${item.id}/`}>{String(item.id)}</a>
+                ))}
+          </p>
+        </article>
+      ))}
+      <h3>Gaps</h3>
+      <ul>
+        {workshopCoverage().gaps.map((gap) => (
+          <li>
+            <strong>{String(gap.ref ?? gap.id ?? '')}</strong> {String(gap.reason)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/inbox' && (
+    <section class="workshop-panel">
+      <h2>Director inbox</h2>
+      {workshopInbox().length === 0 ? (
+        <p>The inbox is empty. That is a success state.</p>
+      ) : (
+        <ul>
+          {workshopInbox().map((item) => (
+            <li>
+              <strong>{String(item.kind)}</strong>{' '}
+              {item.href ? <a href={String(item.href)}>{String(item.id)}</a> : String(item.id)}
+              {' — '}{String(item.reason)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/notes' && (
+    <section class="workshop-panel">
+      <ul>
+        {workshopNotes().map((note) => (
+          <li>
+            <a href={`/workshop/notes/${note.data.id}/`}>{String(note.data.id)}</a>
+            {' '}{String(note.data.kind)} · {String(note.data.title)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/evidence' && (
+    <section class="workshop-panel">
+      <ul>
+        {workshopEvidence().map((item) => (
+          <li>
+            <a href={`/workshop/evidence/${item.data.id}/`}>{String(item.data.id)}</a>
+            {' '}{String(item.data.title)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  slug === 'workshop/reviews' && (
+    <section class="workshop-panel">
+      {workshopReviews().length === 0 ? <p>No review records yet.</p> : (
+        <ul>
+          {workshopReviews().map((review) => (
+            <li>
+              <a href={`/workshop/reviews/${review.data.id}/`}>{String(review.data.id)}</a>
+              {' '}{String(review.data.verdict)} · {String(review.data.issue)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}

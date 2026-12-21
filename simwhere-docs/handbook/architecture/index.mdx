@@ -22,6 +22,8 @@ description: "One deterministic simulation, four platforms."
 
 ## 2. Recommended architecture (Decided for M1–M3)
 
+<span id="REQ-ARCH-STACK"></span>
+
 ```text
 Web Worker: sim (Rust → WASM)
 Main thread: input → bridge → render / ui / platform

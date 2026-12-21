@@ -1,10 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "simwhere.workshop.note.v1",
+  "$id": "simwhere.workshop.note.v2",
   "title": "Workshop note",
+  "description": "Note frontmatter. Date fields are quoted YAML strings. v2 adds blocker-resolution and resolves.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "kind", "author", "created", "relatesTo", "authority"],
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "author",
+    "created",
+    "relatesTo",
+    "resolves",
+    "authority"
+  ],
   "properties": {
     "id": { "type": "string", "pattern": "^NOTE-[0-9]{4}$" },
     "title": { "type": "string" },
@@ -15,6 +25,7 @@
         "finding",
         "question",
         "blocker",
+        "blocker-resolution",
         "discussion",
         "observation",
         "handoff",
@@ -23,8 +34,30 @@
       ]
     },
     "author": { "type": "string" },
-    "created": { "type": "string" },
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
     "relatesTo": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "resolves": {
+      "type": ["string", "null"],
+      "pattern": "^NOTE-[0-9]{4}$",
+      "description": "Required NOTE ID when kind is blocker-resolution; otherwise null."
+    },
     "authority": { "const": "note" }
-  }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "blocker-resolution" } } },
+      "then": {
+        "properties": {
+          "resolves": { "type": "string", "pattern": "^NOTE-[0-9]{4}$" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "not": { "const": "blocker-resolution" } } } },
+      "then": { "properties": { "resolves": { "type": "null" } } }
+    }
+  ]
 }

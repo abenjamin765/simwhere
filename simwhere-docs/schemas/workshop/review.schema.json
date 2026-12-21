@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "simwhere.workshop.review.v1",
+  "$id": "simwhere.workshop.review.v2",
   "title": "Workshop review",
+  "description": "Review frontmatter. Date fields are quoted YAML strings. Historical reviews may mark the submission revision unknown.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,7 +12,9 @@
     "reviewer",
     "created",
     "verdict",
-    "evidenceConsidered"
+    "evidenceConsidered",
+    "submissionRevision",
+    "submissionRevisionUnknown"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^REV-[0-9]{4}$" },
@@ -19,10 +22,34 @@
     "description": { "type": "string" },
     "issue": { "type": "string", "pattern": "^SIM-[0-9]{4}$" },
     "reviewer": { "type": "string" },
-    "created": { "type": "string" },
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
     "verdict": {
       "enum": ["accept", "request-changes", "reject", "needs-director"]
     },
-    "evidenceConsidered": { "type": "array", "items": { "type": "string" } }
-  }
+    "evidenceConsidered": { "type": "array", "items": { "type": "string" } },
+    "submissionRevision": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Issue revision of the submission being evaluated. Null only when that revision is unknown."
+    },
+    "submissionRevisionUnknown": {
+      "type": "boolean",
+      "description": "True when the historical submission revision is not known. Do not invent one."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "submissionRevisionUnknown": { "const": true } } },
+      "then": { "properties": { "submissionRevision": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "submissionRevisionUnknown": { "const": false } } },
+      "then": {
+        "properties": { "submissionRevision": { "type": "integer", "minimum": 1 } }
+      }
+    }
+  ]
 }

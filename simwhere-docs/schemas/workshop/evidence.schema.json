@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "simwhere.workshop.evidence.v1",
+  "$id": "simwhere.workshop.evidence.v2",
   "title": "Workshop evidence",
+  "description": "Evidence frontmatter. Date fields are quoted YAML strings. Unknown historical revisions stay null and are marked revisionUnknown.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +12,8 @@
     "issue",
     "requirements",
     "artifactRefs",
+    "revision",
+    "revisionUnknown",
     "method",
     "performer",
     "created"
@@ -37,9 +40,29 @@
     "requirements": { "type": "array", "items": { "type": "string" } },
     "acceptanceCriteria": { "type": "array", "items": { "type": "string" } },
     "artifactRefs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "revision": { "type": ["string", "null"] },
+    "revision": {
+      "type": ["string", "null"],
+      "description": "Artifact revision evaluated, typically a git SHA. Null only when the revision is unknown."
+    },
+    "revisionUnknown": {
+      "type": "boolean",
+      "description": "True when the evaluated artifact revision is not known. Do not invent a SHA."
+    },
     "method": { "type": "string" },
     "performer": { "type": "string" },
-    "created": { "type": "string" }
-  }
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "revisionUnknown": { "const": true } } },
+      "then": { "properties": { "revision": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "revisionUnknown": { "const": false } } },
+      "then": { "properties": { "revision": { "type": "string", "minLength": 1 } } }
+    }
+  ]
 }

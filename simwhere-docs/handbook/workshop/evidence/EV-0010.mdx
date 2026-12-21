@@ -1,0 +1,26 @@
+---
+id: EV-0010
+title: Evidence for SIM-0107
+kind: test-result
+issue: SIM-0107
+requirements:
+  - P-019
+  - workshop/tools
+acceptanceCriteria: []
+artifactRefs:
+  - workshop/src/mcp.ts
+  - workshop/test/cli-mcp-gaps.test.ts
+revision: null
+revisionUnknown: true
+method: Called claim_issue through the MCP adapter after a successful claim.
+performer: who-workshop
+created: "2026-12-21"
+---
+
+## Observed
+
+The second MCP claim returned revision_conflict or already_claimed. MCP invokes the shared library.
+
+## Limitations
+
+No long-lived MCP client session was kept open. Independent acceptance has not been recorded.

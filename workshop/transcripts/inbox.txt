@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "kind": "proposal",
+        "id": "P-001",
+        "reason": "P-001 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-002",
+        "reason": "P-002 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-003",
+        "reason": "P-003 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-004",
+        "reason": "P-004 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-005",
+        "reason": "P-005 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-006",
+        "reason": "P-006 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-007",
+        "reason": "P-007 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-008",
+        "reason": "P-008 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-009",
+        "reason": "P-009 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-010",
+        "reason": "P-010 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-011",
+        "reason": "P-011 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-012",
+        "reason": "P-012 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-013",
+        "reason": "P-013 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-014",
+        "reason": "P-014 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-015",
+        "reason": "P-015 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-016",
+        "reason": "P-016 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-017",
+        "reason": "P-017 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-018",
+        "reason": "P-018 awaits director approval"
+      },
+      {
+        "kind": "proposal",
+        "id": "P-019",
+        "reason": "P-019 awaits director approval"
+      },
+      {
+        "kind": "director-verification",
+        "id": "SIM-0001",
+        "title": "Record M0 foundation acceptance or remaining gaps",
+        "reason": "SIM-0001 needs director judgment"
+      },
+      {
+        "kind": "director-verification",
+        "id": "SIM-0003",
+        "title": "Verify M1 Track V acceptance demonstration",
+        "reason": "SIM-0003 needs director judgment"
+      },
+      {
+        "kind": "director-verification",
+        "id": "SIM-0011",
+        "title": "Decide P-007 art-trials outcome",
+        "reason": "SIM-0011 needs director judgment"
+      }
+    ]
+  },
+  "warnings": []
+}

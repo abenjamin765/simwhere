@@ -1,0 +1,26 @@
+---
+id: EV-0004
+title: Evidence for SIM-0101
+kind: test-result
+issue: SIM-0101
+requirements:
+  - P-019
+  - workshop/storage
+acceptanceCriteria: []
+artifactRefs:
+  - workshop/src/validate.ts
+  - workshop/test/validate.test.ts
+revision: null
+revisionUnknown: true
+method: Ran validate_workspace and validator tests, including broken reference, duplicate ID, and cycle fixtures.
+performer: who-workshop
+created: "2026-12-21"
+---
+
+## Observed
+
+Current Workshop records validate. Broken references, duplicate IDs, and dependency cycles fail with structured errors.
+
+## Limitations
+
+Independent acceptance has not been recorded.

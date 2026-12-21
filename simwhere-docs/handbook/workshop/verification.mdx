@@ -5,7 +5,7 @@ description: "Proposed evidence conventions, review levels, requirement coverage
 
 <DesignStatus value="proposed" />
 
-> Proposed. Pending director review.
+> Proposed. Not adopted.
 
 Workshop should make it difficult to confuse activity with accomplishment.
 
@@ -38,7 +38,7 @@ Until durable requirement IDs exist, cite:
 Every evidence record identifies:
 
 - What was evaluated
-- Which artifact or revision was evaluated
+- Which artifact was evaluated, and the artifact revision when it is known. If the revision is unknown, the record says so. Do not invent a git SHA.
 - How the evaluation was performed
 - Who or what performed it
 - What was observed
@@ -83,7 +83,9 @@ Never manufacture evidence.
 | Independent evaluation | Review by someone who did not do the work |
 | Director acceptance | Required for milestone demonstrations and `verification: director` issues |
 
-An issue is `done` only after the acceptance appropriate to its verification level.
+An issue is `done` only after the acceptance appropriate to its verification level, applied to the current submission.
+
+Completing an issue is not satisfying a milestone. Completing an investigation into M1 visual readiness does not mean M1 is ready. Project completion requires explicit director acceptance supported by evidence.
 
 ## Coverage without fake metrics
 
@@ -93,7 +95,7 @@ An issue is `done` only after the acceptance appropriate to its verification lev
 - Issues without authoritative context
 - Requirements with implementation claims but insufficient evidence
 - Requirements affected by a proposed change
-- Issues blocked by unresolved decisions
+- Issues blocked because a `requiresAccepted` decision is unaccepted. Context citations of unresolved proposals are not this gap.
 - Proposed features appearing in committed scope
 - Previously verified requirements that later changes may have affected
 
@@ -111,8 +113,9 @@ These are observations from inspecting the repository on 2026-12-20, not a compl
 
 - M1 Track S has no `crates/` implementation and no headless evidence.
 - M1 Track V has diorama screenshots, a recording, and Chrome / M1 Max FPS. Safari, Firefox, Tauri, Windows, Linux, and the integrated-GPU baseline remain untested.
-- M0 is documented; README still says foundations await review. Director acceptance of M0 is not recorded as a Workshop review.
+- M0 is documented; README says foundations await formal director acceptance. Director acceptance of M0 is not recorded as a Workshop review.
 - M2 and M3 have no implementation evidence. The web app still uses `ScriptedValleyFixture`.
 - Art trials evidence exists; [P-007](/decisions/) still awaits director approval.
 - Living Map laboratory findings exist and do not adopt [P-016](/decisions/).
-- Handbook pages lack durable requirement IDs, so section-level traceability is fragile.
+- Handbook pages lack director-approved durable requirement IDs, so section-level traceability is fragile. OD-W3 remains open.
+- Workshop remains Proposed. P-019 is not adopted. Implementation issues stay `backlog`.

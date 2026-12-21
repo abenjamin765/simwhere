@@ -1,5 +1,6 @@
 ---
 import HandbookLayout from '../layouts/HandbookLayout.astro';
+import WorkshopViews from '../components/WorkshopViews.astro';
 
 const pages = import.meta.glob('../../handbook/**/*.mdx', { eager: true });
 
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 			.replace(/\/index$/, '');
 		return {
 			params: { slug: slug === 'index' ? undefined : slug },
-			props: { file },
+			props: { file, slug: slug === 'index' ? '' : slug },
 		};
 	});
 }
@@ -23,9 +24,11 @@ const page = pages[Astro.props.file] as {
 };
 const Content = page.default;
 const { title, description } = page.frontmatter;
+const slug = Astro.props.slug as string;
 ---
 
 <HandbookLayout title={title} description={description}>
 	<h1>{title}</h1>
+	<WorkshopViews slug={slug} />
 	<Content />
 </HandbookLayout>

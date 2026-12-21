@@ -27,12 +27,12 @@ Workshop connects existing mechanisms. It does not replace them.
 | --- | --- | --- |
 | Product vision and accepted requirements | Handbook pages marked **Decided** / Established | Cite them. Never rewrite them from an issue or note. |
 | Proposed requirements | Proposals `P-xxx` and later-horizon pages | Keep them out of committed project scope until adopted. |
-| Design decisions | [Decision register](/decisions/) | Link issues and projects to `D-xxx` / `P-xxx`. |
+| Design decisions | [Decision register](/decisions/) | Link issues and projects to `D-xxx` / `P-xxx`, and distinguish context, resolution, and implementation gates. |
 | Open questions | Owning handbook pages and [Ideas](/ideas/) | Surface them as blockers when they prevent work. |
 | Experimental findings | `experiments/<name>/` READMEs and handbook evidence summaries | Point evidence records at those artifacts. |
 | Implementation work | Currently implicit in git history and `AGENTS.md` work packages | Make it explicit as issues. |
 | Verification evidence | [Evidence](/evidence/diorama/) pages, experiment findings, tests | Attach structured evidence to issues and requirements. |
-| Agent rules | `AGENTS.md` | Remain binding. Workshop onboarding adds workflow, not a second constitution. |
+| Agent rules | `AGENTS.md` | Remain binding. Workshop onboarding adds proposed workflow, not a second constitution. |
 
 Accepted requirements, proposed requirements, decisions, open questions, experiments, implementation, and verification stay distinct.
 
@@ -40,8 +40,8 @@ Accepted requirements, proposed requirements, decisions, open questions, experim
 
 1. **The Handbook is authoritative.** Notes, issues, and agent reports cannot silently change a Decided item.
 2. **Work is traceable.** A significant issue names the requirements that authorize it. A requirement can be followed to issues and evidence.
-3. **Completion is not acceptance.** An agent reporting done does not establish that a requirement is satisfied.
-4. **Readiness is not a percentage of closed issues.** Product readiness is judged against milestone acceptance criteria and evidence.
+3. **Completion is not acceptance.** An agent reporting done does not establish that a requirement is satisfied. Completing an issue is not satisfying a milestone's acceptance criteria.
+4. **Readiness is not a percentage of closed issues.** Product readiness is judged against milestone acceptance criteria and evidence. A completed investigation may identify outstanding requirements without satisfying them.
 5. **Attention scales with consequence.** Routine agent activity stays ambient or discoverable. The director's inbox holds intervention items only.
 6. **One workflow.** No configurable workflow engine, story points, sprints, or velocity.
 7. **Repository-native storage.** Structured frontmatter plus MDX bodies. No database unless a concrete requirement cannot be met otherwise.
