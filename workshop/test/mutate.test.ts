@@ -16,6 +16,7 @@ import { copyRepoFixture } from "./helpers.ts";
 function readySample(root: string) {
   const created = createIssue(
     {
+      actorId: "who-director",
       title: "Sample slice issue",
       project: "PROJ-workshop",
       status: "ready",
@@ -96,6 +97,7 @@ describe("shared mutations", () => {
     const root = copyRepoFixture();
     const created = createIssue(
       {
+        actorId: "who-director",
         title: "Still backlog",
         project: "PROJ-workshop",
         status: "backlog",
@@ -192,6 +194,7 @@ describe("shared mutations", () => {
         findings: "Need a clearer limitation statement.",
         evidenceConsidered: ["EV-0003"],
         expectedRevision: 3,
+        submissionRevision: 3,
       },
       { repoRoot: root },
     );
@@ -200,6 +203,7 @@ describe("shared mutations", () => {
 
     const directorIssue = createIssue(
       {
+        actorId: "who-director",
         title: "Director-only sample",
         project: "PROJ-workshop",
         status: "ready",
@@ -240,6 +244,7 @@ describe("shared mutations", () => {
         findings: "Advisory cannot accept director verification.",
         evidenceConsidered: [],
         expectedRevision: 3,
+        submissionRevision: 3,
       },
       { repoRoot: root },
     );
@@ -251,7 +256,7 @@ describe("shared mutations", () => {
     const root = copyRepoFixture();
     const id = readySample(root);
     const updated = updateIssue(
-      { id, expectedRevision: 1, patch: { status: "done" } },
+      { id, actorId: "who-director", expectedRevision: 1, patch: { status: "done" } },
       { repoRoot: root },
     );
     assert.equal(updated.ok, false);

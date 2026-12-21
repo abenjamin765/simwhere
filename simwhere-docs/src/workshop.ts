@@ -4,6 +4,7 @@ import {
   getIssue,
   getProject,
   inspectIssueView,
+  listContributors,
   listIssues,
   listProjects,
   loadWorkspace,
@@ -57,4 +58,9 @@ export function workshopEvidence() {
 
 export function workshopReviews() {
   return [...loadWorkspace(repoRoot).reviews.values()];
+}
+
+export function workshopContributors() {
+  const result = listContributors({}, { repoRoot });
+  return result.ok ? result.data.contributors : [];
 }

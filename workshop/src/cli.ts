@@ -37,8 +37,9 @@ Usage:
 
 Operations match the shared library: list_projects, get_project, list_issues,
 get_issue, get_ready_work, get_dependencies, get_context, list_contributors,
-create_project, create_issue, update_issue, claim_issue, release_issue,
-add_note, add_evidence, submit_for_review, record_review, reopen_issue,
+create_project, create_issue, update_issue, update_project, promote_issue,
+claim_issue, release_issue, add_note, add_evidence, submit_for_review,
+record_review, cancel_issue, reopen_issue, complete_project,
 validate_workspace, find_gaps, director_inbox, coverage_view.
 
 Output is always the structured Workshop envelope.

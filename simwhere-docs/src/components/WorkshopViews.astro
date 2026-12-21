@@ -1,5 +1,6 @@
 ---
 import {
+  workshopContributors,
   workshopCoverage,
   workshopEvidence,
   workshopInbox,
@@ -100,6 +101,9 @@ const projectIssues = projectMatch
         <div><dt>Status</dt><dd>{String(projectView.status)}</dd></div>
         <div><dt>Milestone</dt><dd>{projectView.milestone ? String(projectView.milestone) : '—'}</dd></div>
       </dl>
+      <p>
+        Project status is {String(projectView.status)}. Closed issues are not director acceptance of this project or its milestone.
+      </p>
       <h3>Issues</h3>
       <ul>
         {projectIssues.map((issue) => (
@@ -119,6 +123,12 @@ const projectIssues = projectMatch
       {issueView.issue.blocked && (
         <p class="workshop-blocked">This issue is blocked. Blocking does not replace lifecycle state.</p>
       )}
+      {issueView.issue.status === 'done' && (
+        <p>This issue is done. That is not acceptance of its project or milestone.</p>
+      )}
+      {issueView.issue.status !== 'done' && issueView.issue.currentAcceptance === false && (
+        <p>No current acceptance applies to this issue.</p>
+      )}
       <h2>Assignment</h2>
       <dl class="workshop-meta">
         <div><dt>Status</dt><dd>{String(issueView.issue.status)}</dd></div>
@@ -128,8 +138,21 @@ const projectIssues = projectMatch
         <div><dt>Claimed by</dt><dd>{issueView.issue.claimedBy ? String(issueView.issue.claimedBy) : '—'}</dd></div>
         <div><dt>Verification</dt><dd>{String(issueView.issue.verification)}</dd></div>
         <div><dt>Requirements</dt><dd>{(issueView.issue.requirements as string[]).join(', ') || '—'}</dd></div>
+        <div><dt>Resolves</dt><dd>{((issueView.issue.resolves as string[]) ?? []).join(', ') || '—'}</dd></div>
+        <div><dt>Requires accepted</dt><dd>{((issueView.issue.requiresAccepted as string[]) ?? []).join(', ') || '—'}</dd></div>
         <div><dt>Depends on</dt><dd>{(issueView.issue.dependsOn as string[]).join(', ') || '—'}</dd></div>
+        <div><dt>Current acceptance</dt><dd>{issueView.issue.currentAcceptance ? 'yes' : 'no'}</dd></div>
       </dl>
+      {Array.isArray(issueView.issue.blockers) && issueView.issue.blockers.length > 0 && (
+        <>
+          <h3>Derived blockers</h3>
+          <ul>
+            {(issueView.issue.blockers as Array<{ reason: string }>).map((blocker) => (
+              <li>{blocker.reason}</li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3>Notes</h3>
       {issueView.notes.length === 0 ? <p>No notes yet.</p> : (
         <ul>
@@ -159,6 +182,9 @@ const projectIssues = projectMatch
             <li>
               <a href={`/workshop/reviews/${review?.data.id}/`}>{String(review?.data.id)}</a>
               {' '}{String(review?.data.verdict)} · {String(review?.data.reviewer)}
+              {review?.data.submissionRevisionUnknown
+                ? ' · submission revision unknown'
+                : ` · submission revision ${String(review?.data.submissionRevision)}`}
             </li>
           ))}
         </ul>
@@ -228,6 +254,38 @@ const projectIssues = projectMatch
 }
 
 {
+  slug === 'workshop/contributors' && (
+    <section class="workshop-panel">
+      <h2>Contributors</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Kind</th>
+            <th>Status</th>
+            <th>Review authority</th>
+          </tr>
+        </thead>
+        <tbody>
+          {workshopContributors().map((contributor) => (
+            <tr>
+              <td>
+                <a href={`/workshop/contributors/${contributor.id}/`}>{String(contributor.id)}</a>
+              </td>
+              <td>{String(contributor.title)}</td>
+              <td>{String(contributor.kind)}</td>
+              <td>{String(contributor.status)}</td>
+              <td>{String(contributor.reviewAuthority)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+{
   slug === 'workshop/notes' && (
     <section class="workshop-panel">
       <ul>
@@ -235,6 +293,7 @@ const projectIssues = projectMatch
           <li>
             <a href={`/workshop/notes/${note.data.id}/`}>{String(note.data.id)}</a>
             {' '}{String(note.data.kind)} · {String(note.data.title)}
+            {note.data.resolves ? ` · resolves ${String(note.data.resolves)}` : ''}
           </li>
         ))}
       </ul>
@@ -250,6 +309,7 @@ const projectIssues = projectMatch
           <li>
             <a href={`/workshop/evidence/${item.data.id}/`}>{String(item.data.id)}</a>
             {' '}{String(item.data.title)}
+            {item.data.revisionUnknown ? ' · revision unknown' : item.data.revision ? ` · ${String(item.data.revision)}` : ''}
           </li>
         ))}
       </ul>
@@ -266,6 +326,9 @@ const projectIssues = projectMatch
             <li>
               <a href={`/workshop/reviews/${review.data.id}/`}>{String(review.data.id)}</a>
               {' '}{String(review.data.verdict)} · {String(review.data.issue)}
+              {review.data.submissionRevisionUnknown
+                ? ' · submission revision unknown'
+                : ` · submission revision ${String(review.data.submissionRevision)}`}
             </li>
           ))}
         </ul>

@@ -25,7 +25,8 @@ function needsQuotes(value: string): boolean {
     value.includes("'") ||
     value.includes('"') ||
     /^\s|\s$/.test(value) ||
-    /^[-?:,[\]{}&*!|>'"%@`]/.test(value)
+    /^[-?:,[\]{}&*!|>'"%@`]/.test(value) ||
+    /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(value)
   );
 }
 

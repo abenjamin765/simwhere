@@ -3,9 +3,9 @@ title: Workshop storage
 description: "Proposed repository layout, MDX conventions, schemas, identifiers, and migration notes."
 ---
 
-<DesignStatus value="proposed" />
+<DesignStatus value="decided" />
 
-> Proposed. Not adopted.
+> Decided as D-014.
 
 ## Current documentation mechanics
 
@@ -102,7 +102,7 @@ When a handbook heading changes, heading-slug references can break. `validate_wo
 
 ## Schema validation
 
-Proposed JSON Schema files live in `simwhere-docs/schemas/workshop/`. They are documentation artifacts until an implementation package adds a validator. No new npm dependency is introduced by this proposal.
+JSON Schema files live in `simwhere-docs/schemas/workshop/`. The Workshop validator checks records against them. No new npm dependency is introduced.
 
 Validation layers, when implemented:
 
@@ -141,7 +141,7 @@ Schema v2 adds issue `resolves` and `requiresAccepted`, project `parallelWith`, 
 
 `done` and `cancelled` issues stay in place. Notes, evidence, and reviews are never deleted to tidy a board. If a record was created in error, cancel it or add a superseding record.
 
-Workshop implementation issues SIM-0101 through SIM-0111 were later marked `done` in the working tree while P-019 remained unadopted. This specification correction returns those issues to `backlog`. Historical evidence, review, and note files stay in place. Those historical accepting reviews do not establish current readiness, because the issues are no longer `done` and P-019 is not accepted.
+Workshop implementation issues SIM-0101 through SIM-0111 remain unaccepted. Historical evidence, review, and note files stay in place. Those historical accepting reviews do not establish current readiness.
 
 ## Representative records
 
@@ -149,7 +149,7 @@ See [SIM-0004](/workshop/issues/SIM-0004/) for a full engineering issue, and [PR
 
 ## Schemas
 
-Proposed JSON Schema files live in `simwhere-docs/schemas/workshop/`:
+JSON Schema files live in `simwhere-docs/schemas/workshop/`:
 
 - `project.schema.json`
 - `issue.schema.json`

@@ -72,7 +72,7 @@ export const nav: NavGroup[] = [
 		],
 	},
 	{
-		label: 'Workshop (proposed)',
+		label: 'Workshop',
 		items: [
 			{ label: 'Overview', href: '/workshop/' },
 			{ label: 'Object model', href: '/workshop/object-model/' },

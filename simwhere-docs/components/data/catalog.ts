@@ -398,11 +398,18 @@ export const decisions: Record<string, Decision> = {
 		rationale: 'Extend the canonical model; do not add a parallel Actor or Need framework.',
 		href: '/decisions/proposals/2026-12-20-minimum-viable-ontology/',
 	},
+	'D-014': {
+		id: 'D-014',
+		title: 'Workshop is the repository-native work system.',
+		status: 'accepted',
+		rationale: 'Adopted from P-019. Does not change gameplay or The Valley.',
+		href: '/workshop/',
+	},
 	'P-019': {
 		id: 'P-019',
 		title: 'Workshop as the repository-native work system.',
-		status: 'proposed',
-		rationale: 'Proposed; does not change gameplay or The Valley.',
+		status: 'accepted',
+		rationale: 'Adopted as D-014. Does not change gameplay or The Valley.',
 		href: '/decisions/proposals/2026-12-20-workshop/',
 	},
 };

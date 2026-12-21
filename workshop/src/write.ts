@@ -1,5 +1,6 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { commitWrites } from "./journal.ts";
 import { dumpMdx, KEY_ORDER } from "./mdx.ts";
 import type { RecordKind } from "./types.ts";
 
@@ -11,6 +12,17 @@ export function nowIso(): string {
   return new Date().toISOString();
 }
 
+export function serializeRecord(
+  kind: RecordKind,
+  data: Record<string, unknown>,
+  body: string,
+): string {
+  const stored = Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== undefined),
+  );
+  return dumpMdx(stored, body, KEY_ORDER[kind]);
+}
+
 export function writeRecord(
   path: string,
   kind: RecordKind,
@@ -19,11 +31,21 @@ export function writeRecord(
 ): void {
   mkdirSync(dirname(path), { recursive: true });
   const tmp = `${path}.tmp`;
-  const stored = Object.fromEntries(
-    Object.entries(data).filter(([, value]) => value !== undefined),
-  );
-  writeFileSync(tmp, dumpMdx(stored, body, KEY_ORDER[kind]), "utf8");
+  writeFileSync(tmp, serializeRecord(kind, data, body), "utf8");
   renameSync(tmp, path);
+}
+
+export function writeRecordsAtomic(
+  repoRoot: string,
+  records: Array<{ path: string; kind: RecordKind; data: Record<string, unknown>; body: string }>,
+): void {
+  commitWrites(
+    repoRoot,
+    records.map((record) => ({
+      path: record.path,
+      contents: serializeRecord(record.kind, record.data, record.body),
+    })),
+  );
 }
 
 export function kindDir(kind: RecordKind): string {

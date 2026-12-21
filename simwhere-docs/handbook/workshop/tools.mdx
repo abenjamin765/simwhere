@@ -3,9 +3,9 @@ title: Workshop tool contracts
 description: "Shared programmatic interface for CLI, MCP, and later server-side use."
 ---
 
-<DesignStatus value="proposed" />
+<DesignStatus value="decided" />
 
-> Proposed. Not adopted. When implemented, CLI and MCP share the Workshop library.
+> Decided as D-014. When implemented, CLI and MCP share the Workshop library.
 
 CLI, MCP, and any Astro server-side helper must share one library, one validator, and one mutation path. Three independent implementations are forbidden.
 
@@ -288,4 +288,4 @@ claim_issue { "id": "SIM-0004", "contributorId": "who-visual", "expectedRevision
 
 ## Implementation note
 
-Until P-019 is accepted and the shared library exists, agents follow `AGENTS.md` work packages. Hand edits of proposed Workshop records are a documentation activity, not authorization to implement tools. After adoption, hand edits remain a bootstrap concession only if they follow these same rules.
+CLI, MCP, and Astro helpers must call the shared library. Hand edits remain a bootstrap concession only if they follow these same rules.

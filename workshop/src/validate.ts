@@ -209,12 +209,17 @@ export function validateWorkspace(workspace: Workspace): {
     }
     if (issue.status === "done") {
       const accepting = [...workspace.reviews.values()].some((review) => {
-        return review.data.issue === issue.id && review.data.verdict === "accept";
+        return (
+          review.data.issue === issue.id &&
+          review.data.verdict === "accept" &&
+          review.data.submissionRevisionUnknown !== true &&
+          review.data.submissionRevision === issue.revision - 1
+        );
       });
       if (!accepting) {
         errors.push({
           code: "validation_failed",
-          message: `${issue.id} is done without an accepting review (W2)`,
+          message: `${issue.id} is done without an accepting review of the current submission (W2)`,
         });
       }
     }

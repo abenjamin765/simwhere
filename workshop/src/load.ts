@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
+import { recoverPendingWrites } from "./journal.ts";
 import { parseMdx } from "./mdx.ts";
 import { findRepoRoot, workshopPaths } from "./paths.ts";
 import type { LoadedRecord, RecordKind, Workspace } from "./types.ts";
@@ -91,6 +92,7 @@ function loadKind(
 }
 
 export function loadWorkspace(repoRoot = findRepoRoot()): Workspace {
+  recoverPendingWrites(repoRoot);
   const paths = workshopPaths(repoRoot);
   const handbookPages = new Map<
     string,

@@ -10,7 +10,7 @@ import {
 } from "./derived.ts";
 import { err, isRecord, ok } from "./envelope.ts";
 import { loadWorkspace, nextId } from "./load.ts";
-import { resolveRef } from "./refs.ts";
+import { detectCycle, resolveRef } from "./refs.ts";
 import type {
   ContextDetail,
   ContributorRecord,
@@ -25,7 +25,7 @@ import type {
 } from "./types.ts";
 import { CONTEXT_DETAILS, GAP_KINDS, assertNever } from "./types.ts";
 import { validateRecord, validateWorkspace } from "./validate.ts";
-import { kindDir, nowIso, today, writeRecord } from "./write.ts";
+import { kindDir, nowIso, today, writeRecord, writeRecordsAtomic } from "./write.ts";
 
 export interface LibraryOptions {
   repoRoot?: string;
@@ -48,6 +48,45 @@ function asProject(workspace: Workspace, id: string): ProjectRecord | null {
 function asContributor(workspace: Workspace, id: string): ContributorRecord | null {
   const record = workspace.contributors.get(id);
   return record ? (record.data as unknown as ContributorRecord) : null;
+}
+
+function requireActor(workspace: Workspace, actorId: unknown): Result<ContributorRecord> {
+  if (typeof actorId !== "string" || !actorId) {
+    return err("unauthorized", "A known actorId is required");
+  }
+  const actor = asContributor(workspace, actorId);
+  if (!actor) return err("not_found", `Contributor ${actorId} was not found`, { id: actorId });
+  return ok(actor);
+}
+
+function requirePlanner(workspace: Workspace, actorId: unknown): Result<ContributorRecord> {
+  const actor = requireActor(workspace, actorId);
+  if (!actor.ok) return actor;
+  if (actor.data.reviewAuthority !== "director") {
+    return err("unauthorized", "Only a planner or director may perform this operation");
+  }
+  return actor;
+}
+
+function requireDirector(workspace: Workspace, actorId: unknown): Result<ContributorRecord> {
+  const actor = requireActor(workspace, actorId);
+  if (!actor.ok) return actor;
+  if (actor.data.reviewAuthority !== "director") {
+    return err("unauthorized", "Only the director may perform this operation");
+  }
+  return actor;
+}
+
+function currentAcceptance(workspace: Workspace, issue: IssueRecord): boolean {
+  if (issue.status !== "done") return false;
+  return [...workspace.reviews.values()].some((review) => {
+    return (
+      review.data.issue === issue.id &&
+      review.data.verdict === "accept" &&
+      review.data.submissionRevisionUnknown !== true &&
+      review.data.submissionRevision === issue.revision - 1
+    );
+  });
 }
 
 function requireIssue(workspace: Workspace, id: string): Result<IssueRecord> {
@@ -170,6 +209,7 @@ export function getIssue(
     blocked: isBlocked(workspace, issue),
     blockers: deriveBlockers(workspace, issue),
     related: relatedIds(workspace, issue.id),
+    currentAcceptance: currentAcceptance(workspace, issue),
   });
 }
 
@@ -278,16 +318,36 @@ export function getContext(
     issue: issueResult.data,
     project: project.ok ? project.data : null,
     requirements,
-    decisions: issue.requirements
-      .filter((ref) => /^[DP]-\d{3}$/.test(ref))
-      .map((id) => ({
+    decisions: [
+      ...issue.requirements
+        .filter((ref) => /^[DP]-\d{3}$/.test(ref))
+        .map((id) => ({
+          id,
+          authority: resolveRef(workspace, id).authority,
+          role: "context",
+        })),
+      ...issue.resolves.map((id) => ({
         id,
         authority: resolveRef(workspace, id).authority,
+        role: "resolves",
       })),
+      ...issue.requiresAccepted.map((id) => ({
+        id,
+        authority: resolveRef(workspace, id).authority,
+        role: "requiresAccepted",
+      })),
+    ],
+    resolves: issue.resolves,
+    requiresAccepted: issue.requiresAccepted,
     invariants: issue.requirements.filter((ref) => /^I(?:[1-9]|1[0-5])$/.test(ref)),
     dependencies: issue.dependsOn.map((id) => {
       const dep = asIssue(workspace, id);
-      return { id, status: dep?.status ?? null, blocked: dep ? isBlocked(workspace, dep) : true };
+      const project = asProject(workspace, id);
+      return {
+        id,
+        status: dep?.status ?? project?.status ?? null,
+        blocked: dep ? isBlocked(workspace, dep) : project ? project.status !== "complete" : true,
+      };
     }),
     evidence,
     notes: detail === "brief" ? notes.slice(-3) : notes,
@@ -310,6 +370,8 @@ export function createIssue(
   options: LibraryOptions = {},
 ): Result<Record<string, unknown>> {
   const workspace = workspaceOf(options);
+  const planner = requirePlanner(workspace, input.actorId);
+  if (!planner.ok) return planner;
   const id =
     typeof input.id === "string" && input.id
       ? input.id
@@ -331,6 +393,10 @@ export function createIssue(
     claimRevision: null,
     revision: 1,
     requirements: Array.isArray(input.requirements) ? (input.requirements as string[]) : [],
+    resolves: Array.isArray(input.resolves) ? (input.resolves as string[]) : [],
+    requiresAccepted: Array.isArray(input.requiresAccepted)
+      ? (input.requiresAccepted as string[])
+      : [],
     dependsOn: Array.isArray(input.dependsOn) ? (input.dependsOn as string[]) : [],
     capabilities: Array.isArray(input.capabilities) ? (input.capabilities as string[]) : [],
     paths: Array.isArray(input.paths) ? (input.paths as string[]) : [],
@@ -342,6 +408,9 @@ export function createIssue(
     typeof input.body === "string"
       ? input.body
       : `## Objective\n\n${issue.title}\n\n## Context\n\nCreated through Workshop tools.\n\n## Scope\n\nAs stated in the objective.\n\n## Out of scope\n\nAnything not named in scope.\n\n## Invariants\n\nHandbook Decided items remain authoritative.\n\n## Acceptance criteria\n\n- The objective is demonstrated.\n\n## Required evidence\n\nA note describing what was observed.\n`;
+  if (issue.status !== "backlog" && issue.status !== "ready") {
+    return err("illegal_transition", "create_issue may only create backlog or ready issues");
+  }
   const schemaErrors = validateRecord(workspace, "issue", issue as unknown as Record<string, unknown>);
   if (schemaErrors.length > 0) {
     return err("validation_failed", schemaErrors.join("; "), { errors: schemaErrors });
@@ -349,18 +418,29 @@ export function createIssue(
   if (!workspace.projects.has(issue.project)) {
     return err("reference_unresolved", `Project ${issue.project} does not exist`);
   }
-  for (const ref of [...issue.requirements, ...issue.dependsOn]) {
+  for (const ref of [
+    ...issue.requirements,
+    ...issue.dependsOn,
+    ...issue.resolves,
+    ...issue.requiresAccepted,
+  ]) {
     if (!resolveRef(workspace, ref).ok) {
       return err("reference_unresolved", `Unresolved reference ${ref}`, { ref });
     }
   }
   const deps = new Map<string, string[]>();
   for (const record of workspace.issues.values()) {
-    deps.set(String(record.data.id), (record.data.dependsOn as string[]) ?? []);
+    deps.set(
+      String(record.data.id),
+      ((record.data.dependsOn as string[]) ?? []).filter((dep) => dep.startsWith("SIM-")),
+    );
   }
-  deps.set(issue.id, issue.dependsOn);
-  const cycle = issue.dependsOn.includes(issue.id);
-  if (cycle) return err("cycle_detected", `Issue ${issue.id} depends on itself`);
+  deps.set(
+    issue.id,
+    issue.dependsOn.filter((dep) => dep.startsWith("SIM-")),
+  );
+  const cycle = detectCycle(deps);
+  if (cycle) return err("cycle_detected", `Issue dependency cycle: ${cycle.join(" → ")}`);
   saveIssue(workspace, issue, body);
   return ok({ id: issue.id, status: issue.status, revision: issue.revision });
 }
@@ -370,6 +450,8 @@ export function createProject(
   options: LibraryOptions = {},
 ): Result<Record<string, unknown>> {
   const workspace = workspaceOf(options);
+  const planner = requirePlanner(workspace, input.actorId);
+  if (!planner.ok) return planner;
   const id = String(input.id ?? "");
   if (!id) return err("validation_failed", "Project id is required");
   if (workspace.projects.has(id)) {
@@ -383,6 +465,7 @@ export function createProject(
     milestone: (input.milestone as string | null) ?? null,
     requirements: Array.isArray(input.requirements) ? (input.requirements as string[]) : [],
     dependsOn: Array.isArray(input.dependsOn) ? (input.dependsOn as string[]) : [],
+    parallelWith: Array.isArray(input.parallelWith) ? (input.parallelWith as string[]) : [],
     openDecisions: Array.isArray(input.openDecisions) ? (input.openDecisions as string[]) : [],
     created: today(),
     updated: today(),
@@ -417,21 +500,14 @@ export function updateIssue(
   if (!loaded.ok) return loaded;
   const revision = checkRevision(loaded.data, input.expectedRevision);
   if (!revision.ok) return revision;
+  const planner = requirePlanner(workspace, input.actorId);
+  if (!planner.ok) return planner;
   const patch = input.patch ?? {};
-  if (patch.status === "done") {
-    return err("illegal_transition", "update_issue cannot set status to done");
+  if (patch.status === "done" || patch.status === "cancelled") {
+    return err("illegal_transition", "update_issue cannot set status to done or cancelled");
   }
   if ("claimedBy" in patch || "claimedAt" in patch || "claimRevision" in patch) {
     return err("unauthorized", "Claim fields change only through claim_issue or release_issue");
-  }
-  const actor = input.actorId ? asContributor(workspace, input.actorId) : null;
-  const planner =
-    !actor ||
-    actor.reviewAuthority === "director" ||
-    loaded.data.status === "backlog" ||
-    loaded.data.status === "ready";
-  if (!planner) {
-    return err("unauthorized", "Only a planner or director may edit a claimed issue");
   }
   const next = bump({ ...loaded.data, ...patch, id: loaded.data.id } as IssueRecord);
   if (loaded.data.project === "PROJ-the-valley" && Array.isArray(patch.requirements)) {
@@ -445,6 +521,28 @@ export function updateIssue(
   if (schemaErrors.length > 0) {
     return err("validation_failed", schemaErrors.join("; "), { errors: schemaErrors });
   }
+  for (const ref of [
+    ...next.requirements,
+    ...next.dependsOn,
+    ...next.resolves,
+    ...next.requiresAccepted,
+  ]) {
+    if (!resolveRef(workspace, ref).ok) {
+      return err("reference_unresolved", `Unresolved reference ${ref}`, { ref });
+    }
+  }
+  const deps = new Map<string, string[]>();
+  for (const record of workspace.issues.values()) {
+    const id = String(record.data.id);
+    deps.set(
+      id,
+      id === next.id
+        ? next.dependsOn.filter((dep) => dep.startsWith("SIM-"))
+        : ((record.data.dependsOn as string[]) ?? []).filter((dep) => dep.startsWith("SIM-")),
+    );
+  }
+  const cycle = detectCycle(deps);
+  if (cycle) return err("cycle_detected", `Issue dependency cycle: ${cycle.join(" → ")}`);
   const body = typeof patch.body === "string" ? patch.body : issueBody(workspace, next.id);
   const { body: _ignored, ...stored } = next as IssueRecord & { body?: string };
   saveIssue(workspace, stored, body);
@@ -479,7 +577,7 @@ export function claimIssue(
   }
   const contributor = asContributor(workspace, input.contributorId);
   if (!contributor) {
-    return err("not_found", `Contributor ${input.contributorId} was not found`);
+    return err("unauthorized", `Contributor ${input.contributorId} was not found`);
   }
   if (issue.assignee && issue.assignee !== input.contributorId) {
     return err("unauthorized", `Issue ${issue.id} is assigned to ${issue.assignee}`);
@@ -553,6 +651,7 @@ export function addNote(
     relatesTo: string[];
     body: string;
     title?: string;
+    resolves?: string | null;
     idempotencyKey?: string;
   },
   options: LibraryOptions = {},
@@ -564,13 +663,33 @@ export function addNote(
       return ok({ id: existing, idempotent: true });
     }
   }
-  if (!resolveRef(workspace, input.author).ok) {
-    return err("not_found", `Author ${input.author} was not found`);
-  }
+  const author = requireActor(workspace, input.author);
+  if (!author.ok) return author;
   for (const ref of input.relatesTo) {
     if (!resolveRef(workspace, ref).ok) {
       return err("reference_unresolved", `Note relatesTo unresolved ${ref}`, { ref });
     }
+  }
+  let resolves: string | null = null;
+  if (input.kind === "blocker-resolution") {
+    if (typeof input.resolves !== "string") {
+      return err("validation_failed", "blocker-resolution notes must name the original blocker");
+    }
+    const original = workspace.notes.get(input.resolves);
+    if (!original || original.data.kind !== "blocker") {
+      return err("reference_unresolved", `Note ${input.resolves} is not an existing blocker`);
+    }
+    const relatedIssue = input.relatesTo.find((ref) => workspace.issues.has(ref));
+    const issue = relatedIssue ? asIssue(workspace, relatedIssue) : null;
+    const mayResolve =
+      author.data.reviewAuthority === "director" ||
+      (issue !== null && issue.claimedBy === input.author);
+    if (!mayResolve) {
+      return err("unauthorized", "Only the director, planner, or claimant may resolve a blocker");
+    }
+    resolves = input.resolves;
+  } else if (input.resolves) {
+    return err("validation_failed", "Only blocker-resolution notes may set resolves");
   }
   const id = nextId("NOTE", workspace.notes.keys());
   const data = {
@@ -580,6 +699,7 @@ export function addNote(
     author: input.author,
     created: today(),
     relatesTo: input.relatesTo,
+    resolves,
     authority: "note" as const,
   };
   const schemaErrors = validateRecord(workspace, "note", data);
@@ -613,6 +733,7 @@ export function addEvidence(
     limitations: string;
     title?: string;
     revision?: string | null;
+    revisionUnknown?: boolean;
   },
   options: LibraryOptions = {},
 ): Result<Record<string, unknown>> {
@@ -620,6 +741,8 @@ export function addEvidence(
   if (!workspace.issues.has(input.issue)) {
     return err("not_found", `Issue ${input.issue} was not found`);
   }
+  const performer = requireActor(workspace, input.performer);
+  if (!performer.ok) return performer;
   if ((!input.artifactRefs || input.artifactRefs.length === 0) && !input.method.trim()) {
     return err("validation_failed", "Evidence needs an artifact or an observation method (W8)");
   }
@@ -631,6 +754,14 @@ export function addEvidence(
       return err("reference_unresolved", `Evidence artifact ${ref} does not exist`, { ref });
     }
   }
+  const hasRevision = typeof input.revision === "string" && input.revision.length > 0;
+  if (input.revisionUnknown === false && !hasRevision) {
+    return err("validation_failed", "A known artifact revision must be supplied; do not invent one");
+  }
+  if (input.revisionUnknown === true && hasRevision) {
+    return err("validation_failed", "An unknown revision must remain null");
+  }
+  const revisionUnknown = input.revisionUnknown ?? !hasRevision;
   const id = nextId("EV", workspace.evidence.keys());
   const data = {
     id,
@@ -640,7 +771,8 @@ export function addEvidence(
     requirements: input.requirements ?? [],
     acceptanceCriteria: input.acceptanceCriteria ?? [],
     artifactRefs: input.artifactRefs,
-    revision: input.revision ?? null,
+    revision: revisionUnknown ? null : String(input.revision),
+    revisionUnknown,
     method: input.method,
     performer: input.performer,
     created: today(),
@@ -691,7 +823,8 @@ export function recordReview(
     findings: string;
     evidenceConsidered: string[];
     expectedRevision: number;
-    returnTo?: "in_progress" | "ready";
+    submissionRevision: number;
+    returnTo?: "in_progress" | "ready" | "cancelled";
   },
   options: LibraryOptions = {},
 ): Result<Record<string, unknown>> {
@@ -703,12 +836,27 @@ export function recordReview(
   if (loaded.data.status !== "review") {
     return err("illegal_transition", `Issue ${input.issue} is not in review`);
   }
+  if (typeof input.submissionRevision !== "number") {
+    return err("validation_failed", "submissionRevision is required");
+  }
+  if (input.submissionRevision !== loaded.data.revision) {
+    return err("validation_failed", "submissionRevision is not the current submission", {
+      submissionRevision: input.submissionRevision,
+      currentRevision: loaded.data.revision,
+    });
+  }
   const reviewer = asContributor(workspace, input.reviewer);
   if (!reviewer) return err("not_found", `Reviewer ${input.reviewer} was not found`);
+  if (reviewer.reviewAuthority === "none") {
+    return err("unauthorized", `${reviewer.id} does not have review authority`);
+  }
   for (const evidenceId of input.evidenceConsidered) {
     if (!workspace.evidence.has(evidenceId)) {
       return err("reference_unresolved", `Review cites missing evidence ${evidenceId}`);
     }
+  }
+  if (input.returnTo === "cancelled") {
+    return err("illegal_transition", "Cancellation is a director-only cancel_issue operation");
   }
 
   let nextStatus = loaded.data.status;
@@ -737,21 +885,18 @@ export function recordReview(
       claimRevision = null;
       break;
     }
-    case "request-changes": {
+    case "request-changes":
+    case "reject": {
       const target = input.returnTo ?? (loaded.data.claimedBy ? "in_progress" : "ready");
+      if (target !== "in_progress" && target !== "ready") {
+        return err("illegal_transition", "reject and request-changes return work to in_progress or ready");
+      }
       nextStatus = target;
       if (target === "ready") {
         claimedBy = null;
         claimedAt = null;
         claimRevision = null;
       }
-      break;
-    }
-    case "reject": {
-      nextStatus = input.returnTo === "ready" ? "ready" : "cancelled";
-      claimedBy = null;
-      claimedAt = null;
-      claimRevision = null;
       break;
     }
     case "needs-director": {
@@ -771,18 +916,13 @@ export function recordReview(
     created: today(),
     verdict: input.verdict,
     evidenceConsidered: input.evidenceConsidered,
+    submissionRevision: input.submissionRevision,
+    submissionRevisionUnknown: false,
   };
   const schemaErrors = validateRecord(workspace, "review", data);
   if (schemaErrors.length > 0) {
     return err("validation_failed", schemaErrors.join("; "), { errors: schemaErrors });
   }
-  writeRecord(
-    join(workspace.workshopRoot, kindDir("review"), `${id}.mdx`),
-    "review",
-    data,
-    `## Findings\n\n${input.findings}\n`,
-  );
-
   const next = bump({
     ...loaded.data,
     status: nextStatus,
@@ -790,7 +930,20 @@ export function recordReview(
     claimedAt,
     claimRevision,
   });
-  saveIssue(workspace, next, issueBody(workspace, input.issue));
+  writeRecordsAtomic(workspace.repoRoot, [
+    {
+      path: join(workspace.workshopRoot, kindDir("review"), `${id}.mdx`),
+      kind: "review",
+      data,
+      body: `## Findings\n\n${input.findings}\n`,
+    },
+    {
+      path: join(workspace.workshopRoot, "issues", `${next.id}.mdx`),
+      kind: "issue",
+      data: next as unknown as Record<string, unknown>,
+      body: issueBody(workspace, input.issue),
+    },
+  ]);
   return ok({ id, issue: next.id, status: next.status, revision: next.revision, verdict: input.verdict });
 }
 
@@ -830,6 +983,206 @@ export function reopenIssue(
   });
   saveIssue(workspace, next, issueBody(workspace, input.id));
   return ok({ id: next.id, status: next.status, revision: next.revision });
+}
+
+const REQUIRED_ISSUE_SECTIONS = [
+  "## Objective",
+  "## Context",
+  "## Scope",
+  "## Out of scope",
+  "## Invariants",
+  "## Acceptance criteria",
+  "## Required evidence",
+];
+
+function saveProject(workspace: Workspace, project: ProjectRecord, body: string): void {
+  writeRecord(
+    join(workspace.workshopRoot, "projects", `${project.id}.mdx`),
+    "project",
+    project as unknown as Record<string, unknown>,
+    body,
+  );
+}
+
+export function updateProject(
+  input: { id: string; actorId?: string; expectedRevision?: number; patch: Record<string, unknown> },
+  options: LibraryOptions = {},
+): Result<Record<string, unknown>> {
+  const workspace = workspaceOf(options);
+  const planner = requirePlanner(workspace, input.actorId);
+  if (!planner.ok) return planner;
+  const record = workspace.projects.get(input.id);
+  if (!record) return err("not_found", `Project ${input.id} was not found`, { id: input.id });
+  const patch = input.patch ?? {};
+  if (patch.status === "complete") {
+    return err("illegal_transition", "update_project cannot mark a project complete");
+  }
+  const current = record.data as unknown as ProjectRecord;
+  const next: ProjectRecord = {
+    ...current,
+    ...patch,
+    id: current.id,
+    updated: today(),
+  };
+  if (current.id === "PROJ-the-valley" && Array.isArray(patch.requirements)) {
+    for (const ref of patch.requirements as string[]) {
+      if (/^P-\d{3}$/.test(ref) && !workspace.adoptedProposals.has(ref)) {
+        return err("unauthorized", "Cannot expand Valley scope with an unadopted proposal");
+      }
+    }
+  }
+  const schemaErrors = validateRecord(
+    workspace,
+    "project",
+    next as unknown as Record<string, unknown>,
+  );
+  if (schemaErrors.length > 0) {
+    return err("validation_failed", schemaErrors.join("; "), { errors: schemaErrors });
+  }
+  for (const ref of [...next.requirements, ...next.dependsOn, ...(next.parallelWith ?? [])]) {
+    if (!resolveRef(workspace, ref).ok) {
+      return err("reference_unresolved", `Unresolved reference ${ref}`, { ref });
+    }
+  }
+  for (const parallel of next.parallelWith ?? []) {
+    if (!next.dependsOn.includes(parallel)) {
+      return err("validation_failed", `parallelWith ${parallel} is not in dependsOn`);
+    }
+  }
+  const body = typeof patch.body === "string" ? patch.body : record.body;
+  const { body: _ignored, ...stored } = next as ProjectRecord & { body?: string };
+  saveProject(workspace, stored, body);
+  return ok({ id: next.id, status: next.status });
+}
+
+export function promoteIssue(
+  input: { id: string; actorId?: string; expectedRevision: number },
+  options: LibraryOptions = {},
+): Result<Record<string, unknown>> {
+  const workspace = workspaceOf(options);
+  const loaded = requireIssue(workspace, input.id);
+  if (!loaded.ok) return loaded;
+  const revision = checkRevision(loaded.data, input.expectedRevision);
+  if (!revision.ok) return revision;
+  const planner = requirePlanner(workspace, input.actorId);
+  if (!planner.ok) return planner;
+  if (loaded.data.status !== "backlog") {
+    return err("illegal_transition", `Issue ${input.id} is ${loaded.data.status}, not backlog`);
+  }
+  const body = issueBody(workspace, input.id);
+  for (const section of REQUIRED_ISSUE_SECTIONS) {
+    if (!body.includes(section)) {
+      return err("validation_failed", `Issue ${input.id} cannot be promoted without ${section}`);
+    }
+  }
+  if (loaded.data.requirements.length === 0 && loaded.data.type !== "documentation") {
+    return err("validation_failed", `Issue ${input.id} cannot be promoted without requirements`);
+  }
+  const next = bump({ ...loaded.data, status: "ready" });
+  saveIssue(workspace, next, body);
+  return ok({ id: next.id, status: next.status, revision: next.revision });
+}
+
+export function cancelIssue(
+  input: { id: string; directorId: string; reason: string; expectedRevision: number },
+  options: LibraryOptions = {},
+): Result<Record<string, unknown>> {
+  const workspace = workspaceOf(options);
+  const loaded = requireIssue(workspace, input.id);
+  if (!loaded.ok) return loaded;
+  const revision = checkRevision(loaded.data, input.expectedRevision);
+  if (!revision.ok) return revision;
+  const director = requireDirector(workspace, input.directorId);
+  if (!director.ok) return director;
+  if (loaded.data.status === "done" || loaded.data.status === "cancelled") {
+    return err("illegal_transition", `Cannot cancel an issue in ${loaded.data.status}`);
+  }
+  if (!input.reason?.trim()) {
+    return err("validation_failed", "cancel_issue requires a reason");
+  }
+  const noted = addNote(
+    {
+      kind: "director-feedback",
+      author: input.directorId,
+      relatesTo: [input.id],
+      title: `Cancelled ${input.id}`,
+      body: input.reason,
+    },
+    options,
+  );
+  if (!noted.ok) return noted;
+  const next = bump({
+    ...loaded.data,
+    status: "cancelled",
+    claimedBy: null,
+    claimedAt: null,
+    claimRevision: null,
+  });
+  saveIssue(workspace, next, issueBody(workspace, input.id));
+  return ok({ id: next.id, status: next.status, revision: next.revision });
+}
+
+export function completeProject(
+  input: {
+    id: string;
+    directorId: string;
+    evidenceConsidered: string[];
+    reason: string;
+  },
+  options: LibraryOptions = {},
+): Result<Record<string, unknown>> {
+  const workspace = workspaceOf(options);
+  const director = requireDirector(workspace, input.directorId);
+  if (!director.ok) return director;
+  const record = workspace.projects.get(input.id);
+  if (!record) return err("not_found", `Project ${input.id} was not found`, { id: input.id });
+  const project = record.data as unknown as ProjectRecord;
+  if (project.status === "complete") {
+    return ok({ id: project.id, status: project.status });
+  }
+  if (!input.reason?.trim()) {
+    return err("validation_failed", "complete_project requires a reason");
+  }
+  if (!Array.isArray(input.evidenceConsidered) || input.evidenceConsidered.length === 0) {
+    return err(
+      "missing_evidence",
+      "A project cannot be completed from closed issues alone; director acceptance requires evidence",
+    );
+  }
+  for (const evidenceId of input.evidenceConsidered) {
+    const evidence = workspace.evidence.get(evidenceId);
+    if (!evidence) {
+      return err("reference_unresolved", `Project completion cites missing evidence ${evidenceId}`);
+    }
+    const issueId = String(evidence.data.issue ?? "");
+    const issue = asIssue(workspace, issueId);
+    if (!issue || issue.project !== project.id) {
+      return err(
+        "validation_failed",
+        `Evidence ${evidenceId} does not belong to project ${project.id}`,
+      );
+    }
+  }
+  for (const dep of project.dependsOn ?? []) {
+    const other = asProject(workspace, dep);
+    if (!other || other.status !== "complete") {
+      return err("blocked", `Project ${project.id} waits for ${dep} acceptance`);
+    }
+  }
+  const next: ProjectRecord = { ...project, status: "complete", updated: today() };
+  const noted = addNote(
+    {
+      kind: "director-feedback",
+      author: input.directorId,
+      relatesTo: [input.id],
+      title: `Completed ${input.id}`,
+      body: input.reason,
+    },
+    options,
+  );
+  if (!noted.ok) return noted;
+  saveProject(workspace, next, record.body);
+  return ok({ id: next.id, status: next.status });
 }
 
 export function validateWorkspaceOp(
@@ -1119,13 +1472,17 @@ const OPERATIONS = {
   create_project: createProject,
   create_issue: createIssue,
   update_issue: updateIssue,
+  update_project: updateProject,
+  promote_issue: promoteIssue,
   claim_issue: claimIssue,
   release_issue: releaseIssue,
   add_note: addNote,
   add_evidence: addEvidence,
   submit_for_review: submitForReview,
   record_review: recordReview,
+  cancel_issue: cancelIssue,
   reopen_issue: reopenIssue,
+  complete_project: completeProject,
   validate_workspace: validateWorkspaceOp,
   find_gaps: findGaps,
   director_inbox: directorInbox,

@@ -37,6 +37,7 @@ describe("MCP adapter", () => {
     const root = copyRepoFixture();
     const created = createIssue(
       {
+        actorId: "who-director",
         title: "MCP claim sample",
         project: "PROJ-workshop",
         status: "ready",
